@@ -2,7 +2,7 @@
 // 现场大屏（横屏）：三种模式
 //   1 故事视频（放完自动切到二维码）  2 入场二维码  3 实时排行榜
 // 键盘 1/2/3 切换，F 全屏；鼠标移到底部出现控制条
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import QRCode from 'qrcode';
 import Snow from '../components/Snow.vue';
 import Scenery from '../components/Scenery.vue';
@@ -14,6 +14,11 @@ import Podium from '../components/Podium.vue';
 
 const STORY_URL = '/media/story.mp4';
 const mode = ref('board');
+// 排行榜模式下，主持人还没宣布开始时自动显示入场二维码
+const showQr = computed(() => mode.value === 'qr' || (mode.value === 'board' && !live.game.started && !live.game.ended));
+// 只有已经解开过关卡的队伍才上领奖台柱状图，其余（包括 0 分的）都在列表里
+const top = computed(() => live.rows.filter((r) => r.solvedCount > 0).slice(0, 3));
+const rest = computed(() => live.rows.slice(top.value.length));
 const qr = ref('');
 const video = ref(null);
 
@@ -43,10 +48,11 @@ function play() {
       <div v-else class="novideo"><Art name="tv" class="tvart" />No story video yet — put it at <code>app/media/story.mp4</code></div>
     </div>
 
-    <div v-else-if="mode === 'qr'" class="qr-mode">
+    <div v-else-if="showQr" class="qr-mode">
       <div class="left">
         <h1 class="title-font">The Missing Santa</h1>
         <p>Scan to join</p>
+        <p v-if="live.rows.length" class="joined">{{ live.rows.length }} {{ live.rows.length === 1 ? 'team' : 'teams' }} joined</p>
       </div>
       <img v-if="qr" :src="qr" class="qr" />
     </div>
@@ -54,11 +60,11 @@ function play() {
     <div v-else class="board">
       <h1 class="title-font"><Art name="tree" class="h1art" />{{ live.game.ended ? 'Final Ranking' : 'Leaderboard' }}<Art name="tree" class="h1art" /></h1>
       <p v-if="!live.rows.length" class="empty">Waiting for teams…</p>
-      <div v-else class="board-body" :class="{ solo: live.rows.length <= 3 }">
-        <Podium class="podium" :rows="live.rows.slice(0, 3)" :ended="live.game.ended" big />
-        <TransitionGroup v-if="live.rows.length > 3" name="rank" tag="div" class="rows">
-          <div v-for="(r, i) in live.rows.slice(3)" :key="r.id" class="ginger-bar row">
-            <span class="pos">{{ i + 4 }}</span>
+      <div v-else class="board-body" :class="{ solo: !rest.length, listonly: !top.length }">
+        <Podium v-if="top.length" class="podium" :rows="top" :ended="live.game.ended" big />
+        <TransitionGroup v-if="rest.length" name="rank" tag="div" class="rows">
+          <div v-for="(r, i) in rest" :key="r.id" class="ginger-bar row">
+            <span class="pos">{{ top.length + i + 1 }}</span>
             <span class="name">{{ r.name }}</span>
             <span class="socks"><Art v-for="id in 7" :key="id" :name="LEVEL_ART[id]" class="mini" :class="{ on: r.levels[id].solved }" /></span>
             <span class="solved">{{ r.solvedCount }}<small>/7</small></span>
@@ -89,7 +95,8 @@ function play() {
 .board h1 { text-align: center; font-size: 4vw; margin: 0 0 3vh; text-shadow: 0 .4vw 0 var(--red-dark); }
 .empty { text-align: center; font-size: 2vw; }
 .board-body { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4vw; align-items: end; }
-.board-body.solo { grid-template-columns: 1fr; max-width: 70vw; margin: 0 auto; }
+.board-body.solo, .board-body.listonly { grid-template-columns: 1fr; max-width: 70vw; margin: 0 auto; }
+.joined { color: var(--gold); font-size: 1.8vw !important; }
 .rows { display: flex; flex-direction: column; gap: 1.8vh; align-self: center; }
 .row { display: flex; align-items: center; gap: 1.4vw; padding: 1.2vh 1.6vw; font-size: 1.6vw; font-weight: 900; }
 .row > * { position: relative; }

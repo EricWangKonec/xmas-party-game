@@ -11,8 +11,9 @@ import Podium from '../components/Podium.vue';
 
 const { t } = useI18n();
 const selected = ref(null);
-const top = computed(() => store.rows.slice(0, 3));
-const rest = computed(() => store.rows.slice(3));
+// 只有已经解开过关卡的队伍才上领奖台柱状图，还没成绩的都在列表里（不按加入先后排进前三）
+const top = computed(() => store.rows.filter((r) => r.solvedCount > 0).slice(0, 3));
+const rest = computed(() => store.rows.slice(top.value.length));
 const detail = computed(() => store.rows.find((r) => r.id === selected.value) ?? null);
 function toggle(id) { selected.value = selected.value === id ? null : id; }
 </script>
@@ -38,7 +39,7 @@ function toggle(id) { selected.value = selected.value === id ? null : id; }
 
       <TransitionGroup name="rank" tag="div" class="list">
         <button v-for="(r, i) in rest" :key="r.id" class="ginger-bar row" :class="{ mine: r.id === store.team?.id }" @click="toggle(r.id)">
-          <span class="pos">{{ i + 4 }}</span>
+          <span class="pos">{{ top.length + i + 1 }}</span>
           <span class="name">{{ r.name }}<span v-if="r.id === store.team?.id" class="me">{{ t('board.you') }}</span></span>
           <span class="socks"><Art v-for="id in 7" :key="id" :name="LEVEL_ART[id]" class="tiny" :class="{ on: r.levels[id].solved }" /></span>
           <span class="score"><b>{{ r.solvedCount }}</b>/7 · {{ fmtMs(r.totalMs) }}</span>
