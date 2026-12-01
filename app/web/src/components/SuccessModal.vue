@@ -8,7 +8,7 @@ import Icon from './Icon.vue';
 import { fmtMs } from '../lib/format.js';
 import { store } from '../lib/store.js';
 
-const props = defineProps({ result: Object, localMs: Number, replay: Boolean, final: Boolean });
+const props = defineProps({ result: Object, localMs: Number, replay: Boolean });
 const emit = defineEmits(['back']);
 const { t } = useI18n();
 
@@ -29,16 +29,10 @@ const firstName = computed(() => {
       <i v-for="(c, i) in confetti" :key="i" :style="{ left: c.left + '%', background: c.color, animationDelay: c.delay + 's', animationDuration: c.dur + 's', rotate: c.rot + 'deg' }" />
     </div>
     <div class="body stagger" v-if="result">
-      <Art class="gift" :name="final ? 'santa' : 'gift'" />
-      <h2 class="page-title">{{ final ? t('final.success') : t('success.title') }}</h2>
+      <Art class="gift" name="gift" />
+      <h2 class="page-title">{{ t('success.title') }}</h2>
 
-      <template v-if="final">
-        <div class="code">
-          <span v-for="(d, i) in result.lockCode" :key="i">{{ d }}</span>
-        </div>
-        <p class="big-hint">{{ t('final.openLock') }}</p>
-      </template>
-      <template v-else-if="result.digit">
+      <template v-if="result.digit">
         <div class="lbl">{{ t('success.digit') }}</div>
         <div class="digit">{{ result.digit }}</div>
       </template>

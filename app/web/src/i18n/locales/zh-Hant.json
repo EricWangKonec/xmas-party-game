@@ -32,7 +32,7 @@
     "namePlaceholder": "隊伍名稱",
     "createBtn": "建立",
     "joinTitle": "輸入 4 位隊伍碼",
-    "codePlaceholder": "例如 K7QX",
+    "codePlaceholder": "例如 4827",
     "joinBtn": "加入",
     "autoJoin": "正在加入隊伍 {code}…",
     "scanBtn": "掃碼加入",
@@ -62,7 +62,7 @@
       "4": "聖誕樹",
       "5": "鈴鐺",
       "6": "星星",
-      "7": "聖誕老人"
+      "7": "雪"
     },
     "timer": "用時",
     "replay": "本隊已解開 · 重玩不計成績",
@@ -75,11 +75,15 @@
     "loading": "載入中…"
   },
   "final": {
-    "desc": "6 隻襪子裡的數字是亂的。根據線索把它們排成正確的順序，就是打開那扇門的密碼。",
-    "hint": "點兩個數字交換位置",
-    "submit": "確認密碼",
-    "success": "密碼正確！",
-    "openLock": "快去現場打開那把鎖，把聖誕老人救出來吧！"
+    "question": "下面 6 組詞語來自不同的語言和文化背景。請找出包含最多與「雪」相關詞語或線索的一組。",
+    "group": "第 {g} 組",
+    "locked": "答錯了，全隊需要等待",
+    "lockedBy": "{name} 選錯了",
+    "confirm": "確定選第 {g} 組嗎？答錯的話全隊都要等待。",
+    "copied": "已複製：{w}",
+    "copyFail": "複製失敗，可以長按詞語手動複製",
+    "submitGroup": "就是第 {g} 組！",
+    "waitSubmit": "{t} 後可以再送出"
   },
   "success": {
     "title": "過關成功！",
@@ -122,7 +126,8 @@
     "game_ended": "遊戲已經結束了",
     "camera": "無法開啟相機，請檢查權限，或直接輸入隊伍碼",
     "bad_qr": "這不是隊伍 QR Code",
-    "camera_https": "目前網址不是 https，瀏覽器不允許使用相機，請直接輸入隊伍碼"
+    "camera_https": "目前網址不是 https，瀏覽器不允許使用相機，請直接輸入隊伍碼",
+    "team_locked": "答錯了，全隊需要等待"
   },
   "a11y": {
     "back": "返回",
@@ -135,5 +140,20 @@
     "step1": "在現場找到那扇上鎖的門",
     "step2": "用這串密碼打開門鎖",
     "step3": "聖誕老人就在門後，他為每一位隊員準備了禮物！"
+  },
+  "candy": {
+    "question": "拖動旋轉，從不同角度找出藏在方塊裡的 5 種糖果",
+    "found": "找到了：{name}！",
+    "names": {
+      "lollipop": "棒棒糖",
+      "chocolate": "巧克力",
+      "candycane": "拐杖糖",
+      "gummy": "小熊軟糖",
+      "hardcandy": "水果硬糖"
+    }
+  },
+  "reindeer": {
+    "question": "聖誕老人的 {total} 頭馴鹿躲進了小鎮！門、窗簾、鈴鐺、汽車、木箱、樹林、禮物、雪人都動一動，天上也看看。",
+    "found": "找到一頭馴鹿！（{n}/{total}）"
   }
 }

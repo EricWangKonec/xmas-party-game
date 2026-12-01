@@ -1,14 +1,12 @@
 <script setup>
 // 关卡外壳：开局登记（开始计时）→ 加载具体关卡组件 → 提交答案 → 通关弹窗
-import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
+import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
-import Icon from '../components/Icon.vue';
 import SuccessModal from '../components/SuccessModal.vue';
 import { api } from '../lib/api.js';
 import { store, showToast } from '../lib/store.js';
 import { sfx } from '../lib/audio.js';
-import { fmtMs } from '../lib/format.js';
 import { LEVEL_COMPONENTS } from '../levels/index.js';
 
 const route = useRoute();
@@ -45,12 +43,15 @@ onMounted(async () => {
     router.replace('/levels');
   }
 });
-onBeforeUnmount(() => clearInterval(tick));
+onBeforeUnmount(() => { clearInterval(tick); store.hud = null; });
+// 计时显示在顶栏关卡名那一行
+watch([elapsed, replay], ([ms, rp]) => { store.hud = info.value ? { ms, replay: rp } : null; }, { immediate: true });
 
 async function submit(answer) {
   try {
     const r = await api(`/api/level/${level}/submit`, { answer });
     if (!r.correct) {
+      if (r.teamLockMs) store.lockouts = { ...store.lockouts, [level]: { until: Date.now() + r.teamLockMs, by: store.player?.name } };
       sfx('wrong');
       shaking.value = true; setTimeout(() => (shaking.value = false), 450);
       showToast(r.cooldownMs ? t('level.cooldown', { s: Math.ceil(r.cooldownMs / 1000) }) : t('level.wrong'));
@@ -66,6 +67,10 @@ async function submit(answer) {
     return true;
   } catch (e) {
     sfx('wrong');
+    if (e.code === 'team_locked') {
+      store.lockouts = { ...store.lockouts, [level]: { until: Date.now() + (e.data?.cooldownMs ?? 0), by: store.lockouts[level]?.by ?? null } };
+      return false;
+    }
     showToast(e.code === 'cooldown' ? t('level.cooldown', { s: Math.ceil((e.data?.cooldownMs ?? 0) / 1000) }) : t(`errors.${e.code}`, t('errors.generic')));
     return false;
   }
@@ -73,25 +78,18 @@ async function submit(answer) {
 </script>
 
 <template>
-  <div class="page">
-    <div class="col">
-      <div class="ginger-bar status">
-        <Icon name="clock" class="clock" />
-        <span class="time">{{ fmtMs(elapsed) }}</span>
-        <span v-if="replay" class="replay">{{ t('level.replay') }}</span>
-      </div>
-      <div :class="{ shake: shaking }">
-        <component :is="comp" v-if="comp && info" :level="level" :info="info" :submit="submit" />
-        <p v-else class="hint">{{ t('level.loading') }}</p>
-      </div>
+  <!-- 关卡页正好一屏高：游戏内容区自适应撑满剩余高度，不同手机都不会空出一截或被截掉 -->
+  <div class="page level-page">
+    <div class="level-body" :class="{ shake: shaking }">
+      <component :is="comp" v-if="comp && info" :level="level" :info="info" :submit="submit" />
+      <p v-else class="hint">{{ t('level.loading') }}</p>
     </div>
-    <SuccessModal :result="result" :local-ms="localMs" :replay="result && !result.teamFirst" :final="level === 7" @back="router.push('/levels')" />
+    <SuccessModal :result="result" :local-ms="localMs" :replay="result && !result.teamFirst" @back="router.push('/levels')" />
   </div>
 </template>
 
 <style scoped>
-.status { justify-content: flex-start; }
-.clock { width: 20px; height: 20px; position: relative; }
-.time { font-size: 18px; font-variant-numeric: tabular-nums; position: relative; }
-.replay { margin-left: auto; font-size: 12px; color: var(--gold); text-align: right; line-height: 1.2; position: relative; }
+
+.level-page { height: 100dvh; min-height: 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+.level-body { flex: 1; min-height: 0; width: 100%; max-width: 440px; display: flex; flex-direction: column; }
 </style>

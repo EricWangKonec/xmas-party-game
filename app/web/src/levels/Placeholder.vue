@@ -15,7 +15,7 @@ async function send() {
 </script>
 
 <template>
-  <div class="col stagger">
+  <div class="ph">
     <div class="ginger-panel card">
       <Art :name="LEVEL_ART[level]" class="big" />
       <p class="wip"><Art name="wip" class="wipart" />{{ t('level.wip') }}</p>
@@ -29,7 +29,9 @@ async function send() {
 </template>
 
 <style scoped>
-.card { text-align: center; }
+.ph { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; }
+.ph .col { max-width: none; }
+.card { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .big { position: relative; width: 96px; height: 96px; margin: 4px auto 6px; filter: drop-shadow(0 4px 0 rgba(0,0,0,.2)); }
 .wip { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; }
 .wipart { width: 26px; height: 26px; }

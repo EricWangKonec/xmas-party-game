@@ -31,8 +31,8 @@
     "createTitle": "Ponle nombre a tu equipo",
     "namePlaceholder": "Nombre del equipo",
     "createBtn": "Crear",
-    "joinTitle": "Introduce el código de 4 caracteres",
-    "codePlaceholder": "p. ej. K7QX",
+    "joinTitle": "Introduce el código de 4 dígitos",
+    "codePlaceholder": "p. ej. 4827",
     "joinBtn": "Unirse",
     "autoJoin": "Uniéndote al equipo {code}…",
     "scanBtn": "Escanear para unirse",
@@ -62,7 +62,7 @@
       "4": "Árbol de Navidad",
       "5": "Campanas",
       "6": "Estrella",
-      "7": "Santa"
+      "7": "Nieve"
     },
     "timer": "Tiempo",
     "replay": "Tu equipo ya lo resolvió · repetir no cuenta",
@@ -75,11 +75,15 @@
     "loading": "Cargando…"
   },
   "final": {
-    "desc": "Los números de los 6 calcetines están desordenados. Usa las pistas para ordenarlos: ese es el código de la puerta.",
-    "hint": "Toca dos números para intercambiarlos",
-    "submit": "Comprobar código",
-    "success": "¡Código correcto!",
-    "openLock": "¡Ve a abrir el candado del local y rescata a Santa!"
+    "question": "Estos 6 grupos de palabras vienen de distintos idiomas y culturas. Encuentra el grupo con más palabras o pistas relacionadas con la «nieve».",
+    "group": "Grupo {g}",
+    "locked": "Respuesta incorrecta: todo el equipo debe esperar",
+    "lockedBy": "{name} eligió el grupo equivocado",
+    "confirm": "¿Elegir el grupo {g}? Si es incorrecto, todo el equipo tendrá que esperar.",
+    "copied": "Copiado: {w}",
+    "copyFail": "No se pudo copiar: mantén pulsada la palabra para copiarla",
+    "submitGroup": "¡Es el grupo {g}!",
+    "waitSubmit": "Podréis responder de nuevo en {t}"
   },
   "success": {
     "title": "¡Acertijo resuelto!",
@@ -122,7 +126,8 @@
     "game_ended": "El juego ha terminado",
     "camera": "No se puede abrir la cámara: revisa los permisos o escribe el código",
     "bad_qr": "Ese no es un código QR de equipo",
-    "camera_https": "La cámara solo funciona en páginas https; escribe el código del equipo"
+    "camera_https": "La cámara solo funciona en páginas https; escribe el código del equipo",
+    "team_locked": "Respuesta incorrecta: todo el equipo debe esperar"
   },
   "a11y": {
     "back": "Atrás",
@@ -135,5 +140,20 @@
     "step1": "Busca la puerta cerrada con candado en el local",
     "step2": "Abre el candado con este código",
     "step3": "¡Santa está detrás de la puerta y tiene un regalo para cada miembro del equipo!"
+  },
+  "candy": {
+    "question": "Arrastra para girar y encuentra los 5 dulces escondidos en los bloques desde distintos ángulos",
+    "found": "¡Encontrado: {name}!",
+    "names": {
+      "lollipop": "Piruleta",
+      "chocolate": "Chocolate",
+      "candycane": "Bastón de caramelo",
+      "gummy": "Osito de gominola",
+      "hardcandy": "Caramelo de fruta"
+    }
+  },
+  "reindeer": {
+    "question": "¡{total} renos de Santa se esconden en el pueblo! Prueba puertas, cortinas, campanas, coches, cajas, árboles, regalos y muñecos de nieve… y mira el cielo.",
+    "found": "¡Encontraste un reno! ({n}/{total})"
   }
 }

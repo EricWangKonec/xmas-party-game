@@ -18,12 +18,13 @@ const defaults = () => ({
   adminPassword: randomBytes(6).toString('base64url'),
   // 大屏二维码用的公网地址（上公网前留空 = 用局域网地址）
   publicUrl: '',
-  // 现场门锁密码：第 7 关的正确顺序
+  // 现场门锁密码：第 7 关通关后在结尾页显示
   lockCode: '472916',
   // 第 1~6 关各自给出密码的第几位（1 开始）。打乱给出，所以选关页上的数字是乱序的
   levelSlots: [3, 5, 1, 6, 2, 4],
   // 1~6 关的答案（关卡做好后会换成各关自己的校验）
-  answers: { '1': 'noel', '2': 'noel', '3': 'noel', '4': 'noel', '5': 'noel', '6': 'noel' },
+  // 第 7 关（雪的线索）答案是谜题里的组 id（web/src/levels/final-puzzle.js），不是界面上显示的字母
+  answers: { '1': 'find-the-reindeer', '2': 'sweet-five', '3': 'noel', '4': 'noel', '5': 'noel', '6': 'noel', '7': 'D' },
   // 开发模式：占位关卡会直接显示答案，方便测流程
   devHints: true,
 });
@@ -31,7 +32,8 @@ const defaults = () => ({
 export function loadConfig() {
   let cfg = {};
   if (existsSync(CONFIG_PATH)) cfg = JSON.parse(readFileSync(CONFIG_PATH, 'utf8'));
-  const merged = { ...defaults(), ...cfg };
+  const d = defaults();
+  const merged = { ...d, ...cfg, answers: { ...d.answers, ...(cfg.answers ?? {}) } };
   if (JSON.stringify(merged) !== JSON.stringify(cfg)) writeFileSync(CONFIG_PATH, JSON.stringify(merged, null, 2) + '\n');
   if (!/^\d{6}$/.test(merged.lockCode)) throw new Error('config.lockCode 必须是 6 位数字');
   const slots = [...merged.levelSlots].sort().join('');

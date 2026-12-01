@@ -128,6 +128,60 @@ const medal = { 'medal-1': ['#f4c04e', '#c98d1a'], 'medal-2': ['#dfe6ee', '#9aa7
     </g>
   </svg>
 
+  <!-- 雪花 -->
+  <svg v-else-if="name === 'snowflake'" viewBox="0 0 64 64" aria-hidden="true">
+    <g stroke="#7cc4ff" stroke-width="4" stroke-linecap="round" fill="none">
+      <g v-for="a in [0, 60, 120]" :key="a" :transform="`rotate(${a} 32 32)`">
+        <path d="M32 6 V58" />
+        <path d="M32 14 L25 8 M32 14 L39 8 M32 50 L25 56 M32 50 L39 56" />
+        <path d="M32 24 L26 19 M32 24 L38 19 M32 40 L26 45 M32 40 L38 45" />
+      </g>
+    </g>
+    <circle cx="32" cy="32" r="4" fill="#dff1ff" />
+  </svg>
+
+  <!-- 棒棒糖 -->
+  <svg v-else-if="name === 'lollipop'" viewBox="0 0 64 64" aria-hidden="true">
+    <rect x="29.5" y="34" width="5" height="27" rx="2.5" fill="#efe3cc" />
+    <circle cx="32" cy="24" r="20" fill="#e8344a" />
+    <path d="M32 24 m0 -14 a14 14 0 0 1 0 28 a10 10 0 0 1 0 -20 a6 6 0 0 1 0 12 a2.5 2.5 0 0 1 0 -5" stroke="#fffaf0" stroke-width="3.6" fill="none" stroke-linecap="round" />
+    <path d="M22 13 Q26 9 31 8.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".6" />
+    <path d="M26 41 L32 37 L38 41" stroke="#2f8f5b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+
+  <!-- 巧克力 -->
+  <svg v-else-if="name === 'chocolate'" viewBox="0 0 64 64" aria-hidden="true">
+    <rect x="15" y="4" width="34" height="34" rx="3" fill="#4a2410" />
+    <g fill="#7a4320"><rect x="18" y="7" width="12" height="9" rx="1.5" /><rect x="34" y="7" width="12" height="9" rx="1.5" /><rect x="18" y="19" width="12" height="9" rx="1.5" /><rect x="34" y="19" width="12" height="9" rx="1.5" /></g>
+    <path d="M13 34 H51 V60 H13Z" fill="#d8343f" />
+    <path d="M13 34 L17 31 L21 34 L25 31 L29 34 L33 31 L37 34 L41 31 L45 34 L49 31 L51 34" fill="#d8343f" />
+    <rect x="13" y="40" width="38" height="8" fill="#f4c04e" />
+    <path d="M17 52 V57" stroke="#fff" stroke-width="2" opacity=".4" stroke-linecap="round" />
+  </svg>
+
+  <!-- 小熊软糖 -->
+  <svg v-else-if="name === 'gummy'" viewBox="0 0 64 64" aria-hidden="true">
+    <g fill="#2fbf5f">
+      <circle cx="22" cy="9" r="6" /><circle cx="42" cy="9" r="6" />
+      <circle cx="32" cy="19" r="12" />
+      <ellipse cx="32" cy="42" rx="16" ry="17" />
+      <circle cx="15" cy="35" r="6" /><circle cx="49" cy="35" r="6" />
+      <circle cx="22" cy="57" r="6.5" /><circle cx="42" cy="57" r="6.5" />
+    </g>
+    <ellipse cx="32" cy="44" rx="8" ry="9" fill="#9be8b2" />
+    <circle cx="27.5" cy="17" r="2" fill="#0f5a2a" /><circle cx="36.5" cy="17" r="2" fill="#0f5a2a" />
+    <ellipse cx="32" cy="23" rx="2.4" ry="1.8" fill="#0f5a2a" />
+    <path d="M23 12 Q26 9 29 9" stroke="#e6fff0" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7" />
+  </svg>
+
+  <!-- 果味硬糖 -->
+  <svg v-else-if="name === 'hardcandy'" viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M3 20 V44 L20 32Z M61 20 V44 L44 32Z" fill="#ffd23f" />
+    <path d="M3 26 V38 L12 32Z M61 26 V38 L52 32Z" fill="#f39a10" />
+    <ellipse cx="32" cy="32" rx="16" ry="14" fill="#ff7a1a" />
+    <ellipse cx="26" cy="26" rx="5" ry="3" fill="#ffe1b8" transform="rotate(-30 26 26)" />
+  </svg>
+
   <!-- 礼物 -->
   <svg v-else-if="name === 'gift'" viewBox="0 0 64 64" aria-hidden="true">
     <rect x="11" y="29" width="42" height="28" rx="3" fill="#d8343f" />

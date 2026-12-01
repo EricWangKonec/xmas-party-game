@@ -171,7 +171,8 @@ function refreshSocketTeams() {
   for (const s of playerSockets) {
     const p = game.playerByToken(s.token);
     s.playerId = p?.id ?? null; s.teamId = p?.team_id ?? null;
-    if (!p) wsSend(s.ws, { type: 'reset' });
+    // 只通知「原本有玩家身份、现在被清掉」的页面；还没输入名字的访客不要打扰
+    if (s.token && !p) wsSend(s.ws, { type: 'reset' });
   }
 }
 
@@ -196,6 +197,7 @@ async function handlePlayerApi(req, res, url) {
     return sendJson(res, 200, pl ? mePayload(req, pl) : { player: null, game: game.gameState(), storyAvailable: existsSync(STORY) });
   }
   if (p === '/api/story' && req.method === 'GET') return sendJson(res, 200, { available: existsSync(STORY) });
+  if (p === '/api/team/exists' && req.method === 'GET') return sendJson(res, 200, { exists: game.teamExists(url.searchParams.get('code')) });
   if (p === '/api/leaderboard' && req.method === 'GET') return sendJson(res, 200, { rows: game.leaderboard() });
   if (req.method !== 'POST') throw new game.GameError('not_found', 404);
 
@@ -226,6 +228,10 @@ async function handlePlayerApi(req, res, url) {
     }
     const r = game.submitAnswer(pl, level, body.answer);
     if (r.correct && r.teamFirst) { pushTeam(pl.team_id); pushLeaderboard(); }
+    // 全队锁定：通知同队所有人的手机一起倒计时
+    if (r.teamLockMs) {
+      for (const s of playerSockets) if (s.teamId === pl.team_id) wsSend(s.ws, { type: 'lockout', level, ms: r.teamLockMs, by: pl.name });
+    }
     return sendJson(res, 200, r);
   }
   throw new game.GameError('not_found', 404);

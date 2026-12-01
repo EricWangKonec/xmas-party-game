@@ -31,8 +31,8 @@
     "createTitle": "Donnez un nom à votre équipe",
     "namePlaceholder": "Nom de l'équipe",
     "createBtn": "Créer",
-    "joinTitle": "Saisissez le code à 4 caractères",
-    "codePlaceholder": "ex. K7QX",
+    "joinTitle": "Saisissez le code à 4 chiffres",
+    "codePlaceholder": "ex. 4827",
     "joinBtn": "Rejoindre",
     "autoJoin": "Connexion à l'équipe {code}…",
     "scanBtn": "Scanner pour rejoindre",
@@ -62,7 +62,7 @@
       "4": "Sapin de Noël",
       "5": "Clochettes",
       "6": "Étoile",
-      "7": "Père Noël"
+      "7": "Neige"
     },
     "timer": "Temps",
     "replay": "Déjà résolue par votre équipe · ne compte pas",
@@ -75,11 +75,15 @@
     "loading": "Chargement…"
   },
   "final": {
-    "desc": "Les chiffres des 6 chaussettes sont dans le désordre. Suivez les indices pour les remettre dans le bon ordre : c'est le code de la porte.",
-    "hint": "Touchez deux chiffres pour les échanger",
-    "submit": "Vérifier le code",
-    "success": "Code correct !",
-    "openLock": "Allez ouvrir le cadenas sur place et sauvez le Père Noël !"
+    "question": "Ces 6 groupes de mots viennent de langues et de cultures différentes. Trouvez le groupe qui contient le plus de mots ou d’indices liés à la « neige ».",
+    "group": "Groupe {g}",
+    "locked": "Mauvaise réponse : toute l'équipe doit attendre",
+    "lockedBy": "{name} s'est trompé de groupe",
+    "confirm": "Choisir le groupe {g} ? En cas d'erreur, toute l'équipe devra attendre.",
+    "copied": "Copié : {w}",
+    "copyFail": "Copie impossible : appuyez longuement sur le mot pour le copier",
+    "submitGroup": "C'est le groupe {g} !",
+    "waitSubmit": "Nouvelle réponse possible dans {t}"
   },
   "success": {
     "title": "Énigme résolue !",
@@ -122,7 +126,8 @@
     "game_ended": "Le jeu est terminé",
     "camera": "Impossible d'ouvrir la caméra : vérifiez les autorisations ou saisissez le code",
     "bad_qr": "Ce n'est pas un QR code d'équipe",
-    "camera_https": "La caméra ne fonctionne que sur les pages https : saisissez le code d'équipe"
+    "camera_https": "La caméra ne fonctionne que sur les pages https : saisissez le code d'équipe",
+    "team_locked": "Mauvaise réponse : toute l'équipe doit attendre"
   },
   "a11y": {
     "back": "Retour",
@@ -135,5 +140,20 @@
     "step1": "Trouvez la porte cadenassée sur place",
     "step2": "Ouvrez le cadenas avec ce code",
     "step3": "Le Père Noël est derrière la porte : il a un cadeau pour chaque membre de l'équipe !"
+  },
+  "candy": {
+    "question": "Faites glisser pour tourner et trouvez les 5 confiseries cachées dans les blocs sous différents angles",
+    "found": "Trouvé : {name} !",
+    "names": {
+      "lollipop": "Sucette",
+      "chocolate": "Chocolat",
+      "candycane": "Sucre d’orge",
+      "gummy": "Ourson gélifié",
+      "hardcandy": "Bonbon aux fruits"
+    }
+  },
+  "reindeer": {
+    "question": "{total} rennes du Père Noël se cachent en ville ! Essayez portes, rideaux, cloches, voitures, caisses, arbres, cadeaux et bonshommes de neige… et regardez le ciel.",
+    "found": "Un renne trouvé ! ({n}/{total})"
   }
 }

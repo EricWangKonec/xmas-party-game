@@ -14,7 +14,7 @@ const busy = ref(false);
 const shake = ref(false);
 const scanning = ref(false);
 
-function onInput(e) { code.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4); }
+function onInput(e) { code.value = e.target.value.replace(/\D/g, '').slice(0, 4); e.target.value = code.value; }
 function fail(c) {
   sfx('wrong'); shake.value = true; setTimeout(() => (shake.value = false), 450);
   showToast(t(`errors.${c}`, t('errors.generic')));
@@ -42,7 +42,7 @@ function onScanError(c) { scanning.value = false; fail(c); }
     <form class="col stagger" @submit.prevent="submit">
       <h2 class="page-title">{{ t('team.joinTitle') }}</h2>
       <input :value="code" class="icing-input code" :class="{ shake }" maxlength="4" :placeholder="t('team.codePlaceholder')"
-             autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="go" @input="onInput" />
+             inputmode="numeric" pattern="[0-9]*" autocomplete="off" enterkeyhint="go" @input="onInput" />
       <button class="ginger-btn green wide" :disabled="busy || code.length !== 4">{{ t('team.joinBtn') }}</button>
       <button type="button" class="ginger-btn small wide" @click="sfx('tap'); scanning = true">
         <svg class="qr-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M4 12h16" /></svg>
@@ -54,7 +54,7 @@ function onScanError(c) { scanning.value = false; fail(c); }
 </template>
 
 <style scoped>
-.code { font-size: 30px; letter-spacing: 12px; text-transform: uppercase; }
+.code { font-size: 30px; letter-spacing: 12px; }
 .code::placeholder { font-size: 18px; letter-spacing: 2px; }
 .qr-ic { width: 22px; height: 22px; position: relative; }
 </style>

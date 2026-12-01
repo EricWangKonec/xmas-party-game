@@ -2,7 +2,7 @@
 import { reactive } from 'vue';
 import { api } from './api.js';
 import { load, save, remove } from './storage.js';
-import { BASE, URL_TEAM, ensureTeamInUrl } from './base.js';
+import { BASE, KEY_PREFIX, URL_TEAM, ensureTeamInUrl } from './base.js';
 
 export const store = reactive({
   ready: false,
@@ -17,6 +17,10 @@ export const store = reactive({
   toast: null,
   teamModal: false,
   connected: false,
+  // 全队锁定：{ [关卡]: { until: 本机时间戳, by: 答错的队员 } }
+  lockouts: {},
+  // 关卡页顶栏的计时：{ ms, replay }
+  hud: null,
 });
 
 function applyMe(me) {
@@ -34,7 +38,13 @@ export async function initStore() {
   try { await refreshMe(); } catch { /* 离线时先用空状态，WS 连上后会补 */ }
   if (store.token && !store.player) forgetPlayer();
   // 通过队伍二维码进来（地址里带 /j/队伍码/），还没入队 → 填完名字自动加入
-  if (URL_TEAM && !store.team) store.pendingTeamCode = URL_TEAM;
+  // 但队伍可能已经被后台删除/重置：先确认还在，不在就把队伍码从地址里去掉
+  if (URL_TEAM && !store.team) {
+    let exists = true;
+    try { exists = (await api(`/api/team/exists?code=${URL_TEAM}`)).exists; } catch {}
+    if (!exists) { location.replace(KEY_PREFIX + location.pathname.slice(BASE.length) + location.search); return; }
+    store.pendingTeamCode = URL_TEAM;
+  }
   // 已在队伍里但地址里没有自己的队伍码（比如从大屏码进来）→ 补进地址
   if (store.team && URL_TEAM !== store.team.code && ensureTeamInUrl(store.team.code, location.pathname.slice(BASE.length) + location.search)) return;
   // 建队后整页跳转过来的，打开队伍弹窗方便拉人
@@ -98,7 +108,8 @@ function connectWs() {
     if (msg.type === 'leaderboard') store.rows = msg.rows;
     if (msg.type === 'game') store.game = msg.game;
     if (msg.type === 'refresh') refreshMe().catch(() => {});
-    if (msg.type === 'reset') { forgetPlayer(); location.href = BASE; }
+    if (msg.type === 'lockout') store.lockouts = { ...store.lockouts, [msg.level]: { until: Date.now() + msg.ms, by: msg.by } };
+    if (msg.type === 'reset') { forgetPlayer(); location.href = KEY_PREFIX; }
   };
   ws.onclose = () => {
     store.connected = false;

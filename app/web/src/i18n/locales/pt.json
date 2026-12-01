@@ -31,8 +31,8 @@
     "createTitle": "Dê um nome à sua equipe",
     "namePlaceholder": "Nome da equipe",
     "createBtn": "Criar",
-    "joinTitle": "Digite o código de 4 caracteres",
-    "codePlaceholder": "ex.: K7QX",
+    "joinTitle": "Digite o código de 4 dígitos",
+    "codePlaceholder": "ex.: 4827",
     "joinBtn": "Entrar",
     "autoJoin": "Entrando na equipe {code}…",
     "scanBtn": "Escanear para entrar",
@@ -62,7 +62,7 @@
       "4": "Árvore de Natal",
       "5": "Sinos",
       "6": "Estrela",
-      "7": "Papai Noel"
+      "7": "Neve"
     },
     "timer": "Tempo",
     "replay": "Sua equipe já resolveu · jogar de novo não conta",
@@ -75,11 +75,15 @@
     "loading": "Carregando…"
   },
   "final": {
-    "desc": "Os números das 6 meias estão fora de ordem. Use as pistas para colocá-los na ordem certa — esse é o código da porta.",
-    "hint": "Toque em dois números para trocá-los",
-    "submit": "Verificar código",
-    "success": "Código correto!",
-    "openLock": "Vá abrir o cadeado no local e resgate o Papai Noel!"
+    "question": "Estes 6 grupos de palavras vêm de idiomas e culturas diferentes. Encontre o grupo com mais palavras ou pistas relacionadas a “neve”.",
+    "group": "Grupo {g}",
+    "locked": "Resposta errada — a equipe inteira precisa esperar",
+    "lockedBy": "{name} escolheu o grupo errado",
+    "confirm": "Escolher o grupo {g}? Se estiver errado, a equipe inteira terá de esperar.",
+    "copied": "Copiado: {w}",
+    "copyFail": "Não foi possível copiar — toque e segure a palavra para copiar",
+    "submitGroup": "É o grupo {g}!",
+    "waitSubmit": "Vocês podem responder de novo em {t}"
   },
   "success": {
     "title": "Enigma resolvido!",
@@ -122,7 +126,8 @@
     "game_ended": "O jogo acabou",
     "camera": "Não foi possível abrir a câmera — verifique as permissões ou digite o código",
     "bad_qr": "Esse não é um QR code de equipe",
-    "camera_https": "A câmera só funciona em páginas https — digite o código da equipe"
+    "camera_https": "A câmera só funciona em páginas https — digite o código da equipe",
+    "team_locked": "Resposta errada — a equipe inteira precisa esperar"
   },
   "a11y": {
     "back": "Voltar",
@@ -135,5 +140,20 @@
     "step1": "Encontre a porta trancada no local",
     "step2": "Abra o cadeado com este código",
     "step3": "O Papai Noel está atrás da porta — ele tem um presente para cada membro da equipe!"
+  },
+  "candy": {
+    "question": "Arraste para girar e encontre os 5 doces escondidos nos blocos de ângulos diferentes",
+    "found": "Encontrado: {name}!",
+    "names": {
+      "lollipop": "Pirulito",
+      "chocolate": "Chocolate",
+      "candycane": "Bengala doce",
+      "gummy": "Ursinho de goma",
+      "hardcandy": "Bala de fruta"
+    }
+  },
+  "reindeer": {
+    "question": "{total} renas do Papai Noel se esconderam na cidade! Mexa em portas, cortinas, sinos, carros, caixas, árvores, presentes e bonecos de neve… e olhe o céu.",
+    "found": "Achou uma rena! ({n}/{total})"
   }
 }

@@ -11,7 +11,7 @@ export class GameError extends Error {
 }
 
 const now = () => Date.now();
-const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 去掉了易混的 I O 0 1
+const CODE_CHARS = '0123456789'; // 队伍码：4 位纯数字，方便口头报和输入
 
 // ---------- 答案 ----------
 export function normalizeAnswer(s) {
@@ -21,7 +21,7 @@ function digitFor(level) {
   return config.lockCode[config.levelSlots[level - 1] - 1];
 }
 function checkAnswer(level, answer) {
-  const expected = level === FINAL_LEVEL ? config.lockCode : config.answers[String(level)];
+  const expected = config.answers[String(level)];
   const list = Array.isArray(expected) ? expected : [expected];
   const got = normalizeAnswer(answer);
   return list.some((e) => normalizeAnswer(e) === got);
@@ -97,6 +97,10 @@ export function createTeam(player, name) {
   return Number(lastInsertRowid);
 }
 
+export function teamExists(code) {
+  return !!db.prepare('SELECT 1 FROM teams WHERE code = ?').get(String(code ?? '').trim().toUpperCase());
+}
+
 export function joinTeam(player, code) {
   const team = db.prepare('SELECT * FROM teams WHERE code = ?').get(String(code ?? '').trim().toUpperCase());
   if (!team) throw new GameError('team_not_found', 404);
@@ -159,9 +163,11 @@ export function openLevel(player, level) {
     teamSolved: team.levels[level].solved,
   };
   if (level === FINAL_LEVEL) {
-    // 第 7 关拿到的是 1~6 关的数字，初始排列 = 本队选关页上的袜子顺序
-    payload.digits = team.order.map((id) => ({ level: id, digit: team.levels[id].digit }));
-  } else if (config.devHints) {
+    // 第 7 关：每队看到的分组顺序不同（复用本队的袜子随机顺序），避免队伍之间互传「选 X 组」
+    payload.groupOrder = team.order;
+    payload.teamLockMs = teamLockLeft(player.team_id, level);
+  }
+  if (config.devHints) {
     payload.devAnswer = config.answers[String(level)];
   }
   return payload;
@@ -169,6 +175,15 @@ export function openLevel(player, level) {
 
 // 连续答错的冷却（内存里即可，重启清零无所谓）
 const fails = new Map();
+
+// 选择题（第 7 关只有 6 个选项）答错要全队一起等，否则队员各猜一次就试遍了
+// 每次答错等待时间翻倍：30 秒、1 分钟、2 分钟……最多 5 分钟
+const TEAM_LOCK_LEVELS = new Set([FINAL_LEVEL]);
+const teamFails = new Map();
+export function teamLockLeft(teamId, level) {
+  const f = teamFails.get(`${teamId}:${level}`);
+  return f && f.until > now() ? f.until - now() : 0;
+}
 function cooldownLeft(key) {
   const f = fails.get(key);
   return f && f.until > now() ? f.until - now() : 0;
@@ -177,9 +192,21 @@ function cooldownLeft(key) {
 export function submitAnswer(player, level, answer) {
   requirePlayable(player, level);
   const key = `${player.id}:${level}`;
+  // 本队还没解开时才全队连坐；已经解开后重玩只按个人冷却
+  const teamLock = TEAM_LOCK_LEVELS.has(level) && !teamState(player.team_id).levels[level].solved;
+  const teamWait = teamLock ? teamLockLeft(player.team_id, level) : 0;
+  if (teamWait) throw new GameError('team_locked', 429, { cooldownMs: teamWait });
   const wait = cooldownLeft(key);
   if (wait) throw new GameError('cooldown', 429, { cooldownMs: wait });
 
+  if (!checkAnswer(level, answer) && teamLock) {
+    const tk = `${player.team_id}:${level}`;
+    const f = teamFails.get(tk) ?? { count: 0, until: 0 };
+    f.count += 1;
+    f.until = now() + Math.min(300, 30 * 2 ** (f.count - 1)) * 1000;
+    teamFails.set(tk, f);
+    return { correct: false, teamLockMs: teamLockLeft(player.team_id, level) };
+  }
   if (!checkAnswer(level, answer)) {
     const f = fails.get(key) ?? { count: 0, until: 0 };
     f.count += 1;
@@ -232,4 +259,5 @@ export function deleteTeam(id) {
 export function resetAll() {
   db.exec('DELETE FROM player_levels; DELETE FROM team_levels; DELETE FROM players; DELETE FROM teams; DELETE FROM kv;');
   fails.clear();
+  teamFails.clear();
 }
