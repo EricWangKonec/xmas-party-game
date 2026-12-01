@@ -34,7 +34,7 @@
     "joinTitle": "Saisissez le code à 4 chiffres",
     "codePlaceholder": "ex. 4827",
     "joinBtn": "Rejoindre",
-    "autoJoin": "Connexion à l'équipe {code}…",
+    "autoJoin": "Connexion à l'équipe {code}",
     "scanBtn": "Scanner pour rejoindre",
     "scanTitle": "Scanner le QR code de l'équipe"
   },
@@ -47,7 +47,7 @@
   },
   "levels": {
     "title": "Chaussettes",
-    "waitStart": "En attente du lancement par l'animateur…",
+    "waitStart": "En attente du lancement par l'animateur",
     "finalLocked": "Ouvrez les 6 chaussettes pour la débloquer",
     "finalReady": "La dernière chaussette est débloquée !",
     "notStarted": "Le jeu n'a pas encore commencé",
@@ -65,21 +65,21 @@
       "7": "Neige"
     },
     "timer": "Temps",
-    "replay": "Déjà résolue par votre équipe · ne compte pas",
+    "replay": "Rejouer ne compte pas",
     "answer": "Votre réponse",
     "submit": "Valider",
     "wrong": "Pas tout à fait, réessayez !",
     "cooldown": "Réessayez dans {s} s",
     "wip": "Cette énigme est encore en préparation",
     "devAnswer": "(test) Réponse : {answer}",
-    "loading": "Chargement…"
+    "loading": "Chargement"
   },
   "final": {
-    "question": "Ces 6 groupes de mots viennent de langues et de cultures différentes. Trouvez le groupe qui contient le plus de mots ou d’indices liés à la « neige ».",
+    "question": "Ces 6 groupes viennent de langues différentes. Trouvez celui qui a le plus de mots liés à la « neige ».",
     "group": "Groupe {g}",
     "locked": "Mauvaise réponse : toute l'équipe doit attendre",
     "lockedBy": "{name} s'est trompé de groupe",
-    "confirm": "Choisir le groupe {g} ? En cas d'erreur, toute l'équipe devra attendre.",
+    "confirm": "Choisir le groupe {g} ? En cas d'erreur, toute l'équipe attend.",
     "copied": "Copié : {w}",
     "copyFail": "Copie impossible : appuyez longuement sur le mot pour le copier",
     "submitGroup": "C'est le groupe {g} !",
@@ -91,9 +91,8 @@
     "teamTime": "Temps de l'équipe",
     "firstBy": "Résolue en premier par",
     "you": "vous",
-    "digit": "Un chiffre est tombé de la chaussette",
     "back": "Retour aux chaussettes",
-    "replayNote": "Votre équipe l'avait déjà résolue, cette partie ne compte pas"
+    "replayNote": "Cette partie ne compte pas"
   },
   "board": {
     "title": "Classement",
@@ -142,7 +141,7 @@
     "step3": "Le Père Noël est derrière la porte : il a un cadeau pour chaque membre de l'équipe !"
   },
   "candy": {
-    "question": "Faites glisser pour tourner et trouvez les 5 confiseries cachées dans les blocs sous différents angles",
+    "question": "Tournez les blocs pour trouver les 5 confiseries cachées",
     "found": "Trouvé : {name} !",
     "names": {
       "lollipop": "Sucette",
@@ -153,37 +152,34 @@
     }
   },
   "reindeer": {
-    "question": "{total} rennes du Père Noël se cachent en ville ! Essayez portes, rideaux, cloches, voitures, caisses, arbres, cadeaux et bonshommes de neige… et regardez le ciel.",
-    "found": "Un renne trouvé ! ({n}/{total})"
+    "question": "Trouvez les {total} rennes cachés en ville. Portes, voitures, caisses et bonshommes de neige peuvent bouger.",
+    "found": "Un de plus ! {n}/{total}"
   },
   "sleigh": {
-    "question": "Course de traîneaux ! Maintenez à gauche ou à droite pour tourner, attrapez les cadeaux pour accélérer, évitez la neige et finissez dans le top 3.",
+    "question": "Maintenez à gauche ou à droite pour tourner, prenez les cadeaux pour accélérer, finissez dans le top 3",
     "go": "GO !",
     "place": "{n}e place",
-    "win": "Top 3 : réussi !",
-    "retry": "Réessayer",
-    "need": "Il faut finir dans le top 3"
+    "win": "Réussi !",
+    "retry": "Réessayer"
   },
   "tree": {
-    "question": "Décorons le sapin ! Glissez ou touchez ce qui va sur un sapin de Noël (+10), évitez le reste (-15). {pass} points pour réussir.",
+    "question": "Glissez sur ce qui va sur un sapin de Noël, évitez le reste. {pass} points pour réussir.",
     "passLine": "objectif {pass}",
-    "win": "Sapin décoré !",
-    "fail": "Presque… réessayez",
+    "win": "Réussi !",
     "retry": "Réessayer"
   },
   "bells": {
-    "question": "Retenez l'ordre des cloches, puis rejouez-le. Chaque manche ajoute une note : réussissez-en 7 pour passer.",
+    "question": "Retenez l'ordre des cloches et rejouez-le. 7 notes justes pour réussir.",
     "start": "Écouter",
-    "listen": "Écoutez bien…",
+    "listen": "Écoutez",
     "yourTurn": "À vous",
     "replay": "Réécouter",
     "wrong": "Mauvaise cloche, réécoutez",
     "win": "Tout est juste !"
   },
   "stars": {
-    "question": "Placez exactement 1 étoile dans chaque ligne, chaque colonne et chaque zone de couleur. Les étoiles ne peuvent pas se toucher, même en diagonale.",
-    "rule1": "Touchez une fois pour une étoile, encore pour une croix ×",
-    "rule2": "Les étoiles rouges enfreignent une règle",
+    "question": "Placez 1 étoile dans chaque ligne, colonne et zone de couleur. Les étoiles ne se touchent pas, même en diagonale.",
+    "rule1": "Touchez pour poser une étoile, encore pour la retirer",
     "clear": "Tout effacer"
   }
 }

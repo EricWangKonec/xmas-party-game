@@ -1,0 +1,185 @@
+{
+  "app": {
+    "title": "Ang Nawawalang Santa",
+    "subtitle": "Hanapin siya bago mag-Noche Buena!"
+  },
+  "sound": {
+    "title": "Mas masaya kapag may tunog",
+    "on": "Pasok na may tunog",
+    "off": "Pasok nang naka-mute"
+  },
+  "intro": {
+    "tap": "I-tap kahit saan para magpatuloy",
+    "chooseLang": "Piliin ang wika mo"
+  },
+  "menu": {
+    "start": "Simulan",
+    "continue": "Ituloy",
+    "story": "Story Video",
+    "leaderboard": "Leaderboard",
+    "language": "Wika"
+  },
+  "name": {
+    "title": "Ano'ng pangalan mo?",
+    "placeholder": "Pangalan mo",
+    "done": "Tapos na"
+  },
+  "team": {
+    "title": "Sumali sa isang team",
+    "create": "Gumawa ng team",
+    "join": "Sumali sa team",
+    "createTitle": "Pangalanan ang team mo",
+    "namePlaceholder": "Pangalan ng team",
+    "createBtn": "Gumawa",
+    "joinTitle": "Ilagay ang 4-digit na team code",
+    "codePlaceholder": "hal. 4827",
+    "joinBtn": "Sumali",
+    "autoJoin": "Sumasali sa team {code}",
+    "scanBtn": "I-scan para sumali",
+    "scanTitle": "I-scan ang QR code ng team"
+  },
+  "teamModal": {
+    "title": "Ang Team Ko",
+    "code": "Team code",
+    "members": "Mga miyembro",
+    "you": "ako",
+    "close": "Isara"
+  },
+  "levels": {
+    "title": "Mga Medyas",
+    "waitStart": "Hinihintay pa ang host na simulan ang laro",
+    "finalLocked": "Buksan lahat ng 6 na medyas para ma-unlock",
+    "finalReady": "Na-unlock na ang huling medyas!",
+    "notStarted": "Hindi pa nagsisimula ang laro",
+    "solvedBy": "Binuksan ni {name}",
+    "ended": "Tapos na ang laro. Tingnan ang leaderboard para sa final ranking!"
+  },
+  "level": {
+    "names": {
+      "1": "Reindeer",
+      "2": "Kendi",
+      "3": "Sleigh",
+      "4": "Christmas Tree",
+      "5": "Kampana",
+      "6": "Bituin",
+      "7": "Snow"
+    },
+    "timer": "Oras",
+    "replay": "Hindi bilang ang replay",
+    "answer": "Sagot mo",
+    "submit": "Isumite",
+    "wrong": "Malapit na, subukan ulit!",
+    "cooldown": "Subukan ulit sa {s}s",
+    "wip": "Ginagawa pa ang puzzle na ito",
+    "devAnswer": "(testing) Sagot: {answer}",
+    "loading": "Naglo-load"
+  },
+  "final": {
+    "question": "Galing sa iba't ibang wika ang 6 na grupong ito. Hanapin ang grupong may pinakamaraming salitang konektado sa \"snow\".",
+    "group": "Grupo {g}",
+    "locked": "Mali ang sagot, maghihintay ang buong team",
+    "lockedBy": "Maling grupo ang napili ni {name}",
+    "confirm": "Grupo {g} na ba? Kapag mali, maghihintay ang buong team.",
+    "copied": "Na-copy: {w}",
+    "copyFail": "Hindi ma-copy. I-long press ang salita para i-copy.",
+    "submitGroup": "Grupo {g}, final answer!",
+    "waitSubmit": "Puwede ulit mag-submit sa loob ng {t}"
+  },
+  "success": {
+    "title": "Na-solve ang puzzle!",
+    "yourTime": "Oras mo",
+    "teamTime": "Oras ng team",
+    "firstBy": "Unang naka-solve",
+    "you": "ikaw",
+    "back": "Balik sa mga medyas",
+    "replayNote": "Hindi bilang ang round na ito"
+  },
+  "board": {
+    "title": "Leaderboard",
+    "empty": "Wala pang team, gumawa na ng isa!",
+    "solved": "Na-solve",
+    "total": "Kabuuang oras",
+    "you": "Team ko",
+    "final": "Final ranking",
+    "live": "Live ranking"
+  },
+  "story": {
+    "title": "Story Video",
+    "notReady": "Paparating na ang video, abangan!"
+  },
+  "lang": {
+    "title": "Wika"
+  },
+  "errors": {
+    "network": "May problema sa network, subukan ulit",
+    "generic": "May nangyaring mali, subukan ulit",
+    "name_empty": "Pakilagay ang pangalan mo",
+    "team_name_empty": "Pakilagay ang pangalan ng team",
+    "team_name_taken": "May gumagamit na ng pangalang iyan, iba na lang",
+    "team_not_found": "Walang team na may ganyang code",
+    "already_in_team": "Nasa isang team ka na",
+    "not_started": "Hindi pa nagsisimula ang laro",
+    "final_locked": "Buksan muna ang unang 6 na medyas",
+    "no_team": "Sumali muna sa isang team",
+    "no_player": "Pakilagay ulit ang pangalan mo",
+    "game_ended": "Tapos na ang laro",
+    "camera": "Hindi mabuksan ang camera. I-check ang permissions o i-type ang code.",
+    "bad_qr": "Hindi iyan QR code ng team",
+    "camera_https": "Gumagana lang ang camera sa https na page. I-type na lang ang team code.",
+    "team_locked": "Mali ang sagot, kailangang maghintay ng buong team"
+  },
+  "a11y": {
+    "back": "Bumalik",
+    "musicOn": "I-on ang music",
+    "musicOff": "I-off ang music",
+    "team": "Info ng team"
+  },
+  "finale": {
+    "title": "Isang huling hakbang!",
+    "step1": "Hanapin ang nakakandadong pinto sa venue",
+    "step2": "Buksan ang kandado gamit ang code na ito",
+    "step3": "Nasa likod ng pinto si Santa, may regalo siya para sa bawat ka-team!"
+  },
+  "candy": {
+    "question": "Paikutin ang mga block para mahanap ang 5 nakatagong matamis",
+    "found": "Nahanap: {name}!",
+    "names": {
+      "lollipop": "Lollipop",
+      "chocolate": "Tsokolate",
+      "candycane": "Candy cane",
+      "gummy": "Gummy bear",
+      "hardcandy": "Fruit candy"
+    }
+  },
+  "reindeer": {
+    "question": "Hanapin ang {total} reindeer na nagtatago sa bayan. Puwedeng galawin ang mga pinto, kotse, kahon at snowman.",
+    "found": "May nahanap ka! {n}/{total}"
+  },
+  "sleigh": {
+    "question": "Pindutin nang matagal ang kaliwa o kanan para lumiko, kunin ang mga regalo para bumilis, pumasok sa top 3 para pumasa",
+    "go": "GO!",
+    "place": "Ika-{n} na puwesto",
+    "win": "Pasado ka!",
+    "retry": "Subukan ulit"
+  },
+  "tree": {
+    "question": "I-swipe ang mga bagay na sinasabit sa Christmas tree, iwasan ang iba. {pass} points para pumasa.",
+    "passLine": "pasado {pass}",
+    "win": "Pasado ka!",
+    "retry": "Subukan ulit"
+  },
+  "bells": {
+    "question": "Tandaan ang pagkakasunod ng mga kampana at patunugin ulit. Makuha nang tama ang 7 nota para pumasa.",
+    "start": "Makinig",
+    "listen": "Makinig",
+    "yourTurn": "Ikaw na",
+    "replay": "Pakinggan ulit",
+    "wrong": "Maling kampana, makinig ulit",
+    "win": "Lahat tama!"
+  },
+  "stars": {
+    "question": "Maglagay ng 1 bituin sa bawat row, column at kulay na area. Bawal magdikit ang mga bituin, kahit pahilis.",
+    "rule1": "I-tap para maglagay ng bituin, i-tap ulit para alisin",
+    "clear": "Burahin lahat"
+  }
+}

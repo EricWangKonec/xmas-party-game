@@ -8,6 +8,9 @@ import pt from './locales/pt.json';
 import vi from './locales/vi.json';
 import ja from './locales/ja.json';
 import ko from './locales/ko.json';
+import fil from './locales/fil.json';
+import id from './locales/id.json';
+import hi from './locales/hi.json';
 
 // 语言列表：显示用各自的母语名称
 export const LANGUAGES = [
@@ -20,6 +23,9 @@ export const LANGUAGES = [
   { code: 'vi', label: 'Tiếng Việt' },
   { code: 'ja', label: '日本語' },
   { code: 'ko', label: '한국어' },
+  { code: 'fil', label: 'Filipino' },
+  { code: 'id', label: 'Bahasa Indonesia' },
+  { code: 'hi', label: 'हिन्दी' },
 ];
 const CODES = LANGUAGES.map((l) => l.code);
 const KEY = 'xs_lang';
@@ -30,6 +36,8 @@ function detect() {
     const l = String(raw).toLowerCase();
     if (l.startsWith('zh')) return /hant|tw|hk|mo/.test(l) ? 'zh-Hant' : 'zh-Hans';
     const base = l.split('-')[0];
+    if (base === 'tl' || base === 'fil') return 'fil';
+    if (base === 'in') return 'id'; // 老设备上印尼语是 in
     if (CODES.includes(base)) return base;
   }
   return 'en';
@@ -39,7 +47,7 @@ export const i18n = createI18n({
   legacy: false,
   locale: detect(),
   fallbackLocale: 'en',
-  messages: { en, 'zh-Hans': zhHans, 'zh-Hant': zhHant, es, fr, pt, vi, ja, ko },
+  messages: { en, 'zh-Hans': zhHans, 'zh-Hant': zhHant, es, fr, pt, vi, ja, ko, fil, id, hi },
 });
 
 export function setLanguage(code) {

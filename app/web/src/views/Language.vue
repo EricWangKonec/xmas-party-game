@@ -16,7 +16,7 @@ function pick(code) {
 
 <template>
   <div class="page">
-    <div class="col stagger">
+    <div class="col stagger lang-grid">
       <button v-for="l in LANGUAGES" :key="l.code" class="ginger-btn small wide" :class="{ green: locale === l.code }" @click="pick(l.code)">
         {{ l.label }}<Icon v-if="locale === l.code" name="check" class="ck" />
       </button>
@@ -25,6 +25,7 @@ function pick(code) {
 </template>
 
 <style scoped>
-.col { gap: 14px; }
+.lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; }
+.lang-grid .ginger-btn { padding: 8px 6px; font-size: 16px; }
 .ck { width: 20px; height: 20px; position: relative; }
 </style>

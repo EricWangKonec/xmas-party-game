@@ -34,7 +34,7 @@
     "joinTitle": "Digite o código de 4 dígitos",
     "codePlaceholder": "ex.: 4827",
     "joinBtn": "Entrar",
-    "autoJoin": "Entrando na equipe {code}…",
+    "autoJoin": "Entrando na equipe {code}",
     "scanBtn": "Escanear para entrar",
     "scanTitle": "Escanear QR code da equipe"
   },
@@ -47,12 +47,12 @@
   },
   "levels": {
     "title": "Meias",
-    "waitStart": "Aguardando o anfitrião iniciar o jogo…",
+    "waitStart": "Aguardando o anfitrião iniciar o jogo",
     "finalLocked": "Abra as 6 meias para desbloquear",
     "finalReady": "A última meia foi desbloqueada!",
     "notStarted": "O jogo ainda não começou",
     "solvedBy": "Aberta por {name}",
-    "ended": "O jogo acabou — veja a classificação final!"
+    "ended": "O jogo acabou, veja a classificação final!"
   },
   "level": {
     "names": {
@@ -65,23 +65,23 @@
       "7": "Neve"
     },
     "timer": "Tempo",
-    "replay": "Sua equipe já resolveu · jogar de novo não conta",
+    "replay": "Jogar de novo não conta",
     "answer": "Sua resposta",
     "submit": "Enviar",
-    "wrong": "Ainda não — tente de novo!",
+    "wrong": "Ainda não, tente de novo!",
     "cooldown": "Tente de novo em {s} s",
     "wip": "Este enigma ainda está sendo criado",
     "devAnswer": "(teste) Resposta: {answer}",
-    "loading": "Carregando…"
+    "loading": "Carregando"
   },
   "final": {
-    "question": "Estes 6 grupos de palavras vêm de idiomas e culturas diferentes. Encontre o grupo com mais palavras ou pistas relacionadas a “neve”.",
+    "question": "Estes 6 grupos vêm de idiomas diferentes. Encontre o que tem mais palavras ligadas a “neve”.",
     "group": "Grupo {g}",
-    "locked": "Resposta errada — a equipe inteira precisa esperar",
+    "locked": "Resposta errada, a equipe inteira precisa esperar",
     "lockedBy": "{name} escolheu o grupo errado",
-    "confirm": "Escolher o grupo {g}? Se estiver errado, a equipe inteira terá de esperar.",
+    "confirm": "Escolher o grupo {g}? Se errar, a equipe inteira espera.",
     "copied": "Copiado: {w}",
-    "copyFail": "Não foi possível copiar — toque e segure a palavra para copiar",
+    "copyFail": "Não foi possível copiar, toque e segure a palavra para copiar",
     "submitGroup": "É o grupo {g}!",
     "waitSubmit": "Vocês podem responder de novo em {t}"
   },
@@ -91,13 +91,12 @@
     "teamTime": "Tempo da equipe",
     "firstBy": "Resolvido primeiro por",
     "you": "você",
-    "digit": "Um número caiu da meia",
     "back": "Voltar às meias",
-    "replayNote": "Sua equipe já tinha resolvido, então esta vez não conta"
+    "replayNote": "Desta vez não conta"
   },
   "board": {
     "title": "Classificação",
-    "empty": "Ainda não há equipes — crie uma!",
+    "empty": "Ainda não há equipes, crie uma!",
     "solved": "Resolvidos",
     "total": "Tempo total",
     "you": "Minha equipe",
@@ -106,17 +105,17 @@
   },
   "story": {
     "title": "Vídeo da história",
-    "notReady": "O vídeo está a caminho — aguarde!"
+    "notReady": "O vídeo está a caminho, aguarde!"
   },
   "lang": {
     "title": "Idioma"
   },
   "errors": {
-    "network": "Problema de conexão — tente de novo",
-    "generic": "Algo deu errado — tente de novo",
+    "network": "Problema de conexão, tente de novo",
+    "generic": "Algo deu errado, tente de novo",
     "name_empty": "Digite seu nome",
     "team_name_empty": "Digite um nome de equipe",
-    "team_name_taken": "Esse nome já está em uso — tente outro",
+    "team_name_taken": "Esse nome já está em uso, tente outro",
     "team_not_found": "Nenhuma equipe com esse código",
     "already_in_team": "Você já está em uma equipe",
     "not_started": "O jogo ainda não começou",
@@ -124,10 +123,10 @@
     "no_team": "Entre em uma equipe primeiro",
     "no_player": "Digite seu nome novamente",
     "game_ended": "O jogo acabou",
-    "camera": "Não foi possível abrir a câmera — verifique as permissões ou digite o código",
+    "camera": "Não foi possível abrir a câmera, verifique as permissões ou digite o código",
     "bad_qr": "Esse não é um QR code de equipe",
-    "camera_https": "A câmera só funciona em páginas https — digite o código da equipe",
-    "team_locked": "Resposta errada — a equipe inteira precisa esperar"
+    "camera_https": "A câmera só funciona em páginas https, digite o código da equipe",
+    "team_locked": "Resposta errada, a equipe inteira precisa esperar"
   },
   "a11y": {
     "back": "Voltar",
@@ -139,10 +138,10 @@
     "title": "Último passo!",
     "step1": "Encontre a porta trancada no local",
     "step2": "Abra o cadeado com este código",
-    "step3": "O Papai Noel está atrás da porta — ele tem um presente para cada membro da equipe!"
+    "step3": "O Papai Noel está atrás da porta, ele tem um presente para cada membro da equipe!"
   },
   "candy": {
-    "question": "Arraste para girar e encontre os 5 doces escondidos nos blocos de ângulos diferentes",
+    "question": "Gire os blocos e encontre os 5 doces escondidos",
     "found": "Encontrado: {name}!",
     "names": {
       "lollipop": "Pirulito",
@@ -153,37 +152,34 @@
     }
   },
   "reindeer": {
-    "question": "{total} renas do Papai Noel se esconderam na cidade! Mexa em portas, cortinas, sinos, carros, caixas, árvores, presentes e bonecos de neve… e olhe o céu.",
-    "found": "Achou uma rena! ({n}/{total})"
+    "question": "Encontre as {total} renas escondidas na cidade. Portas, carros, caixas e bonecos de neve podem ser mexidos.",
+    "found": "Achou uma! {n}/{total}"
   },
   "sleigh": {
-    "question": "Corrida de trenós! Segure à esquerda ou à direita para virar, pegue presentes para acelerar, desvie da neve e termine entre os 3 primeiros.",
+    "question": "Segure à esquerda ou à direita para virar, pegue presentes para acelerar e termine entre os 3 primeiros",
     "go": "JÁ!",
     "place": "{n}º lugar",
-    "win": "Top 3 — passou!",
-    "retry": "Tentar de novo",
-    "need": "É preciso terminar entre os 3 primeiros"
+    "win": "Passou!",
+    "retry": "Tentar de novo"
   },
   "tree": {
-    "question": "Hora de enfeitar a árvore! Deslize ou toque no que combina com a árvore de Natal (+10) e evite o resto (-15). {pass} pontos para passar.",
+    "question": "Deslize sobre o que combina com a árvore de Natal e evite o resto. {pass} pontos para passar.",
     "passLine": "mínimo {pass}",
-    "win": "Árvore enfeitada!",
-    "fail": "Quase — tente de novo",
+    "win": "Passou!",
     "retry": "Tentar de novo"
   },
   "bells": {
-    "question": "Lembre a ordem em que os sinos tocam e toque igual. Cada rodada tem uma nota a mais — acerte 7 para passar.",
+    "question": "Lembre a ordem dos sinos e toque igual. Acerte 7 notas para passar.",
     "start": "Ouvir",
-    "listen": "Ouça com atenção…",
+    "listen": "Ouça",
     "yourTurn": "Sua vez",
     "replay": "Ouvir de novo",
-    "wrong": "Sino errado — ouça de novo",
+    "wrong": "Sino errado, ouça de novo",
     "win": "Tudo certo!"
   },
   "stars": {
-    "question": "Coloque exatamente 1 estrela em cada linha, cada coluna e cada área colorida. As estrelas não podem se tocar, nem na diagonal.",
-    "rule1": "Toque uma vez para estrela e de novo para marcar ×",
-    "rule2": "Estrelas vermelhas quebram uma regra",
+    "question": "Coloque 1 estrela em cada linha, coluna e área de cor. As estrelas não podem se tocar, nem na diagonal.",
+    "rule1": "Toque para pôr uma estrela e de novo para tirar",
     "clear": "Limpar tudo"
   }
 }

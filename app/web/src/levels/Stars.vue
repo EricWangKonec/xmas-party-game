@@ -1,8 +1,8 @@
 <script setup>
 // 星星关：星星战役（Star Battle）。6×6 格子分成 6 个色块，
 // 每行、每列、每个色块恰好 1 颗星，任意两颗星不能相邻（含斜对角）
-// 点格子：空 → 星星 → 小叉（自己做标记）→ 空；违反规则的星星实时标红
-// 降难度：开局给 1 颗锁定的提示星；每颗星所在的行/列/色块/周围 8 格自动变暗（不能再放）
+// 点一下放星星，再点一下收起；违反规则的星星实时标红
+// 降难度：每颗星所在的行/列/色块/周围 8 格自动变暗（不能再放）
 // 每队按队伍码分到题库里的一道题（同队一样，可以一起推理）
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -20,22 +20,16 @@ const code = store.team?.code ?? '0';
 const puzzle = PUZZLES[[...code].reduce((s, ch) => s * 31 + ch.charCodeAt(0), 7) % PUZZLES.length];
 const region = puzzle.regions.map((row) => [...row].map(Number));
 const REGION_COLORS = ['#f6c9c9', '#cfe9d6', '#cfe0f5', '#f7e3b0', '#e3d3ef', '#f8d6b8'];
-// 提示星：按队伍码选一行，直接放在正确位置
-const GIVEN_ROW = [...code].reduce((s, ch) => s + ch.charCodeAt(0), 3) % N;
-const GIVEN = [GIVEN_ROW, puzzle.solution[GIVEN_ROW]];
-const isGiven = (r, c) => r === GIVEN[0] && c === GIVEN[1];
+
 
 const replay = !!props.info?.mySolvedAt;
 const KEY = `xs_stars_${code}_${store.player?.id}`;
-// 0 空 / 1 星星 / 2 小叉
-const grid = ref(replay ? Array.from({ length: N }, () => Array(N).fill(0)) : load(KEY, null) ?? Array.from({ length: N }, () => Array(N).fill(0)));
+// 0 空 / 1 星星
+const grid = ref((replay ? null : load(KEY, null))?.map((row) => row.map((v) => (v === 1 ? 1 : 0))) ?? Array.from({ length: N }, () => Array(N).fill(0)));
 const done = ref(false);
 const failed = ref(false);
 
-const stars = computed(() => {
-  const s = grid.value.flatMap((row, r) => row.map((v, c) => (v === 1 && !isGiven(r, c) ? [r, c] : null)).filter(Boolean));
-  return [GIVEN, ...s];
-});
+const stars = computed(() => grid.value.flatMap((row, r) => row.map((v, c) => (v === 1 ? [r, c] : null)).filter(Boolean)));
 // 被已有星星「挡住」的格子（同行/同列/同色块/相邻），自动变暗
 const blocked = computed(() => {
   const set = new Set();
@@ -68,9 +62,9 @@ function borders(r, c) {
 }
 
 function tap(r, c) {
-  if (done.value || isGiven(r, c)) return;
+  if (done.value) return;
   const g = grid.value.map((row) => [...row]);
-  g[r][c] = (g[r][c] + 1) % 3;
+  g[r][c] = g[r][c] === 1 ? 0 : 1;
   grid.value = g;
   if (!replay) save(KEY, g);
   sfx('tap');
@@ -98,17 +92,16 @@ if (props.info?.devAnswer) window.__stars = { puzzle, tap }; // 仅测试模式
     <div class="board-wrap">
       <div class="board" :class="{ won: done }">
         <template v-for="(row, r) in grid" :key="r">
-          <button v-for="(v, c) in row" :key="c" class="cell" :class="{ blocked: blocked.has(`${r},${c}`) && v !== 1 && !isGiven(r, c), given: isGiven(r, c) }" :style="{ background: REGION_COLORS[region[r][c]], ...borders(r, c) }" @click="tap(r, c)">
-            <svg v-if="isGiven(r, c) || v === 1" class="star" :class="{ bad: bad.has(`${r},${c}`), fixed: isGiven(r, c) }" viewBox="0 0 64 64">
+          <button v-for="(v, c) in row" :key="c" class="cell" :class="{ blocked: blocked.has(`${r},${c}`) && v !== 1 }" :style="{ background: REGION_COLORS[region[r][c]], ...borders(r, c) }" @click="tap(r, c)">
+            <svg v-if="v === 1" class="star" :class="{ bad: bad.has(`${r},${c}`) }" viewBox="0 0 64 64">
               <polygon points="32,5 39.5,23.6 59.5,24.8 44,37.6 49,57 32,46 15,57 20,37.6 4.5,24.8 24.5,23.6" />
             </svg>
-            <svg v-else-if="v === 2" class="cross" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" /></svg>
           </button>
         </template>
       </div>
     </div>
     <div class="rules">
-      <span>{{ t('stars.rule1') }}</span><span>{{ t('stars.rule2') }}</span>
+      <span>{{ t('stars.rule1') }}</span>
     </div>
     <div class="actions">
       <span class="count">★ {{ stars.length }} / {{ N }}</span>
@@ -133,15 +126,12 @@ if (props.info?.devAnswer) window.__stars = { puzzle, tap }; // 仅测试模式
 .cell { position: relative; min-width: 0; min-height: 0; overflow: hidden; border: 0 solid #5e3313; padding: 0; cursor: pointer; }
 .cell > svg { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
 .cell.blocked::after { content: ''; position: absolute; inset: 0; background: rgba(60, 30, 10, .32); pointer-events: none; }
-.cell.given { cursor: default; }
 .cell:active { filter: brightness(.92); }
-.star.fixed { fill: #f4c04e; stroke: #8a5a10; stroke-width: 4; filter: drop-shadow(0 0 6px rgba(255,255,255,.9)); animation: none; }
 .star { width: 72%; height: 72%; fill: #f4c04e; stroke: #c98d1a; stroke-width: 3; stroke-linejoin: round; animation: pop-in .35s var(--bounce); filter: drop-shadow(0 2px 0 rgba(0,0,0,.2)); }
 .star.bad { fill: #ff6b6b; stroke: #9e1d2a; animation: pop-in .35s var(--bounce), wob .5s; }
 .won .star { animation: twinkle 1s ease-in-out infinite alternate; }
 @keyframes twinkle { to { filter: drop-shadow(0 0 8px #fff3b0); transform: scale(1.08); } }
 @keyframes wob { 30% { rotate: -12deg; } 60% { rotate: 10deg; } }
-.cross { width: 42%; height: 42%; fill: none; stroke: rgba(94,51,19,.55); stroke-width: 2.6; stroke-linecap: round; }
 .rules { display: flex; flex-direction: column; align-items: center; font-size: 13px; color: var(--muted); font-weight: 800; text-align: center; line-height: 1.4; }
 .actions { display: flex; align-items: center; gap: 12px; }
 .count { font-weight: 900; font-size: 18px; color: var(--gold); }

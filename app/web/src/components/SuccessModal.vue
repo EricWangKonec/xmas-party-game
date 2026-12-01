@@ -33,7 +33,6 @@ const firstName = computed(() => {
       <h2 class="page-title">{{ t('success.title') }}</h2>
 
       <template v-if="result.digit">
-        <div class="lbl">{{ t('success.digit') }}</div>
         <div class="digit">{{ result.digit }}</div>
       </template>
 

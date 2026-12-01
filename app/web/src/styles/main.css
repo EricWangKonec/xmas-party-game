@@ -25,7 +25,7 @@
   --muted: #f3dcc0;
 
   --font-title: 'Mountains of Christmas', 'ZCOOL KuaiLe', 'Nunito', system-ui, sans-serif;
-  --font-body: 'Nunito', 'ZCOOL KuaiLe', system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans', 'Noto Sans CJK SC', 'Malgun Gothic', sans-serif;
+  --font-body: 'Nunito', 'ZCOOL KuaiLe', system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans', 'Noto Sans CJK SC', 'Malgun Gothic', 'Kohinoor Devanagari', 'Noto Sans Devanagari', sans-serif;
 
   --bounce: cubic-bezier(.34, 1.56, .64, 1);
   --top-h: 64px;
@@ -33,6 +33,7 @@
 }
 /* 中日韩标题不用拉丁花体 */
 :lang(zh-Hans) { --font-title: 'ZCOOL KuaiLe', 'Nunito', system-ui, sans-serif; }
+:lang(hi) { --font-title: 'Nunito', system-ui, 'Kohinoor Devanagari', 'Noto Sans Devanagari', sans-serif; }
 :lang(zh-Hant), :lang(ja), :lang(ko) { --font-title: 'Nunito', system-ui, 'PingFang TC', 'Hiragino Sans', 'Malgun Gothic', sans-serif; }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -50,7 +51,9 @@ body {
   user-select: none;
 }
 input, textarea { -webkit-user-select: text; user-select: text; }
-button { font: inherit; color: inherit; }
+button { font: inherit; color: inherit; touch-action: manipulation; }
+/* 防止快速连点触发网页双击放大 */
+html, body { touch-action: manipulation; }
 #app { min-height: 100%; }
 
 .title-font { font-family: var(--font-title); }
@@ -185,6 +188,8 @@ button { font: inherit; color: inherit; }
 .stagger > *:nth-child(8) { animation-delay: .54s; }
 .stagger > *:nth-child(9) { animation-delay: .61s; }
 .stagger > *:nth-child(10) { animation-delay: .68s; }
+.stagger > *:nth-child(11) { animation-delay: .75s; }
+.stagger > *:nth-child(12) { animation-delay: .82s; }
 
 .shake { animation: shake .45s; }
 @keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }

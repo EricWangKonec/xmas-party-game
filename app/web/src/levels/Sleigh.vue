@@ -90,7 +90,6 @@ onBeforeUnmount(() => {
         <div v-if="hud.state === 'finished'" class="result ginger-panel">
           <p class="place">{{ t('sleigh.place', { n: hud.finished.place }) }}</p>
           <p v-if="hud.finished.place <= PASS_PLACE" class="pass">{{ t('sleigh.win') }}</p>
-          <p v-else class="need">{{ t('sleigh.need') }}</p>
           <button v-if="hud.finished.place > PASS_PLACE" class="ginger-btn red wide" @click="retry">{{ t('sleigh.retry') }}</button>
           <button v-else-if="failed" class="ginger-btn red wide" @click="finish">{{ t('level.submit') }}</button>
         </div>

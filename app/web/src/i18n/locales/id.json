@@ -1,0 +1,185 @@
+{
+  "app": {
+    "title": "Sinterklas yang Hilang",
+    "subtitle": "Temukan dia sebelum malam Natal!"
+  },
+  "sound": {
+    "title": "Lebih seru dengan suara",
+    "on": "Masuk dengan suara",
+    "off": "Masuk tanpa suara"
+  },
+  "intro": {
+    "tap": "Ketuk di mana saja untuk lanjut",
+    "chooseLang": "Pilih bahasa"
+  },
+  "menu": {
+    "start": "Mulai",
+    "continue": "Lanjutkan",
+    "story": "Video Cerita",
+    "leaderboard": "Papan Skor",
+    "language": "Bahasa"
+  },
+  "name": {
+    "title": "Siapa namamu?",
+    "placeholder": "Namamu",
+    "done": "Selesai"
+  },
+  "team": {
+    "title": "Gabung tim",
+    "create": "Buat tim",
+    "join": "Gabung tim",
+    "createTitle": "Beri nama timmu",
+    "namePlaceholder": "Nama tim",
+    "createBtn": "Buat",
+    "joinTitle": "Masukkan 4 digit kode tim",
+    "codePlaceholder": "contoh: 4827",
+    "joinBtn": "Gabung",
+    "autoJoin": "Bergabung ke tim {code}",
+    "scanBtn": "Pindai untuk gabung",
+    "scanTitle": "Pindai kode QR tim"
+  },
+  "teamModal": {
+    "title": "Timku",
+    "code": "Kode tim",
+    "members": "Anggota",
+    "you": "aku",
+    "close": "Tutup"
+  },
+  "levels": {
+    "title": "Kaus Kaki Natal",
+    "waitStart": "Menunggu pembawa acara memulai permainan",
+    "finalLocked": "Buka semua 6 kaus kaki untuk membuka kunci",
+    "finalReady": "Kaus kaki terakhir sudah terbuka!",
+    "notStarted": "Permainan belum dimulai",
+    "solvedBy": "Dibuka oleh {name}",
+    "ended": "Permainan sudah selesai. Lihat papan skor untuk peringkat akhir!"
+  },
+  "level": {
+    "names": {
+      "1": "Rusa Kutub",
+      "2": "Permen",
+      "3": "Kereta Salju",
+      "4": "Pohon Natal",
+      "5": "Lonceng",
+      "6": "Bintang",
+      "7": "Salju"
+    },
+    "timer": "Waktu",
+    "replay": "Main ulang tidak dihitung",
+    "answer": "Jawabanmu",
+    "submit": "Kirim",
+    "wrong": "Belum tepat, coba lagi!",
+    "cooldown": "Coba lagi dalam {s} detik",
+    "wip": "Teka-teki ini masih dibuat",
+    "devAnswer": "(uji coba) Jawaban: {answer}",
+    "loading": "Memuat"
+  },
+  "final": {
+    "question": "6 kelompok kata ini berasal dari bahasa yang berbeda. Temukan kelompok dengan kata paling banyak yang berhubungan dengan \"salju\".",
+    "group": "Kelompok {g}",
+    "locked": "Jawaban salah, seluruh tim harus menunggu",
+    "lockedBy": "{name} memilih kelompok yang salah",
+    "confirm": "Pilih kelompok {g}? Kalau salah, seluruh tim harus menunggu.",
+    "copied": "Tersalin: {w}",
+    "copyFail": "Gagal menyalin. Tekan lama kata itu untuk menyalinnya.",
+    "submitGroup": "Kelompok {g}, pasti!",
+    "waitSubmit": "Bisa kirim lagi dalam {t}"
+  },
+  "success": {
+    "title": "Teka-teki terpecahkan!",
+    "yourTime": "Waktumu",
+    "teamTime": "Waktu tim",
+    "firstBy": "Pertama dipecahkan oleh",
+    "you": "kamu",
+    "back": "Kembali ke kaus kaki",
+    "replayNote": "Permainan ini tidak dihitung"
+  },
+  "board": {
+    "title": "Papan Skor",
+    "empty": "Belum ada tim, ayo buat satu!",
+    "solved": "Terpecahkan",
+    "total": "Total waktu",
+    "you": "Timku",
+    "final": "Peringkat akhir",
+    "live": "Peringkat langsung"
+  },
+  "story": {
+    "title": "Video Cerita",
+    "notReady": "Videonya segera hadir, nantikan ya!"
+  },
+  "lang": {
+    "title": "Bahasa"
+  },
+  "errors": {
+    "network": "Ada masalah jaringan, silakan coba lagi",
+    "generic": "Terjadi kesalahan, silakan coba lagi",
+    "name_empty": "Silakan masukkan namamu",
+    "team_name_empty": "Silakan masukkan nama tim",
+    "team_name_taken": "Nama tim itu sudah dipakai, coba yang lain",
+    "team_not_found": "Tidak ada tim dengan kode itu",
+    "already_in_team": "Kamu sudah ada di sebuah tim",
+    "not_started": "Permainan belum dimulai",
+    "final_locked": "Buka dulu 6 kaus kaki pertama",
+    "no_team": "Silakan gabung tim dulu",
+    "no_player": "Silakan masukkan namamu lagi",
+    "game_ended": "Permainan sudah selesai",
+    "camera": "Kamera tidak bisa dibuka. Periksa izin atau ketik kodenya.",
+    "bad_qr": "Itu bukan kode QR tim",
+    "camera_https": "Kamera hanya bisa dipakai di halaman https. Silakan ketik kode tim.",
+    "team_locked": "Jawaban salah, seluruh tim harus menunggu"
+  },
+  "a11y": {
+    "back": "Kembali",
+    "musicOn": "Nyalakan musik",
+    "musicOff": "Matikan musik",
+    "team": "Info tim"
+  },
+  "finale": {
+    "title": "Satu langkah terakhir!",
+    "step1": "Cari pintu yang terkunci di lokasi acara",
+    "step2": "Buka gemboknya dengan kode ini",
+    "step3": "Sinterklas ada di balik pintu, dia punya hadiah untuk setiap anggota tim!"
+  },
+  "candy": {
+    "question": "Putar balok-balok untuk menemukan 5 permen tersembunyi",
+    "found": "Ketemu: {name}!",
+    "names": {
+      "lollipop": "Lolipop",
+      "chocolate": "Cokelat",
+      "candycane": "Permen tongkat",
+      "gummy": "Permen jeli beruang",
+      "hardcandy": "Permen buah"
+    }
+  },
+  "reindeer": {
+    "question": "Temukan {total} rusa kutub yang bersembunyi di kota. Pintu, mobil, peti, dan manusia salju bisa digeser.",
+    "found": "Ketemu satu! {n}/{total}"
+  },
+  "sleigh": {
+    "question": "Tahan kiri atau kanan untuk berbelok, ambil hadiah untuk melaju lebih cepat, masuk 3 besar untuk lulus",
+    "go": "AYO!",
+    "place": "Peringkat {n}",
+    "win": "Kamu lulus!",
+    "retry": "Coba lagi"
+  },
+  "tree": {
+    "question": "Geser benda yang cocok untuk pohon Natal, hindari yang lain. {pass} poin untuk lulus.",
+    "passLine": "lulus {pass}",
+    "win": "Kamu lulus!",
+    "retry": "Coba lagi"
+  },
+  "bells": {
+    "question": "Ingat urutan lonceng lalu bunyikan kembali. Bunyikan 7 nada dengan benar untuk lulus.",
+    "start": "Mulai dengar",
+    "listen": "Dengarkan baik-baik",
+    "yourTurn": "Giliranmu",
+    "replay": "Dengar lagi",
+    "wrong": "Lonceng salah, dengarkan lagi",
+    "win": "Semua benar!"
+  },
+  "stars": {
+    "question": "Letakkan 1 bintang di setiap baris, kolom, dan area warna. Bintang tidak boleh bersentuhan, termasuk secara diagonal.",
+    "rule1": "Ketuk untuk menaruh bintang, ketuk lagi untuk menghapusnya",
+    "clear": "Hapus semua"
+  }
+}

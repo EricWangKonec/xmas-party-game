@@ -101,8 +101,8 @@ const passPct = computed(() => (PASS / MAX) * 100);
             </g>
           </svg>
           <div class="ginger-panel verdict">
-            <p class="sc">{{ result.score }} <small>/ {{ t('tree.passLine', { pass: PASS }) }}</small></p>
-            <p class="msg">{{ result.pass ? t('tree.win') : t('tree.fail') }}</p>
+            <p class="sc">{{ result.score }} <small>/ {{ PASS }}</small></p>
+            <p v-if="result.pass" class="msg">{{ t('tree.win') }}</p>
             <button v-if="!result.pass" class="ginger-btn red wide" @click="sfx('tap'); countdown()">{{ t('tree.retry') }}</button>
             <button v-else-if="failed" class="ginger-btn red wide" @click="finish">{{ t('level.submit') }}</button>
           </div>

@@ -34,7 +34,7 @@
     "joinTitle": "Enter the 4-digit team code",
     "codePlaceholder": "e.g. 4827",
     "joinBtn": "Join",
-    "autoJoin": "Joining team {code}…",
+    "autoJoin": "Joining team {code}",
     "scanBtn": "Scan to join",
     "scanTitle": "Scan team QR code"
   },
@@ -47,12 +47,12 @@
   },
   "levels": {
     "title": "Stockings",
-    "waitStart": "Waiting for the host to start the game…",
+    "waitStart": "Waiting for the host to start the game",
     "finalLocked": "Open all 6 stockings to unlock",
     "finalReady": "The last stocking is unlocked!",
     "notStarted": "The game hasn't started yet",
     "solvedBy": "Opened by {name}",
-    "ended": "The game is over — check the leaderboard for the final ranking!"
+    "ended": "The game is over. Check the leaderboard for the final ranking!"
   },
   "level": {
     "names": {
@@ -65,23 +65,23 @@
       "7": "Snow"
     },
     "timer": "Time",
-    "replay": "Already solved by your team · replay doesn't count",
+    "replay": "Replay doesn't count",
     "answer": "Your answer",
     "submit": "Submit",
-    "wrong": "Not quite — try again!",
+    "wrong": "Not quite, try again!",
     "cooldown": "Try again in {s}s",
     "wip": "This puzzle is still being made",
     "devAnswer": "(testing) Answer: {answer}",
-    "loading": "Loading…"
+    "loading": "Loading"
   },
   "final": {
-    "question": "These 6 groups of words come from different languages and cultures. Find the group with the most words or clues related to \"snow\".",
+    "question": "These 6 groups come from different languages. Find the group with the most words linked to \"snow\".",
     "group": "Group {g}",
-    "locked": "Wrong answer — the whole team has to wait",
+    "locked": "Wrong answer, the whole team waits",
     "lockedBy": "{name} picked the wrong group",
-    "confirm": "Go with group {g}? If it is wrong, the whole team has to wait.",
+    "confirm": "Go with group {g}? If it is wrong, the whole team waits.",
     "copied": "Copied: {w}",
-    "copyFail": "Couldn't copy — long-press the word to copy it",
+    "copyFail": "Couldn't copy. Long-press the word to copy it.",
     "submitGroup": "Group {g} it is!",
     "waitSubmit": "You can submit again in {t}"
   },
@@ -91,13 +91,12 @@
     "teamTime": "Team time",
     "firstBy": "First solved by",
     "you": "you",
-    "digit": "A number fell out of the stocking",
     "back": "Back to stockings",
-    "replayNote": "Your team already solved this, so this run doesn't count"
+    "replayNote": "This run doesn't count"
   },
   "board": {
     "title": "Leaderboard",
-    "empty": "No teams yet — go create one!",
+    "empty": "No teams yet, go create one!",
     "solved": "Solved",
     "total": "Total time",
     "you": "My team",
@@ -106,17 +105,17 @@
   },
   "story": {
     "title": "Story Video",
-    "notReady": "The video is on its way — stay tuned!"
+    "notReady": "The video is on its way, stay tuned!"
   },
   "lang": {
     "title": "Language"
   },
   "errors": {
-    "network": "Network hiccup — please try again",
-    "generic": "Something went wrong — please try again",
+    "network": "Network problem, please try again",
+    "generic": "Something went wrong, please try again",
     "name_empty": "Please enter your name",
     "team_name_empty": "Please enter a team name",
-    "team_name_taken": "That team name is taken — try another",
+    "team_name_taken": "That team name is taken, try another",
     "team_not_found": "No team with that code",
     "already_in_team": "You're already in a team",
     "not_started": "The game hasn't started yet",
@@ -124,10 +123,10 @@
     "no_team": "Please join a team first",
     "no_player": "Please enter your name again",
     "game_ended": "The game is over",
-    "camera": "Can't open the camera — check permissions or type the code",
+    "camera": "Can't open the camera. Check permissions or type the code.",
     "bad_qr": "That's not a team QR code",
-    "camera_https": "The camera only works on https pages — please type the team code instead",
-    "team_locked": "Wrong answer — the whole team has to wait"
+    "camera_https": "The camera only works on https pages. Please type the team code.",
+    "team_locked": "Wrong answer, the whole team has to wait"
   },
   "a11y": {
     "back": "Back",
@@ -139,10 +138,10 @@
     "title": "One last step!",
     "step1": "Find the locked door at the venue",
     "step2": "Open the lock with this code",
-    "step3": "Santa is behind the door — he has a gift for every teammate!"
+    "step3": "Santa is behind the door, he has a gift for every teammate!"
   },
   "candy": {
-    "question": "Drag to rotate and find the 5 sweets hidden in the blocks from different angles",
+    "question": "Turn the blocks to find the 5 hidden sweets",
     "found": "Found: {name}!",
     "names": {
       "lollipop": "Lollipop",
@@ -153,37 +152,34 @@
     }
   },
   "reindeer": {
-    "question": "{total} of Santa's reindeer are hiding in town! Try the doors, curtains, bells, cars, crates, trees, gifts and snowmen — and check the sky.",
-    "found": "Found a reindeer! ({n}/{total})"
+    "question": "Find the {total} reindeer hiding in town. Doors, cars, crates and snowmen can all be moved.",
+    "found": "Found one! {n}/{total}"
   },
   "sleigh": {
-    "question": "Reindeer sleigh race! Hold the left or right side to steer, grab gifts to boost, dodge snow piles — finish in the top 3 to pass.",
+    "question": "Hold left or right to steer, grab gifts to speed up, finish top 3 to pass",
     "go": "GO!",
     "place": "{n}th place",
-    "win": "Top 3 — you pass!",
-    "retry": "Try again",
-    "need": "You need a top-3 finish"
+    "win": "You pass!",
+    "retry": "Try again"
   },
   "tree": {
-    "question": "Time to decorate the tree! Swipe or tap things that belong on a Christmas tree (+10), avoid the ones that don't (-15). {pass} points to pass.",
+    "question": "Swipe things that go on a Christmas tree, avoid the rest. {pass} points to pass.",
     "passLine": "pass {pass}",
-    "win": "Tree decorated!",
-    "fail": "Not quite — try again",
+    "win": "You pass!",
     "retry": "Try again"
   },
   "bells": {
-    "question": "Remember the order the bells ring, then ring them back. Each round adds a note — get 7 right to pass.",
+    "question": "Remember the bell order and ring it back. Get 7 notes right to pass.",
     "start": "Listen",
-    "listen": "Listen carefully…",
+    "listen": "Listen",
     "yourTurn": "Your turn",
     "replay": "Hear it again",
-    "wrong": "Wrong bell — listen again",
+    "wrong": "Wrong bell, listen again",
     "win": "All correct!"
   },
   "stars": {
-    "question": "Put exactly 1 star in every row, every column and every coloured area. Stars can't touch, not even diagonally.",
-    "rule1": "Tap once for a star, again for an × note",
-    "rule2": "Red stars break a rule",
+    "question": "Put 1 star in every row, column and colour area. Stars can't touch, not even diagonally.",
+    "rule1": "Tap to place a star, tap again to remove it",
     "clear": "Clear all"
   }
 }

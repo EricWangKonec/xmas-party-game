@@ -34,7 +34,7 @@
     "joinTitle": "Introduce el código de 4 dígitos",
     "codePlaceholder": "p. ej. 4827",
     "joinBtn": "Unirse",
-    "autoJoin": "Uniéndote al equipo {code}…",
+    "autoJoin": "Uniéndote al equipo {code}",
     "scanBtn": "Escanear para unirse",
     "scanTitle": "Escanear código QR del equipo"
   },
@@ -47,7 +47,7 @@
   },
   "levels": {
     "title": "Calcetines",
-    "waitStart": "Esperando a que el anfitrión empiece el juego…",
+    "waitStart": "Esperando a que el anfitrión empiece el juego",
     "finalLocked": "Abre los 6 calcetines para desbloquearlo",
     "finalReady": "¡El último calcetín está desbloqueado!",
     "notStarted": "El juego aún no ha empezado",
@@ -65,21 +65,21 @@
       "7": "Nieve"
     },
     "timer": "Tiempo",
-    "replay": "Tu equipo ya lo resolvió · repetir no cuenta",
+    "replay": "Repetir no cuenta",
     "answer": "Tu respuesta",
     "submit": "Enviar",
     "wrong": "No es correcto, ¡inténtalo de nuevo!",
     "cooldown": "Inténtalo de nuevo en {s} s",
     "wip": "Este acertijo todavía se está creando",
     "devAnswer": "(prueba) Respuesta: {answer}",
-    "loading": "Cargando…"
+    "loading": "Cargando"
   },
   "final": {
-    "question": "Estos 6 grupos de palabras vienen de distintos idiomas y culturas. Encuentra el grupo con más palabras o pistas relacionadas con la «nieve».",
+    "question": "Estos 6 grupos vienen de idiomas distintos. Encuentra el que tiene más palabras relacionadas con la «nieve».",
     "group": "Grupo {g}",
     "locked": "Respuesta incorrecta: todo el equipo debe esperar",
     "lockedBy": "{name} eligió el grupo equivocado",
-    "confirm": "¿Elegir el grupo {g}? Si es incorrecto, todo el equipo tendrá que esperar.",
+    "confirm": "¿Elegir el grupo {g}? Si fallas, todo el equipo espera.",
     "copied": "Copiado: {w}",
     "copyFail": "No se pudo copiar: mantén pulsada la palabra para copiarla",
     "submitGroup": "¡Es el grupo {g}!",
@@ -91,9 +91,8 @@
     "teamTime": "Tiempo del equipo",
     "firstBy": "Resuelto primero por",
     "you": "ti",
-    "digit": "Del calcetín cayó un número",
     "back": "Volver a los calcetines",
-    "replayNote": "Tu equipo ya lo había resuelto, así que esta vez no cuenta"
+    "replayNote": "Esta vez no cuenta"
   },
   "board": {
     "title": "Clasificación",
@@ -142,7 +141,7 @@
     "step3": "¡Santa está detrás de la puerta y tiene un regalo para cada miembro del equipo!"
   },
   "candy": {
-    "question": "Arrastra para girar y encuentra los 5 dulces escondidos en los bloques desde distintos ángulos",
+    "question": "Gira los bloques y encuentra los 5 dulces escondidos",
     "found": "¡Encontrado: {name}!",
     "names": {
       "lollipop": "Piruleta",
@@ -153,37 +152,34 @@
     }
   },
   "reindeer": {
-    "question": "¡{total} renos de Santa se esconden en el pueblo! Prueba puertas, cortinas, campanas, coches, cajas, árboles, regalos y muñecos de nieve… y mira el cielo.",
-    "found": "¡Encontraste un reno! ({n}/{total})"
+    "question": "Encuentra los {total} renos escondidos en el pueblo. Puertas, coches, cajas y muñecos de nieve se pueden mover.",
+    "found": "¡Uno más! {n}/{total}"
   },
   "sleigh": {
-    "question": "¡Carrera de trineos! Mantén pulsado a la izquierda o a la derecha para girar, coge regalos para acelerar, esquiva la nieve y entra entre los 3 primeros.",
+    "question": "Mantén pulsado a izquierda o derecha para girar, coge regalos para acelerar y entra entre los 3 primeros",
     "go": "¡YA!",
     "place": "Puesto {n}",
-    "win": "¡Entre los 3 primeros, superado!",
-    "retry": "Otra vez",
-    "need": "Necesitas quedar entre los 3 primeros"
+    "win": "¡Superado!",
+    "retry": "Otra vez"
   },
   "tree": {
-    "question": "¡A decorar el árbol! Desliza o toca lo que va en un árbol de Navidad (+10) y evita lo que no (-15). Necesitas {pass} puntos.",
+    "question": "Desliza sobre lo que va en un árbol de Navidad y evita lo demás. {pass} puntos para superarlo.",
     "passLine": "mínimo {pass}",
-    "win": "¡Árbol decorado!",
-    "fail": "Casi… inténtalo otra vez",
+    "win": "¡Superado!",
     "retry": "Otra vez"
   },
   "bells": {
-    "question": "Recuerda el orden en que suenan las campanas y tócalas igual. Cada ronda suma una nota; acierta 7 para superar el nivel.",
+    "question": "Recuerda el orden de las campanas y tócalas igual. Acierta 7 notas para superarlo.",
     "start": "Escuchar",
-    "listen": "Escucha con atención…",
+    "listen": "Escucha",
     "yourTurn": "Tu turno",
     "replay": "Volver a escuchar",
     "wrong": "Campana equivocada, escucha otra vez",
     "win": "¡Todo correcto!"
   },
   "stars": {
-    "question": "Pon exactamente 1 estrella en cada fila, cada columna y cada zona de color. Las estrellas no pueden tocarse, ni en diagonal.",
-    "rule1": "Toca una vez para una estrella y otra para marcar ×",
-    "rule2": "Las estrellas rojas incumplen una regla",
+    "question": "Pon 1 estrella en cada fila, columna y zona de color. Las estrellas no pueden tocarse, ni en diagonal.",
+    "rule1": "Toca para poner una estrella y otra vez para quitarla",
     "clear": "Borrar todo"
   }
 }
