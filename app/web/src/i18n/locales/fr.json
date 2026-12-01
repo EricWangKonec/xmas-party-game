@@ -170,5 +170,20 @@
     "win": "Sapin décoré !",
     "fail": "Presque… réessayez",
     "retry": "Réessayer"
+  },
+  "bells": {
+    "question": "Retenez l'ordre des cloches, puis rejouez-le. Chaque manche ajoute une note : réussissez-en 7 pour passer.",
+    "start": "Écouter",
+    "listen": "Écoutez bien…",
+    "yourTurn": "À vous",
+    "replay": "Réécouter",
+    "wrong": "Mauvaise cloche, réécoutez",
+    "win": "Tout est juste !"
+  },
+  "stars": {
+    "question": "Placez exactement 1 étoile dans chaque ligne, chaque colonne et chaque zone de couleur. Les étoiles ne peuvent pas se toucher, même en diagonale.",
+    "rule1": "Touchez une fois pour une étoile, encore pour une croix ×",
+    "rule2": "Les étoiles rouges enfreignent une règle",
+    "clear": "Tout effacer"
   }
 }

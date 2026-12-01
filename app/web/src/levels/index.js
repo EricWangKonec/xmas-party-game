@@ -9,7 +9,7 @@ export const LEVEL_COMPONENTS = {
   2: () => import('./Candy.vue'),
   3: () => import('./Sleigh.vue'),
   4: () => import('./Tree.vue'),
-  5: () => import('./Placeholder.vue'),
-  6: () => import('./Placeholder.vue'),
+  5: () => import('./Bells.vue'),
+  6: () => import('./Stars.vue'),
   7: () => import('./Final.vue'),
 };

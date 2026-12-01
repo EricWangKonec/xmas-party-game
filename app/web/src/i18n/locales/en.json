@@ -170,5 +170,20 @@
     "win": "Tree decorated!",
     "fail": "Not quite — try again",
     "retry": "Try again"
+  },
+  "bells": {
+    "question": "Remember the order the bells ring, then ring them back. Each round adds a note — get 7 right to pass.",
+    "start": "Listen",
+    "listen": "Listen carefully…",
+    "yourTurn": "Your turn",
+    "replay": "Hear it again",
+    "wrong": "Wrong bell — listen again",
+    "win": "All correct!"
+  },
+  "stars": {
+    "question": "Put exactly 1 star in every row, every column and every coloured area. Stars can't touch, not even diagonally.",
+    "rule1": "Tap once for a star, again for an × note",
+    "rule2": "Red stars break a rule",
+    "clear": "Clear all"
   }
 }

@@ -170,5 +170,20 @@
     "win": "Trang trí xong!",
     "fail": "Chưa đủ — thử lại nhé",
     "retry": "Chơi lại"
+  },
+  "bells": {
+    "question": "Nhớ thứ tự các chuông reo rồi gõ lại y như vậy. Mỗi vòng thêm một nốt — đúng 7 nốt là qua màn.",
+    "start": "Bắt đầu nghe",
+    "listen": "Nghe kỹ nhé…",
+    "yourTurn": "Đến lượt bạn",
+    "replay": "Nghe lại",
+    "wrong": "Sai chuông rồi, nghe lại nhé",
+    "win": "Đúng hết rồi!"
+  },
+  "stars": {
+    "question": "Đặt đúng 1 ngôi sao vào mỗi hàng, mỗi cột và mỗi vùng màu. Các ngôi sao không được chạm nhau, kể cả chéo.",
+    "rule1": "Chạm một lần để đặt sao, chạm lần nữa để đánh dấu ×",
+    "rule2": "Sao màu đỏ là đang phạm luật",
+    "clear": "Xóa hết"
   }
 }

@@ -170,5 +170,20 @@
     "win": "¡Árbol decorado!",
     "fail": "Casi… inténtalo otra vez",
     "retry": "Otra vez"
+  },
+  "bells": {
+    "question": "Recuerda el orden en que suenan las campanas y tócalas igual. Cada ronda suma una nota; acierta 7 para superar el nivel.",
+    "start": "Escuchar",
+    "listen": "Escucha con atención…",
+    "yourTurn": "Tu turno",
+    "replay": "Volver a escuchar",
+    "wrong": "Campana equivocada, escucha otra vez",
+    "win": "¡Todo correcto!"
+  },
+  "stars": {
+    "question": "Pon exactamente 1 estrella en cada fila, cada columna y cada zona de color. Las estrellas no pueden tocarse, ni en diagonal.",
+    "rule1": "Toca una vez para una estrella y otra para marcar ×",
+    "rule2": "Las estrellas rojas incumplen una regla",
+    "clear": "Borrar todo"
   }
 }

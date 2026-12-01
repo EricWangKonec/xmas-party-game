@@ -170,5 +170,20 @@
     "win": "Árvore enfeitada!",
     "fail": "Quase — tente de novo",
     "retry": "Tentar de novo"
+  },
+  "bells": {
+    "question": "Lembre a ordem em que os sinos tocam e toque igual. Cada rodada tem uma nota a mais — acerte 7 para passar.",
+    "start": "Ouvir",
+    "listen": "Ouça com atenção…",
+    "yourTurn": "Sua vez",
+    "replay": "Ouvir de novo",
+    "wrong": "Sino errado — ouça de novo",
+    "win": "Tudo certo!"
+  },
+  "stars": {
+    "question": "Coloque exatamente 1 estrela em cada linha, cada coluna e cada área colorida. As estrelas não podem se tocar, nem na diagonal.",
+    "rule1": "Toque uma vez para estrela e de novo para marcar ×",
+    "rule2": "Estrelas vermelhas quebram uma regra",
+    "clear": "Limpar tudo"
   }
 }
