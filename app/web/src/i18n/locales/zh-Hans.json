@@ -1,0 +1,139 @@
+{
+  "app": {
+    "title": "失踪的圣诞老人",
+    "subtitle": "圣诞夜之前，把他找回来！"
+  },
+  "sound": {
+    "title": "打开声音体验更好",
+    "on": "开启声音进入",
+    "off": "静音进入"
+  },
+  "intro": {
+    "tap": "点击任意处继续",
+    "chooseLang": "选择语言"
+  },
+  "menu": {
+    "start": "开始游戏",
+    "continue": "继续游戏",
+    "story": "故事视频",
+    "leaderboard": "排行榜",
+    "language": "语言"
+  },
+  "name": {
+    "title": "你叫什么名字？",
+    "placeholder": "输入你的名字",
+    "done": "完成"
+  },
+  "team": {
+    "title": "加入一支队伍",
+    "create": "创建队伍",
+    "join": "加入队伍",
+    "createTitle": "给队伍起个名字",
+    "namePlaceholder": "队伍名字",
+    "createBtn": "创建",
+    "joinTitle": "输入 4 位队伍码",
+    "codePlaceholder": "例如 K7QX",
+    "joinBtn": "加入",
+    "autoJoin": "正在加入队伍 {code}…",
+    "scanBtn": "扫码加入",
+    "scanTitle": "扫描队伍二维码"
+  },
+  "teamModal": {
+    "title": "我的队伍",
+    "code": "队伍码",
+    "members": "队员",
+    "you": "我",
+    "close": "关闭"
+  },
+  "levels": {
+    "title": "圣诞袜",
+    "waitStart": "等待主持人宣布游戏开始…",
+    "finalLocked": "打开全部 6 只袜子才能解锁",
+    "finalReady": "最后一只袜子已解锁！",
+    "notStarted": "游戏还没开始哦",
+    "solvedBy": "{name} 打开",
+    "ended": "游戏已结束，去排行榜看看最终名次吧！"
+  },
+  "level": {
+    "names": {
+      "1": "驯鹿",
+      "2": "糖果",
+      "3": "雪橇",
+      "4": "圣诞树",
+      "5": "铃铛",
+      "6": "星星",
+      "7": "圣诞老人"
+    },
+    "timer": "用时",
+    "replay": "本队已解开 · 重玩不计成绩",
+    "answer": "输入答案",
+    "submit": "提交",
+    "wrong": "不对哦，再想想！",
+    "cooldown": "{s} 秒后可以再试",
+    "wip": "这一关的谜题正在制作中",
+    "devAnswer": "（测试用）答案：{answer}",
+    "loading": "加载中…"
+  },
+  "final": {
+    "desc": "6 只袜子里的数字是乱的。根据线索把它们排成正确的顺序，就是打开那扇门的密码。",
+    "hint": "点两个数字交换位置",
+    "submit": "确认密码",
+    "success": "密码正确！",
+    "openLock": "快去现场打开那把锁，把圣诞老人救出来吧！"
+  },
+  "success": {
+    "title": "通关成功！",
+    "yourTime": "你的用时",
+    "teamTime": "本队成绩",
+    "firstBy": "最先解开",
+    "you": "你",
+    "digit": "袜子里掉出一个数字",
+    "back": "返回圣诞袜",
+    "replayNote": "本队已经解开过，这次不计入成绩"
+  },
+  "board": {
+    "title": "排行榜",
+    "empty": "还没有队伍，快去创建吧！",
+    "solved": "已解开",
+    "total": "总用时",
+    "you": "我的队",
+    "final": "最终排名",
+    "live": "实时排名"
+  },
+  "story": {
+    "title": "故事视频",
+    "notReady": "视频还在路上，敬请期待！"
+  },
+  "lang": {
+    "title": "语言"
+  },
+  "errors": {
+    "network": "网络开小差了，请稍后再试",
+    "generic": "出了点问题，请再试一次",
+    "name_empty": "请先输入名字",
+    "team_name_empty": "请先输入队伍名字",
+    "team_name_taken": "这个队名已经被用了，换一个吧",
+    "team_not_found": "没有找到这个队伍码",
+    "already_in_team": "你已经在一支队伍里了",
+    "not_started": "游戏还没开始哦",
+    "final_locked": "先打开前 6 只袜子吧",
+    "no_team": "请先加入队伍",
+    "no_player": "请重新输入名字",
+    "game_ended": "游戏已经结束了",
+    "camera": "无法打开摄像头，请检查权限，或直接输入队伍码",
+    "bad_qr": "这不是队伍二维码",
+    "camera_https": "当前网址不是 https，浏览器不允许使用摄像头，请直接输入队伍码"
+  },
+  "a11y": {
+    "back": "返回",
+    "musicOn": "打开音乐",
+    "musicOff": "关闭音乐",
+    "team": "队伍信息"
+  },
+  "finale": {
+    "title": "最后一步！",
+    "step1": "在现场找到那扇上锁的门",
+    "step2": "用这串密码打开门锁",
+    "step3": "圣诞老人就在门后，他为每一位队员准备了礼物！"
+  }
+}

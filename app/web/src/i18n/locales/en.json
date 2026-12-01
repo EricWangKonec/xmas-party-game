@@ -1,0 +1,139 @@
+{
+  "app": {
+    "title": "The Missing Santa",
+    "subtitle": "Find him before Christmas Eve!"
+  },
+  "sound": {
+    "title": "Better with sound",
+    "on": "Enter with sound",
+    "off": "Enter muted"
+  },
+  "intro": {
+    "tap": "Tap anywhere to continue",
+    "chooseLang": "Choose your language"
+  },
+  "menu": {
+    "start": "Start",
+    "continue": "Continue",
+    "story": "Story Video",
+    "leaderboard": "Leaderboard",
+    "language": "Language"
+  },
+  "name": {
+    "title": "What's your name?",
+    "placeholder": "Your name",
+    "done": "Done"
+  },
+  "team": {
+    "title": "Join a team",
+    "create": "Create a team",
+    "join": "Join a team",
+    "createTitle": "Name your team",
+    "namePlaceholder": "Team name",
+    "createBtn": "Create",
+    "joinTitle": "Enter the 4-character team code",
+    "codePlaceholder": "e.g. K7QX",
+    "joinBtn": "Join",
+    "autoJoin": "Joining team {code}…",
+    "scanBtn": "Scan to join",
+    "scanTitle": "Scan team QR code"
+  },
+  "teamModal": {
+    "title": "My Team",
+    "code": "Team code",
+    "members": "Members",
+    "you": "me",
+    "close": "Close"
+  },
+  "levels": {
+    "title": "Stockings",
+    "waitStart": "Waiting for the host to start the game…",
+    "finalLocked": "Open all 6 stockings to unlock",
+    "finalReady": "The last stocking is unlocked!",
+    "notStarted": "The game hasn't started yet",
+    "solvedBy": "Opened by {name}",
+    "ended": "The game is over — check the leaderboard for the final ranking!"
+  },
+  "level": {
+    "names": {
+      "1": "Reindeer",
+      "2": "Candy",
+      "3": "Sleigh",
+      "4": "Christmas Tree",
+      "5": "Bells",
+      "6": "Star",
+      "7": "Santa"
+    },
+    "timer": "Time",
+    "replay": "Already solved by your team · replay doesn't count",
+    "answer": "Your answer",
+    "submit": "Submit",
+    "wrong": "Not quite — try again!",
+    "cooldown": "Try again in {s}s",
+    "wip": "This puzzle is still being made",
+    "devAnswer": "(testing) Answer: {answer}",
+    "loading": "Loading…"
+  },
+  "final": {
+    "desc": "The numbers from the 6 stockings are out of order. Use the clues to put them in the right order — that's the code for the door.",
+    "hint": "Tap two numbers to swap them",
+    "submit": "Check code",
+    "success": "Correct code!",
+    "openLock": "Go open the lock at the venue and rescue Santa!"
+  },
+  "success": {
+    "title": "Puzzle solved!",
+    "yourTime": "Your time",
+    "teamTime": "Team time",
+    "firstBy": "First solved by",
+    "you": "you",
+    "digit": "A number fell out of the stocking",
+    "back": "Back to stockings",
+    "replayNote": "Your team already solved this, so this run doesn't count"
+  },
+  "board": {
+    "title": "Leaderboard",
+    "empty": "No teams yet — go create one!",
+    "solved": "Solved",
+    "total": "Total time",
+    "you": "My team",
+    "final": "Final ranking",
+    "live": "Live ranking"
+  },
+  "story": {
+    "title": "Story Video",
+    "notReady": "The video is on its way — stay tuned!"
+  },
+  "lang": {
+    "title": "Language"
+  },
+  "errors": {
+    "network": "Network hiccup — please try again",
+    "generic": "Something went wrong — please try again",
+    "name_empty": "Please enter your name",
+    "team_name_empty": "Please enter a team name",
+    "team_name_taken": "That team name is taken — try another",
+    "team_not_found": "No team with that code",
+    "already_in_team": "You're already in a team",
+    "not_started": "The game hasn't started yet",
+    "final_locked": "Open the first 6 stockings first",
+    "no_team": "Please join a team first",
+    "no_player": "Please enter your name again",
+    "game_ended": "The game is over",
+    "camera": "Can't open the camera — check permissions or type the code",
+    "bad_qr": "That's not a team QR code",
+    "camera_https": "The camera only works on https pages — please type the team code instead"
+  },
+  "a11y": {
+    "back": "Back",
+    "musicOn": "Turn music on",
+    "musicOff": "Turn music off",
+    "team": "Team info"
+  },
+  "finale": {
+    "title": "One last step!",
+    "step1": "Find the locked door at the venue",
+    "step2": "Open the lock with this code",
+    "step3": "Santa is behind the door — he has a gift for every teammate!"
+  }
+}

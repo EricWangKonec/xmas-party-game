@@ -1,0 +1,77 @@
+<script setup>
+// 前三名柱状图（领奖台排法：2-1-3）。柱高 = 解开关数；结束后柱顶换成金银铜牌
+import { computed } from 'vue';
+import Art from './Art.vue';
+import { fmtMs } from '../lib/format.js';
+
+const props = defineProps({
+  rows: { type: Array, default: () => [] }, // 已排好序的前三
+  ended: Boolean,
+  myTeamId: Number,
+  big: Boolean, // 大屏模式
+});
+const emit = defineEmits(['select']);
+
+const cols = computed(() => {
+  const order = [1, 0, 2]; // 第二名在左、第一名居中、第三名在右
+  return order.filter((i) => props.rows[i]).map((i) => ({ rank: i + 1, row: props.rows[i] }));
+});
+// 至少留 18% 的高度，0 关的队伍也看得到柱子
+const height = (r) => 18 + (r.solvedCount / 7) * 82;
+</script>
+
+<template>
+  <div class="podium" :class="{ big, ended }">
+    <button v-for="c in cols" :key="c.row.id" class="col" :class="[`r${c.rank}`, { mine: c.row.id === myTeamId }]" @click="emit('select', c.row.id)">
+      <div class="top">
+        <Transition name="pop" mode="out-in">
+          <Art v-if="ended" :key="'m' + c.rank" :name="`medal-${c.rank}`" class="medal" />
+          <span v-else :key="'n' + c.rank" class="rank">{{ c.rank }}</span>
+        </Transition>
+        <div class="name">{{ c.row.name }}</div>
+      </div>
+      <div class="track">
+        <div class="bar" :style="{ height: height(c.row) + '%' }">
+          <div class="solved">{{ c.row.solvedCount }}<small>/7</small></div>
+          <div class="time">{{ fmtMs(c.row.totalMs) }}</div>
+        </div>
+      </div>
+    </button>
+  </div>
+</template>
+
+<style scoped>
+.podium { --track: 190px; display: flex; align-items: flex-end; justify-content: center; gap: 12px; font-size: 16px; }
+.podium.big { --track: 46vh; gap: 2.4vw; font-size: 2vw; }
+.col { flex: 1; max-width: 120px; border: 0; background: none; padding: 0; color: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.big .col { max-width: 18vw; gap: 1.2vh; }
+.top { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 5.2em; justify-content: flex-end; }
+.rank {
+  width: 2.1em; height: 2.1em; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--icing); color: var(--red-dark); font-weight: 900; font-size: 1.05em; box-shadow: 0 3px 0 var(--ginger-edge);
+}
+.medal { width: 3em; height: 3em; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+.r1 .medal { width: 3.6em; height: 3.6em; animation: shine 1.6s ease-in-out infinite alternate; }
+@keyframes shine { to { filter: drop-shadow(0 0 14px rgba(244,192,78,.9)) drop-shadow(0 4px 6px rgba(0,0,0,.35)); transform: scale(1.06); } }
+.name { font-weight: 900; text-align: center; line-height: 1.2; max-width: 100%; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; word-break: break-word; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+.track { width: 100%; height: var(--track); display: flex; align-items: flex-end; }
+.bar {
+  position: relative; width: 100%; border-radius: 18px 18px 8px 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: .6em;
+  background:
+    radial-gradient(circle at 25% 30%, rgba(255,255,255,.14) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 60%, rgba(0,0,0,.10) 0 2px, transparent 3px),
+    linear-gradient(180deg, var(--ginger-light), var(--ginger));
+  box-shadow: inset 0 -5px 0 rgba(0,0,0,.14), 0 6px 0 var(--ginger-edge), 0 10px 18px rgba(0,0,0,.35);
+  transition: height 1s var(--bounce);
+  overflow: hidden;
+}
+/* 糖霜描边 + 顶部拐杖糖条纹 */
+.bar::before { content: ''; position: absolute; inset: 6px; border-radius: 13px 13px 4px 4px; border: 2.5px dashed var(--icing); opacity: .9; pointer-events: none; }
+.bar::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: repeating-linear-gradient(-45deg, #fff 0 6px, var(--red) 6px 12px); opacity: .9; }
+.mine .bar { background: linear-gradient(180deg, #43ab72, var(--green)); box-shadow: inset 0 -5px 0 rgba(0,0,0,.14), 0 6px 0 var(--green-dark), 0 10px 18px rgba(0,0,0,.35); }
+.ended .r1 .bar { box-shadow: inset 0 -5px 0 rgba(0,0,0,.14), 0 6px 0 var(--ginger-edge), 0 0 30px 6px rgba(244,192,78,.55); }
+.solved { position: relative; font-size: 1.7em; font-weight: 900; line-height: 1.1; margin-top: .3em; text-shadow: 0 2px 0 rgba(0,0,0,.3); }
+.solved small { font-size: .5em; opacity: .85; }
+.time { position: relative; font-size: .85em; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+</style>

@@ -1,0 +1,139 @@
+{
+  "app": {
+    "title": "失蹤的聖誕老人",
+    "subtitle": "在聖誕夜之前，把他找回來！"
+  },
+  "sound": {
+    "title": "開啟聲音體驗更好",
+    "on": "開啟聲音進入",
+    "off": "靜音進入"
+  },
+  "intro": {
+    "tap": "點擊任意處繼續",
+    "chooseLang": "選擇語言"
+  },
+  "menu": {
+    "start": "開始遊戲",
+    "continue": "繼續遊戲",
+    "story": "故事影片",
+    "leaderboard": "排行榜",
+    "language": "語言"
+  },
+  "name": {
+    "title": "你叫什麼名字？",
+    "placeholder": "輸入你的名字",
+    "done": "完成"
+  },
+  "team": {
+    "title": "加入一支隊伍",
+    "create": "建立隊伍",
+    "join": "加入隊伍",
+    "createTitle": "幫隊伍取個名字",
+    "namePlaceholder": "隊伍名稱",
+    "createBtn": "建立",
+    "joinTitle": "輸入 4 位隊伍碼",
+    "codePlaceholder": "例如 K7QX",
+    "joinBtn": "加入",
+    "autoJoin": "正在加入隊伍 {code}…",
+    "scanBtn": "掃碼加入",
+    "scanTitle": "掃描隊伍 QR Code"
+  },
+  "teamModal": {
+    "title": "我的隊伍",
+    "code": "隊伍碼",
+    "members": "隊員",
+    "you": "我",
+    "close": "關閉"
+  },
+  "levels": {
+    "title": "聖誕襪",
+    "waitStart": "等待主持人宣布遊戲開始…",
+    "finalLocked": "打開全部 6 隻襪子才能解鎖",
+    "finalReady": "最後一隻襪子已解鎖！",
+    "notStarted": "遊戲還沒開始喔",
+    "solvedBy": "{name} 打開",
+    "ended": "遊戲已結束，去排行榜看看最終名次吧！"
+  },
+  "level": {
+    "names": {
+      "1": "馴鹿",
+      "2": "糖果",
+      "3": "雪橇",
+      "4": "聖誕樹",
+      "5": "鈴鐺",
+      "6": "星星",
+      "7": "聖誕老人"
+    },
+    "timer": "用時",
+    "replay": "本隊已解開 · 重玩不計成績",
+    "answer": "輸入答案",
+    "submit": "送出",
+    "wrong": "不對喔，再想想！",
+    "cooldown": "{s} 秒後可以再試",
+    "wip": "這一關的謎題正在製作中",
+    "devAnswer": "（測試用）答案：{answer}",
+    "loading": "載入中…"
+  },
+  "final": {
+    "desc": "6 隻襪子裡的數字是亂的。根據線索把它們排成正確的順序，就是打開那扇門的密碼。",
+    "hint": "點兩個數字交換位置",
+    "submit": "確認密碼",
+    "success": "密碼正確！",
+    "openLock": "快去現場打開那把鎖，把聖誕老人救出來吧！"
+  },
+  "success": {
+    "title": "過關成功！",
+    "yourTime": "你的用時",
+    "teamTime": "本隊成績",
+    "firstBy": "最先解開",
+    "you": "你",
+    "digit": "襪子裡掉出一個數字",
+    "back": "返回聖誕襪",
+    "replayNote": "本隊已經解開過，這次不計入成績"
+  },
+  "board": {
+    "title": "排行榜",
+    "empty": "還沒有隊伍，快去建立吧！",
+    "solved": "已解開",
+    "total": "總用時",
+    "you": "我的隊",
+    "final": "最終排名",
+    "live": "即時排名"
+  },
+  "story": {
+    "title": "故事影片",
+    "notReady": "影片還在路上，敬請期待！"
+  },
+  "lang": {
+    "title": "語言"
+  },
+  "errors": {
+    "network": "網路不太穩定，請稍後再試",
+    "generic": "出了點問題，請再試一次",
+    "name_empty": "請先輸入名字",
+    "team_name_empty": "請先輸入隊伍名稱",
+    "team_name_taken": "這個隊名已經被用了，換一個吧",
+    "team_not_found": "找不到這個隊伍碼",
+    "already_in_team": "你已經在一支隊伍裡了",
+    "not_started": "遊戲還沒開始喔",
+    "final_locked": "先打開前 6 隻襪子吧",
+    "no_team": "請先加入隊伍",
+    "no_player": "請重新輸入名字",
+    "game_ended": "遊戲已經結束了",
+    "camera": "無法開啟相機，請檢查權限，或直接輸入隊伍碼",
+    "bad_qr": "這不是隊伍 QR Code",
+    "camera_https": "目前網址不是 https，瀏覽器不允許使用相機，請直接輸入隊伍碼"
+  },
+  "a11y": {
+    "back": "返回",
+    "musicOn": "開啟音樂",
+    "musicOff": "關閉音樂",
+    "team": "隊伍資訊"
+  },
+  "finale": {
+    "title": "最後一步！",
+    "step1": "在現場找到那扇上鎖的門",
+    "step2": "用這串密碼打開門鎖",
+    "step3": "聖誕老人就在門後，他為每一位隊員準備了禮物！"
+  }
+}

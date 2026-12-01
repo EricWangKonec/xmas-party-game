@@ -1,0 +1,139 @@
+{
+  "app": {
+    "title": "사라진 산타클로스",
+    "subtitle": "크리스마스 이브 전에 산타를 찾아라!"
+  },
+  "sound": {
+    "title": "소리를 켜면 더 재미있어요",
+    "on": "소리 켜고 입장",
+    "off": "무음으로 입장"
+  },
+  "intro": {
+    "tap": "아무 곳이나 탭해서 계속",
+    "chooseLang": "언어를 선택하세요"
+  },
+  "menu": {
+    "start": "게임 시작",
+    "continue": "이어하기",
+    "story": "스토리 영상",
+    "leaderboard": "순위표",
+    "language": "언어"
+  },
+  "name": {
+    "title": "이름이 뭐예요?",
+    "placeholder": "이름 입력",
+    "done": "완료"
+  },
+  "team": {
+    "title": "팀에 참가하기",
+    "create": "팀 만들기",
+    "join": "팀 참가",
+    "createTitle": "팀 이름을 정해 주세요",
+    "namePlaceholder": "팀 이름",
+    "createBtn": "만들기",
+    "joinTitle": "4자리 팀 코드를 입력하세요",
+    "codePlaceholder": "예: K7QX",
+    "joinBtn": "참가",
+    "autoJoin": "{code} 팀에 참가하는 중…",
+    "scanBtn": "스캔해서 참가",
+    "scanTitle": "팀 QR 코드 스캔"
+  },
+  "teamModal": {
+    "title": "우리 팀",
+    "code": "팀 코드",
+    "members": "팀원",
+    "you": "나",
+    "close": "닫기"
+  },
+  "levels": {
+    "title": "양말",
+    "waitStart": "진행자가 게임을 시작하기를 기다리는 중…",
+    "finalLocked": "양말 6개를 모두 열면 잠금 해제",
+    "finalReady": "마지막 양말이 열렸어요!",
+    "notStarted": "아직 게임이 시작되지 않았어요",
+    "solvedBy": "{name} 님이 열었어요",
+    "ended": "게임이 끝났어요! 순위표에서 최종 순위를 확인하세요!"
+  },
+  "level": {
+    "names": {
+      "1": "순록",
+      "2": "사탕",
+      "3": "썰매",
+      "4": "크리스마스 트리",
+      "5": "종",
+      "6": "별",
+      "7": "산타"
+    },
+    "timer": "시간",
+    "replay": "팀이 이미 해결 · 다시 해도 기록되지 않아요",
+    "answer": "정답 입력",
+    "submit": "제출",
+    "wrong": "아니에요, 다시 생각해 봐요!",
+    "cooldown": "{s}초 후에 다시 시도할 수 있어요",
+    "wip": "이 퍼즐은 아직 만드는 중이에요",
+    "devAnswer": "(테스트용) 정답: {answer}",
+    "loading": "불러오는 중…"
+  },
+  "final": {
+    "desc": "양말 6개에서 나온 숫자가 뒤섞여 있어요. 단서를 보고 올바른 순서로 맞추면 그게 바로 문의 비밀번호예요.",
+    "hint": "숫자 두 개를 탭하면 자리가 바뀌어요",
+    "submit": "비밀번호 확인",
+    "success": "비밀번호 정답!",
+    "openLock": "현장의 자물쇠를 열고 산타를 구해 주세요!"
+  },
+  "success": {
+    "title": "클리어!",
+    "yourTime": "내 기록",
+    "teamTime": "팀 기록",
+    "firstBy": "처음 푼 사람",
+    "you": "나",
+    "digit": "양말에서 숫자가 떨어졌어요",
+    "back": "양말로 돌아가기",
+    "replayNote": "팀이 이미 풀었기 때문에 이번 기록은 반영되지 않아요"
+  },
+  "board": {
+    "title": "순위표",
+    "empty": "아직 팀이 없어요. 팀을 만들어 보세요!",
+    "solved": "해결",
+    "total": "총 시간",
+    "you": "우리 팀",
+    "final": "최종 순위",
+    "live": "실시간 순위"
+  },
+  "story": {
+    "title": "스토리 영상",
+    "notReady": "영상이 곧 공개돼요. 기대해 주세요!"
+  },
+  "lang": {
+    "title": "언어"
+  },
+  "errors": {
+    "network": "네트워크가 불안정해요. 다시 시도해 주세요",
+    "generic": "문제가 생겼어요. 다시 시도해 주세요",
+    "name_empty": "이름을 입력해 주세요",
+    "team_name_empty": "팀 이름을 입력해 주세요",
+    "team_name_taken": "이미 있는 팀 이름이에요. 다른 이름을 써 주세요",
+    "team_not_found": "이 코드의 팀을 찾을 수 없어요",
+    "already_in_team": "이미 팀에 참가했어요",
+    "not_started": "아직 게임이 시작되지 않았어요",
+    "final_locked": "먼저 양말 6개를 열어 주세요",
+    "no_team": "먼저 팀에 참가해 주세요",
+    "no_player": "이름을 다시 입력해 주세요",
+    "game_ended": "게임이 끝났어요",
+    "camera": "카메라를 열 수 없어요. 권한을 확인하거나 코드를 입력해 주세요",
+    "bad_qr": "팀 QR 코드가 아니에요",
+    "camera_https": "카메라는 https 페이지에서만 사용할 수 있어요. 팀 코드를 입력해 주세요"
+  },
+  "a11y": {
+    "back": "뒤로",
+    "musicOn": "음악 켜기",
+    "musicOff": "음악 끄기",
+    "team": "팀 정보"
+  },
+  "finale": {
+    "title": "마지막 단계!",
+    "step1": "현장에서 잠긴 문을 찾으세요",
+    "step2": "이 비밀번호로 자물쇠를 여세요",
+    "step3": "문 뒤에 산타가 있어요. 팀원 모두에게 줄 선물을 준비했어요!"
+  }
+}

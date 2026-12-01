@@ -1,0 +1,139 @@
+{
+  "app": {
+    "title": "Ông già Noel mất tích",
+    "subtitle": "Hãy tìm ông trước đêm Giáng sinh!"
+  },
+  "sound": {
+    "title": "Bật âm thanh để vui hơn",
+    "on": "Vào với âm thanh",
+    "off": "Vào chế độ im lặng"
+  },
+  "intro": {
+    "tap": "Chạm vào bất kỳ đâu để tiếp tục",
+    "chooseLang": "Chọn ngôn ngữ"
+  },
+  "menu": {
+    "start": "Bắt đầu",
+    "continue": "Tiếp tục",
+    "story": "Video câu chuyện",
+    "leaderboard": "Bảng xếp hạng",
+    "language": "Ngôn ngữ"
+  },
+  "name": {
+    "title": "Bạn tên là gì?",
+    "placeholder": "Tên của bạn",
+    "done": "Xong"
+  },
+  "team": {
+    "title": "Tham gia một đội",
+    "create": "Tạo đội",
+    "join": "Vào đội",
+    "createTitle": "Đặt tên cho đội",
+    "namePlaceholder": "Tên đội",
+    "createBtn": "Tạo",
+    "joinTitle": "Nhập mã đội gồm 4 ký tự",
+    "codePlaceholder": "VD: K7QX",
+    "joinBtn": "Vào đội",
+    "autoJoin": "Đang vào đội {code}…",
+    "scanBtn": "Quét mã để vào",
+    "scanTitle": "Quét mã QR của đội"
+  },
+  "teamModal": {
+    "title": "Đội của tôi",
+    "code": "Mã đội",
+    "members": "Thành viên",
+    "you": "tôi",
+    "close": "Đóng"
+  },
+  "levels": {
+    "title": "Tất Giáng sinh",
+    "waitStart": "Đang chờ người dẫn chương trình bắt đầu…",
+    "finalLocked": "Mở cả 6 chiếc tất để mở khóa",
+    "finalReady": "Chiếc tất cuối cùng đã mở khóa!",
+    "notStarted": "Trò chơi chưa bắt đầu",
+    "solvedBy": "{name} đã mở",
+    "ended": "Trò chơi đã kết thúc — xem bảng xếp hạng chung cuộc nhé!"
+  },
+  "level": {
+    "names": {
+      "1": "Tuần lộc",
+      "2": "Kẹo",
+      "3": "Xe trượt tuyết",
+      "4": "Cây thông Noel",
+      "5": "Chuông",
+      "6": "Ngôi sao",
+      "7": "Ông già Noel"
+    },
+    "timer": "Thời gian",
+    "replay": "Đội đã giải xong · chơi lại không tính điểm",
+    "answer": "Câu trả lời",
+    "submit": "Gửi",
+    "wrong": "Chưa đúng, thử lại nhé!",
+    "cooldown": "Thử lại sau {s} giây",
+    "wip": "Câu đố này đang được làm",
+    "devAnswer": "(thử nghiệm) Đáp án: {answer}",
+    "loading": "Đang tải…"
+  },
+  "final": {
+    "desc": "Các con số trong 6 chiếc tất đang bị xáo trộn. Dựa vào gợi ý để sắp xếp đúng thứ tự — đó chính là mật mã của cánh cửa.",
+    "hint": "Chạm vào hai số để đổi chỗ",
+    "submit": "Kiểm tra mật mã",
+    "success": "Mật mã chính xác!",
+    "openLock": "Hãy đến mở ổ khóa tại hội trường và giải cứu ông già Noel!"
+  },
+  "success": {
+    "title": "Giải đố thành công!",
+    "yourTime": "Thời gian của bạn",
+    "teamTime": "Thời gian của đội",
+    "firstBy": "Giải đầu tiên",
+    "you": "bạn",
+    "digit": "Một con số rơi ra từ chiếc tất",
+    "back": "Quay lại các chiếc tất",
+    "replayNote": "Đội đã giải câu này rồi, lần này không tính"
+  },
+  "board": {
+    "title": "Bảng xếp hạng",
+    "empty": "Chưa có đội nào — hãy tạo một đội!",
+    "solved": "Đã giải",
+    "total": "Tổng thời gian",
+    "you": "Đội của tôi",
+    "final": "Xếp hạng chung cuộc",
+    "live": "Xếp hạng trực tiếp"
+  },
+  "story": {
+    "title": "Video câu chuyện",
+    "notReady": "Video sắp ra mắt, hãy chờ nhé!"
+  },
+  "lang": {
+    "title": "Ngôn ngữ"
+  },
+  "errors": {
+    "network": "Mạng không ổn định, vui lòng thử lại",
+    "generic": "Có lỗi xảy ra, vui lòng thử lại",
+    "name_empty": "Vui lòng nhập tên",
+    "team_name_empty": "Vui lòng nhập tên đội",
+    "team_name_taken": "Tên đội đã có người dùng, hãy chọn tên khác",
+    "team_not_found": "Không tìm thấy đội với mã này",
+    "already_in_team": "Bạn đã ở trong một đội",
+    "not_started": "Trò chơi chưa bắt đầu",
+    "final_locked": "Hãy mở 6 chiếc tất trước",
+    "no_team": "Vui lòng vào một đội trước",
+    "no_player": "Vui lòng nhập lại tên",
+    "game_ended": "Trò chơi đã kết thúc",
+    "camera": "Không mở được camera — kiểm tra quyền truy cập hoặc nhập mã đội",
+    "bad_qr": "Đây không phải mã QR của đội",
+    "camera_https": "Camera chỉ hoạt động trên trang https — vui lòng nhập mã đội"
+  },
+  "a11y": {
+    "back": "Quay lại",
+    "musicOn": "Bật nhạc",
+    "musicOff": "Tắt nhạc",
+    "team": "Thông tin đội"
+  },
+  "finale": {
+    "title": "Bước cuối cùng!",
+    "step1": "Tìm cánh cửa bị khóa tại hội trường",
+    "step2": "Mở ổ khóa bằng mật mã này",
+    "step3": "Ông già Noel ở sau cánh cửa — ông có quà cho từng thành viên trong đội!"
+  }
+}

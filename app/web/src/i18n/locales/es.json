@@ -1,0 +1,139 @@
+{
+  "app": {
+    "title": "El Santa desaparecido",
+    "subtitle": "¡Encuéntralo antes de Nochebuena!"
+  },
+  "sound": {
+    "title": "Mejor con sonido",
+    "on": "Entrar con sonido",
+    "off": "Entrar en silencio"
+  },
+  "intro": {
+    "tap": "Toca en cualquier lugar para continuar",
+    "chooseLang": "Elige tu idioma"
+  },
+  "menu": {
+    "start": "Empezar",
+    "continue": "Continuar",
+    "story": "Video de la historia",
+    "leaderboard": "Clasificación",
+    "language": "Idioma"
+  },
+  "name": {
+    "title": "¿Cómo te llamas?",
+    "placeholder": "Tu nombre",
+    "done": "Listo"
+  },
+  "team": {
+    "title": "Únete a un equipo",
+    "create": "Crear equipo",
+    "join": "Unirse a un equipo",
+    "createTitle": "Ponle nombre a tu equipo",
+    "namePlaceholder": "Nombre del equipo",
+    "createBtn": "Crear",
+    "joinTitle": "Introduce el código de 4 caracteres",
+    "codePlaceholder": "p. ej. K7QX",
+    "joinBtn": "Unirse",
+    "autoJoin": "Uniéndote al equipo {code}…",
+    "scanBtn": "Escanear para unirse",
+    "scanTitle": "Escanear código QR del equipo"
+  },
+  "teamModal": {
+    "title": "Mi equipo",
+    "code": "Código del equipo",
+    "members": "Miembros",
+    "you": "yo",
+    "close": "Cerrar"
+  },
+  "levels": {
+    "title": "Calcetines",
+    "waitStart": "Esperando a que el anfitrión empiece el juego…",
+    "finalLocked": "Abre los 6 calcetines para desbloquearlo",
+    "finalReady": "¡El último calcetín está desbloqueado!",
+    "notStarted": "El juego aún no ha empezado",
+    "solvedBy": "Abierto por {name}",
+    "ended": "¡El juego ha terminado! Mira la clasificación final."
+  },
+  "level": {
+    "names": {
+      "1": "Reno",
+      "2": "Dulces",
+      "3": "Trineo",
+      "4": "Árbol de Navidad",
+      "5": "Campanas",
+      "6": "Estrella",
+      "7": "Santa"
+    },
+    "timer": "Tiempo",
+    "replay": "Tu equipo ya lo resolvió · repetir no cuenta",
+    "answer": "Tu respuesta",
+    "submit": "Enviar",
+    "wrong": "No es correcto, ¡inténtalo de nuevo!",
+    "cooldown": "Inténtalo de nuevo en {s} s",
+    "wip": "Este acertijo todavía se está creando",
+    "devAnswer": "(prueba) Respuesta: {answer}",
+    "loading": "Cargando…"
+  },
+  "final": {
+    "desc": "Los números de los 6 calcetines están desordenados. Usa las pistas para ordenarlos: ese es el código de la puerta.",
+    "hint": "Toca dos números para intercambiarlos",
+    "submit": "Comprobar código",
+    "success": "¡Código correcto!",
+    "openLock": "¡Ve a abrir el candado del local y rescata a Santa!"
+  },
+  "success": {
+    "title": "¡Acertijo resuelto!",
+    "yourTime": "Tu tiempo",
+    "teamTime": "Tiempo del equipo",
+    "firstBy": "Resuelto primero por",
+    "you": "ti",
+    "digit": "Del calcetín cayó un número",
+    "back": "Volver a los calcetines",
+    "replayNote": "Tu equipo ya lo había resuelto, así que esta vez no cuenta"
+  },
+  "board": {
+    "title": "Clasificación",
+    "empty": "Aún no hay equipos, ¡crea uno!",
+    "solved": "Resueltos",
+    "total": "Tiempo total",
+    "you": "Mi equipo",
+    "final": "Clasificación final",
+    "live": "Clasificación en vivo"
+  },
+  "story": {
+    "title": "Video de la historia",
+    "notReady": "El video está en camino, ¡muy pronto!"
+  },
+  "lang": {
+    "title": "Idioma"
+  },
+  "errors": {
+    "network": "Problema de conexión, inténtalo de nuevo",
+    "generic": "Algo salió mal, inténtalo de nuevo",
+    "name_empty": "Escribe tu nombre",
+    "team_name_empty": "Escribe un nombre de equipo",
+    "team_name_taken": "Ese nombre ya está en uso, prueba otro",
+    "team_not_found": "No hay ningún equipo con ese código",
+    "already_in_team": "Ya estás en un equipo",
+    "not_started": "El juego aún no ha empezado",
+    "final_locked": "Primero abre los 6 calcetines",
+    "no_team": "Primero únete a un equipo",
+    "no_player": "Vuelve a escribir tu nombre",
+    "game_ended": "El juego ha terminado",
+    "camera": "No se puede abrir la cámara: revisa los permisos o escribe el código",
+    "bad_qr": "Ese no es un código QR de equipo",
+    "camera_https": "La cámara solo funciona en páginas https; escribe el código del equipo"
+  },
+  "a11y": {
+    "back": "Atrás",
+    "musicOn": "Activar música",
+    "musicOff": "Silenciar música",
+    "team": "Información del equipo"
+  },
+  "finale": {
+    "title": "¡Último paso!",
+    "step1": "Busca la puerta cerrada con candado en el local",
+    "step2": "Abre el candado con este código",
+    "step3": "¡Santa está detrás de la puerta y tiene un regalo para cada miembro del equipo!"
+  }
+}

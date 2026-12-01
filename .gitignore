@@ -1,0 +1,18 @@
+# 依赖与构建产物
+node_modules/
+app/web/dist/
+
+# 运行时数据与本机配置（含访问密钥、后台密码）
+app/data/
+app/config.json
+
+# 故事视频体积大，单独传
+app/media/*.mp4
+app/media/*.webm
+
+# 早期调研时拉下来的第三方开源游戏，不属于本项目
+references/
+showcase/
+
+*.log
+.DS_Store

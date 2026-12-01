@@ -1,0 +1,139 @@
+{
+  "app": {
+    "title": "O Papai Noel Desaparecido",
+    "subtitle": "Encontre-o antes da véspera de Natal!"
+  },
+  "sound": {
+    "title": "Melhor com som",
+    "on": "Entrar com som",
+    "off": "Entrar sem som"
+  },
+  "intro": {
+    "tap": "Toque em qualquer lugar para continuar",
+    "chooseLang": "Escolha seu idioma"
+  },
+  "menu": {
+    "start": "Começar",
+    "continue": "Continuar",
+    "story": "Vídeo da história",
+    "leaderboard": "Classificação",
+    "language": "Idioma"
+  },
+  "name": {
+    "title": "Qual é o seu nome?",
+    "placeholder": "Seu nome",
+    "done": "Pronto"
+  },
+  "team": {
+    "title": "Entre em uma equipe",
+    "create": "Criar equipe",
+    "join": "Entrar em uma equipe",
+    "createTitle": "Dê um nome à sua equipe",
+    "namePlaceholder": "Nome da equipe",
+    "createBtn": "Criar",
+    "joinTitle": "Digite o código de 4 caracteres",
+    "codePlaceholder": "ex.: K7QX",
+    "joinBtn": "Entrar",
+    "autoJoin": "Entrando na equipe {code}…",
+    "scanBtn": "Escanear para entrar",
+    "scanTitle": "Escanear QR code da equipe"
+  },
+  "teamModal": {
+    "title": "Minha equipe",
+    "code": "Código da equipe",
+    "members": "Membros",
+    "you": "eu",
+    "close": "Fechar"
+  },
+  "levels": {
+    "title": "Meias",
+    "waitStart": "Aguardando o anfitrião iniciar o jogo…",
+    "finalLocked": "Abra as 6 meias para desbloquear",
+    "finalReady": "A última meia foi desbloqueada!",
+    "notStarted": "O jogo ainda não começou",
+    "solvedBy": "Aberta por {name}",
+    "ended": "O jogo acabou — veja a classificação final!"
+  },
+  "level": {
+    "names": {
+      "1": "Rena",
+      "2": "Doces",
+      "3": "Trenó",
+      "4": "Árvore de Natal",
+      "5": "Sinos",
+      "6": "Estrela",
+      "7": "Papai Noel"
+    },
+    "timer": "Tempo",
+    "replay": "Sua equipe já resolveu · jogar de novo não conta",
+    "answer": "Sua resposta",
+    "submit": "Enviar",
+    "wrong": "Ainda não — tente de novo!",
+    "cooldown": "Tente de novo em {s} s",
+    "wip": "Este enigma ainda está sendo criado",
+    "devAnswer": "(teste) Resposta: {answer}",
+    "loading": "Carregando…"
+  },
+  "final": {
+    "desc": "Os números das 6 meias estão fora de ordem. Use as pistas para colocá-los na ordem certa — esse é o código da porta.",
+    "hint": "Toque em dois números para trocá-los",
+    "submit": "Verificar código",
+    "success": "Código correto!",
+    "openLock": "Vá abrir o cadeado no local e resgate o Papai Noel!"
+  },
+  "success": {
+    "title": "Enigma resolvido!",
+    "yourTime": "Seu tempo",
+    "teamTime": "Tempo da equipe",
+    "firstBy": "Resolvido primeiro por",
+    "you": "você",
+    "digit": "Um número caiu da meia",
+    "back": "Voltar às meias",
+    "replayNote": "Sua equipe já tinha resolvido, então esta vez não conta"
+  },
+  "board": {
+    "title": "Classificação",
+    "empty": "Ainda não há equipes — crie uma!",
+    "solved": "Resolvidos",
+    "total": "Tempo total",
+    "you": "Minha equipe",
+    "final": "Classificação final",
+    "live": "Classificação ao vivo"
+  },
+  "story": {
+    "title": "Vídeo da história",
+    "notReady": "O vídeo está a caminho — aguarde!"
+  },
+  "lang": {
+    "title": "Idioma"
+  },
+  "errors": {
+    "network": "Problema de conexão — tente de novo",
+    "generic": "Algo deu errado — tente de novo",
+    "name_empty": "Digite seu nome",
+    "team_name_empty": "Digite um nome de equipe",
+    "team_name_taken": "Esse nome já está em uso — tente outro",
+    "team_not_found": "Nenhuma equipe com esse código",
+    "already_in_team": "Você já está em uma equipe",
+    "not_started": "O jogo ainda não começou",
+    "final_locked": "Abra primeiro as 6 meias",
+    "no_team": "Entre em uma equipe primeiro",
+    "no_player": "Digite seu nome novamente",
+    "game_ended": "O jogo acabou",
+    "camera": "Não foi possível abrir a câmera — verifique as permissões ou digite o código",
+    "bad_qr": "Esse não é um QR code de equipe",
+    "camera_https": "A câmera só funciona em páginas https — digite o código da equipe"
+  },
+  "a11y": {
+    "back": "Voltar",
+    "musicOn": "Ligar música",
+    "musicOff": "Desligar música",
+    "team": "Informações da equipe"
+  },
+  "finale": {
+    "title": "Último passo!",
+    "step1": "Encontre a porta trancada no local",
+    "step2": "Abra o cadeado com este código",
+    "step3": "O Papai Noel está atrás da porta — ele tem um presente para cada membro da equipe!"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "gateKey": "change-me",
+  "publicPort": 6688,
+  "adminPort": 6689,
+  "adminUser": "admin",
+  "adminPassword": "change-me",
+  "publicUrl": "",
+  "lockCode": "472916",
+  "levelSlots": [
+    3,
+    5,
+    1,
+    6,
+    2,
+    4
+  ],
+  "answers": {
+    "1": "noel",
+    "2": "noel",
+    "3": "noel",
+    "4": "noel",
+    "5": "noel",
+    "6": "noel"
+  },
+  "devHints": true
+}

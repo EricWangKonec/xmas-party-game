@@ -1,0 +1,49 @@
+<script setup>
+import { computed, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { useI18n } from 'vue-i18n';
+import TopBar from './components/TopBar.vue';
+import Scenery from './components/Scenery.vue';
+import Snow from './components/Snow.vue';
+import TeamModal from './components/TeamModal.vue';
+import { store } from './lib/store.js';
+import { setMusicTrack } from './lib/audio.js';
+
+const route = useRoute();
+const router = useRouter();
+const { t } = useI18n();
+
+const title = computed(() => {
+  if (route.meta.title) return t(route.meta.title);
+  if (route.path.startsWith('/level/')) return t(`level.names.${route.params.id}`);
+  return '';
+});
+watch(() => route.meta.music, (m) => setMusicTrack(m ?? 'menu'), { immediate: true });
+// 队伍被主持人删掉等情况：被踢回菜单
+watch(() => store.team, (team) => { if (!team && store.ready && route.meta.needTeam) router.replace('/menu'); });
+</script>
+
+<template>
+  <Scenery :variant="route.meta.scene ?? 'night'" />
+  <Snow v-if="route.meta.snow" />
+  <TopBar v-if="!route.meta.noBar" :show-back="!!route.meta.back" :title="title" @back="router.push(route.meta.back)" />
+  <main class="stage">
+    <RouterView v-slot="{ Component }">
+      <Transition name="pop" mode="out-in">
+        <component :is="Component" :key="route.path" />
+      </Transition>
+    </RouterView>
+  </main>
+  <TeamModal />
+  <Transition name="pop">
+    <div v-if="store.toast" class="toast ginger-bar" role="status">{{ store.toast }}</div>
+  </Transition>
+</template>
+
+<style>
+.stage { position: relative; z-index: 2; }
+.toast {
+  position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom)); z-index: 60;
+  translate: -50% 0; max-width: calc(100% - 32px); padding: 12px 22px; justify-content: center; text-align: center;
+}
+</style>
