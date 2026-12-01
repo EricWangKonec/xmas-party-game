@@ -155,5 +155,20 @@
   "reindeer": {
     "question": "¡{total} renos de Santa se esconden en el pueblo! Prueba puertas, cortinas, campanas, coches, cajas, árboles, regalos y muñecos de nieve… y mira el cielo.",
     "found": "¡Encontraste un reno! ({n}/{total})"
+  },
+  "sleigh": {
+    "question": "¡Carrera de trineos! Mantén pulsado a la izquierda o a la derecha para girar, coge regalos para acelerar, esquiva la nieve y entra entre los 3 primeros.",
+    "go": "¡YA!",
+    "place": "Puesto {n}",
+    "win": "¡Entre los 3 primeros, superado!",
+    "retry": "Otra vez",
+    "need": "Necesitas quedar entre los 3 primeros"
+  },
+  "tree": {
+    "question": "¡A decorar el árbol! Desliza o toca lo que va en un árbol de Navidad (+10) y evita lo que no (-15). Necesitas {pass} puntos.",
+    "passLine": "mínimo {pass}",
+    "win": "¡Árbol decorado!",
+    "fail": "Casi… inténtalo otra vez",
+    "retry": "Otra vez"
   }
 }

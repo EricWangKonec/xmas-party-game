@@ -24,7 +24,7 @@ const defaults = () => ({
   levelSlots: [3, 5, 1, 6, 2, 4],
   // 1~6 关的答案（关卡做好后会换成各关自己的校验）
   // 第 7 关（雪的线索）答案是谜题里的组 id（web/src/levels/final-puzzle.js），不是界面上显示的字母
-  answers: { '1': 'find-the-reindeer', '2': 'sweet-five', '3': 'noel', '4': 'noel', '5': 'noel', '6': 'noel', '7': 'D' },
+  answers: { '1': 'find-the-reindeer', '2': 'sweet-five', '3': 'first-place', '4': 'tree-decorated', '5': 'noel', '6': 'noel', '7': 'D' },
   // 开发模式：占位关卡会直接显示答案，方便测流程
   devHints: true,
 });

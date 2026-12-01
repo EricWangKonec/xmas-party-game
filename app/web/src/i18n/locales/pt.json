@@ -155,5 +155,20 @@
   "reindeer": {
     "question": "{total} renas do Papai Noel se esconderam na cidade! Mexa em portas, cortinas, sinos, carros, caixas, árvores, presentes e bonecos de neve… e olhe o céu.",
     "found": "Achou uma rena! ({n}/{total})"
+  },
+  "sleigh": {
+    "question": "Corrida de trenós! Segure à esquerda ou à direita para virar, pegue presentes para acelerar, desvie da neve e termine entre os 3 primeiros.",
+    "go": "JÁ!",
+    "place": "{n}º lugar",
+    "win": "Top 3 — passou!",
+    "retry": "Tentar de novo",
+    "need": "É preciso terminar entre os 3 primeiros"
+  },
+  "tree": {
+    "question": "Hora de enfeitar a árvore! Deslize ou toque no que combina com a árvore de Natal (+10) e evite o resto (-15). {pass} pontos para passar.",
+    "passLine": "mínimo {pass}",
+    "win": "Árvore enfeitada!",
+    "fail": "Quase — tente de novo",
+    "retry": "Tentar de novo"
   }
 }

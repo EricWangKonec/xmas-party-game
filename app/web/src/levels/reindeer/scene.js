@@ -3,7 +3,7 @@
 // - 24 个可交互的躲藏点：门×6（每栋房子的门都能开）、窗帘×1、铃铛×2（敲响后房子后面的驯鹿跑出来）、
 //   汽车×2（左右拖开）、木箱×2（拖开）、树林×2（扒开）、礼物×4（打开）、雪人×3（推倒）、
 //   天上×2（飞着的驯鹿小剪影，直接点）
-// - 每队随机 3~5 头驯鹿、随机藏在其中几个点（由队伍码决定，同队一样 → 方便组内交流）
+// - 每队随机 3~4 头驯鹿、随机藏在其中几个点（由队伍码决定，同队一样 → 方便组内交流）
 // 输出 items：按地面 y 从远到近排序的绘制列表
 import * as A from './art.js';
 
@@ -45,8 +45,8 @@ export function buildScene(seed) {
   const items = [];
   const stat = (y, html) => items.push({ type: 'static', y, html });
 
-  // ---------- 本队的驯鹿：3~5 头，随机分到躲藏点 ----------
-  const count = 3 + Math.floor(rng() * 3);
+  // ---------- 本队的驯鹿：3~4 头，随机分到躲藏点 ----------
+  const count = 3 + Math.floor(rng() * 2);
   const hideAt = shuffle(rng, SPOTS.map((_, i) => i)).slice(0, count);
   const rudolph = hideAt[Math.floor(rng() * count)];
   const deerOf = (si) => (hideAt.includes(si) ? { id: `r${si}`, rudolph: si === rudolph } : null);

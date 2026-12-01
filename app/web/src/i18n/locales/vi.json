@@ -155,5 +155,20 @@
   "reindeer": {
     "question": "{total} chú tuần lộc của ông già Noel trốn trong thị trấn! Thử cửa, rèm, chuông, ô tô, thùng gỗ, rừng cây, hộp quà, người tuyết… và nhìn lên trời nữa.",
     "found": "Tìm thấy một chú tuần lộc! ({n}/{total})"
+  },
+  "sleigh": {
+    "question": "Đua xe trượt tuyết tuần lộc! Giữ bên trái hoặc bên phải để rẽ, ăn hộp quà để tăng tốc, tránh đống tuyết — vào top 3 là qua màn.",
+    "go": "XUẤT PHÁT!",
+    "place": "Hạng {n}",
+    "win": "Top 3 — qua màn!",
+    "retry": "Chơi lại",
+    "need": "Cần về đích trong top 3"
+  },
+  "tree": {
+    "question": "Trang trí cây thông nào! Vuốt hoặc chạm vào đồ hợp để treo lên cây (+10), tránh đồ không hợp (-15). Đạt {pass} điểm là qua.",
+    "passLine": "đạt {pass}",
+    "win": "Trang trí xong!",
+    "fail": "Chưa đủ — thử lại nhé",
+    "retry": "Chơi lại"
   }
 }

@@ -155,5 +155,20 @@
   "reindeer": {
     "question": "{total} rennes du Père Noël se cachent en ville ! Essayez portes, rideaux, cloches, voitures, caisses, arbres, cadeaux et bonshommes de neige… et regardez le ciel.",
     "found": "Un renne trouvé ! ({n}/{total})"
+  },
+  "sleigh": {
+    "question": "Course de traîneaux ! Maintenez à gauche ou à droite pour tourner, attrapez les cadeaux pour accélérer, évitez la neige et finissez dans le top 3.",
+    "go": "GO !",
+    "place": "{n}e place",
+    "win": "Top 3 : réussi !",
+    "retry": "Réessayer",
+    "need": "Il faut finir dans le top 3"
+  },
+  "tree": {
+    "question": "Décorons le sapin ! Glissez ou touchez ce qui va sur un sapin de Noël (+10), évitez le reste (-15). {pass} points pour réussir.",
+    "passLine": "objectif {pass}",
+    "win": "Sapin décoré !",
+    "fail": "Presque… réessayez",
+    "retry": "Réessayer"
   }
 }

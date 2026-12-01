@@ -155,5 +155,20 @@
   "reindeer": {
     "question": "{total} of Santa's reindeer are hiding in town! Try the doors, curtains, bells, cars, crates, trees, gifts and snowmen — and check the sky.",
     "found": "Found a reindeer! ({n}/{total})"
+  },
+  "sleigh": {
+    "question": "Reindeer sleigh race! Hold the left or right side to steer, grab gifts to boost, dodge snow piles — finish in the top 3 to pass.",
+    "go": "GO!",
+    "place": "{n}th place",
+    "win": "Top 3 — you pass!",
+    "retry": "Try again",
+    "need": "You need a top-3 finish"
+  },
+  "tree": {
+    "question": "Time to decorate the tree! Swipe or tap things that belong on a Christmas tree (+10), avoid the ones that don't (-15). {pass} points to pass.",
+    "passLine": "pass {pass}",
+    "win": "Tree decorated!",
+    "fail": "Not quite — try again",
+    "retry": "Try again"
   }
 }
