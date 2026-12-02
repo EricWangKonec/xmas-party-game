@@ -226,8 +226,8 @@ async function handlePlayerApi(req, res, url) {
   if (p === '/api/team/create') {
     const pl = need();
     const newId = game.createTeam(pl, body.name);
-    // 门锁密码：优先从预置池里分一个（已经在锁上生效）；池空了才临场下发
-    if (!lock.bindTeam(newId)) lock.syncTeam(newId);
+    // 门锁密码：从密码池里分一个（已经在锁上录入/生效的）。池空了就先空着，后台会报警，补了密码会自动分上
+    lock.bindTeam(newId);
     refreshSocketTeams(); pushTeam(game.playerByToken(token).team_id); pushLeaderboard();
     return sendJson(res, 200, mePayload(req, game.playerByToken(token)));
   }
@@ -248,12 +248,8 @@ async function handlePlayerApi(req, res, url) {
     const r = game.submitAnswer(pl, level, body.answer);
     if (r.correct && r.teamFirst) {
       pushTeam(pl.team_id); pushLeaderboard();
-      // 通关全部 7 关：大屏弹恭喜（第 1/2/3 个通关 = 金/银/铜）
-      if (level === game.FINAL_LEVEL && r.team.finish) {
-        const f = { teamId: pl.team_id, name: r.team.name, place: r.team.finish.place, at: r.team.finish.at };
-        console.log(`[通关] ${f.name} 第 ${f.place} 个通关`);
-        for (const ws of adminSockets) wsSend(ws, { type: 'finish', finish: f });
-      }
+      // 通关第 7 关：只通知后台（主持人确认真的开了门再颁奖牌）
+      if (level === game.FINAL_LEVEL && r.team.finish) console.log(`[通关] ${r.team.name} 第 ${r.team.finish.place} 个通关第 7 关`);
     }
     // 全队锁定：通知同队所有人的手机一起倒计时
     if (r.teamLockMs) {
@@ -336,6 +332,14 @@ const adminServer = createServer(async (req, res) => {
       if (p === '/api/admin/start') { game.setStarted(true); pushGame(); }
       else if (p === '/api/admin/stop') { game.setStarted(false); pushGame(); }
       else if (p === '/api/admin/end') { game.setEnded(); pushGame(); setScreen('board'); } // 颁奖：大屏自动切到排行榜（挂奖牌）
+      else if (p === '/api/admin/award') {
+        // 主持人颁奖牌：大屏弹恭喜 + 排行榜挂牌（收回时不弹）
+        const id = Number(body.teamId); const row = game.teamRow(id);
+        if (!row) throw new game.GameError('team_not_found', 404);
+        const place = game.setAward(id, body.place);
+        if (place) for (const ws of adminSockets) wsSend(ws, { type: 'award', award: { teamId: id, name: row.name, place, at: Date.now() } });
+        pushLeaderboard();
+      }
       else if (p === '/api/admin/delete-team') {
         const row = game.teamRow(Number(body.id));
         game.deleteTeam(Number(body.id)); refreshSocketTeams(); for (const s of playerSockets) wsSend(s.ws, { type: 'refresh' }); pushLeaderboard();
@@ -372,6 +376,9 @@ async function handleLockApi(req, p) {
     case '/api/admin/lock/pool': lock.fillPool(Math.max(1, Math.min(30, Number(body.target) || 15))); return { ok: true };
     case '/api/admin/lock/bind': if (!lock.bindTeam(id)) throw new game.GameError('密码池里没有可用的密码'); pushTeam(id); return { ok: true };
     case '/api/admin/lock/bind-all': { const n = lock.bindAllMissing(); for (const t of game.adminTeams()) pushTeam(t.id); return { bound: n }; }
+    case '/api/admin/lock/manual-generate': return { list: lock.generateManual(Math.max(1, Math.min(30, Number(body.n) || 15))) };
+    case '/api/admin/lock/manual-mark': lock.markManual((body.ids ?? []).map(Number), body.ok !== false); for (const t of game.adminTeams()) pushTeam(t.id); return { ok: true };
+    case '/api/admin/lock/manual-remove': lock.removeManual(Number(body.id)); return { ok: true };
     case '/api/admin/lock/purge': lock.purgeAll(); return { ok: true };
     case '/api/admin/lock/refresh': await lock.refreshAll(); return { ok: true };
     case '/api/admin/lock/passwords': return { list: await lock.lockPasswords() };

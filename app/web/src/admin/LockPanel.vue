@@ -46,14 +46,14 @@ const bindAll = () => run('分配预置密码', async () => {
   if (!confirm(`给 ${needTeams.value.length} 个没有可用密码的队伍各分一个预置密码？这些队伍的开门密码数字会变。`)) return;
   const r = await adminApi('/api/admin/lock/bind-all', {}); msg.value = `已给 ${r.bound} 个队伍分配`;
 });
-const poolStep = computed(() => {
-  const p = pool.value;
-  if (!st.value.configured) return 0;
-  if (p.running) return 3;
-  if (p.free >= Math.min(poolTarget.value, 1) && p.lastFillAt) return 4;
-  return 1;
-});
-const pct = computed(() => Math.min(100, Math.round((pool.value.free / Math.max(1, poolTarget.value)) * 100)));
+const manual = computed(() => (pool.value.rows ?? []).filter((r) => r.kind === 'manual'));
+const autoRows = computed(() => (pool.value.rows ?? []).filter((r) => r.kind !== 'manual'));
+const pct = computed(() => { const n = (pool.value.rows ?? []).length; return n ? Math.round((pool.value.free / n) * 100) : 0; });
+const genManual = () => run('生成密码', () => adminApi('/api/admin/lock/manual-generate', { n: manual.value.length ? 5 : 15 }));
+const markAll = () => run('标记已录入', () => adminApi('/api/admin/lock/manual-mark', { ids: [], ok: true }));
+const mark = (p, ok) => run(ok ? '标记已录入' : '改回待录入', () => adminApi('/api/admin/lock/manual-mark', { ids: [p.id], ok }));
+const removeOne = (p) => { if (confirm(`从池里移除 ${p.label}（${p.code}）？锁上的那条请在锁上自己删。`)) return run('移除', () => adminApi('/api/admin/lock/manual-remove', { id: p.id })); };
+const saveWarn = () => adminApi('/api/admin/lock/settings', { ...form, poolWarn: poolWarn.value }).catch(() => {});
 const syncMissing = () => run('下发缺的密码', () => adminApi('/api/admin/lock/sync', { replace: false }));
 const purge = () => {
   if (!confirm('删掉锁上所有本游戏建的临时密码（名称以 Santa 开头的，包括预置池）？别的密码不动。')) return;
@@ -123,33 +123,58 @@ const teamName = (id) => props.teams.find((t) => t.id === id)?.name ?? '';
       </p>
     </details>
 
-    <h3>预置密码池</h3>
+    <h3>密码池 <small>（建队时自动分一个；删队后密码收回，分给下一个队）</small></h3>
     <div class="pool-box" :class="{ low: st.configured && pool.free <= pool.warn }">
       <div class="pool-head">
-        <div class="pool-n"><b>{{ pool.free }}</b><span>个可用</span></div>
-        <div class="pool-bar"><i :style="{ width: pct + '%' }" :class="{ low: pool.free <= pool.warn }" /><span class="pool-bar-t">目标 {{ poolTarget }} 个 · 已分给队伍 {{ pool.used ?? 0 }} 个</span></div>
+        <div class="pool-n"><b>{{ pool.free }}</b><span>个可分配</span></div>
+        <div class="pool-bar"><i :style="{ width: pct + '%' }" :class="{ low: pool.free <= pool.warn }" /><span class="pool-bar-t">已分给队伍 {{ pool.used ?? 0 }} 个 · 待在锁上录入 {{ pool.pending ?? 0 }} 个</span></div>
+        <label class="inline small">剩 ≤ <input v-model.number="poolWarn" type="number" min="0" max="10" @change="saveWarn" /> 个时报警</label>
       </div>
-      <p class="small why">门锁是 Zigbee 锁，平时休眠，临场下发密码经常失败。所以活动前先把一批密码下发到锁上，并确认生效；有人建队时直接分一个，不用临场下发。</p>
+
+      <h4>手动录入的密码（推荐）</h4>
       <ol class="steps">
-        <li :class="{ now: poolStep === 1, done: poolStep > 1 }"><b>唤醒门锁</b>：一个人站在锁旁边，碰一下数字键盘让屏幕亮起来。预置期间大约每 20~30 秒碰一下，让锁保持醒着。</li>
-        <li :class="{ now: poolStep === 1, done: poolStep > 1 }"><b>填数量，开始预置</b>：
-          <label class="inline">预置到 <input v-model.number="poolTarget" type="number" min="1" max="30" /> 个可用</label>
-          <label class="inline">剩 ≤ <input v-model.number="poolWarn" type="number" min="0" max="10" /> 个时报警</label>
-          <button class="ginger-btn small" :disabled="!!busy || !st.configured || pool.running" @click="fillPool">{{ pool.running ? '预置中…' : pool.free ? '继续预置' : '开始预置' }}</button>
-        </li>
-        <li :class="{ now: poolStep === 3, done: poolStep > 3 }"><b>等它一条条下发</b>：每条要等锁确认（几秒到几十秒）。
-          <span class="pmsg" :class="{ warn: /失败|休眠|满/.test(pool.msg) }">{{ pool.msg || '—' }}</span></li>
-        <li :class="{ now: poolStep === 4 }"><b>完成</b>：活动中每建一个队用掉一个。剩 {{ pool.warn }} 个以下时，后台页面顶部会报警，到时再唤醒锁、点「继续预置」补几个。</li>
+        <li :class="{ now: !manual.length, done: manual.length }"><b>生成密码</b>：
+          <button class="ginger-btn small" :disabled="!!busy" @click="genManual">{{ manual.length ? '再生成 5 个' : '生成 15 个' }}</button>
+          <span class="small">6 位、各不相同，排除 123456、666666、112233 这类好猜的</span></li>
+        <li :class="{ now: pool.pending, done: manual.length && !pool.pending }"><b>在门锁上录入</b>：在锁上（或涂鸦 App 的门锁成员里）同一个用户下逐个添加密码，名称按下表 PWD_1、PWD_2… 对应。</li>
+        <li :class="{ now: pool.pending, done: manual.length && !pool.pending }"><b>标记已录入</b>：录好一个点一个「已录入」，或全部录完点
+          <button class="ginger-btn small" :disabled="!!busy || !pool.pending" @click="markAll">全部标记为已录入</button>。只有已录入的才会分给队伍。</li>
       </ol>
+      <table v-if="manual.length" class="mtable">
+        <thead><tr><th>名称</th><th>密码</th><th>状态</th><th></th></tr></thead>
+        <tbody>
+          <tr v-for="p in manual" :key="p.id" :class="p.status">
+            <td class="mono"><b>{{ p.label }}</b></td>
+            <td class="mono code">{{ p.code }}</td>
+            <td>{{ p.teamId ? '已分给 ' + (p.teamName ?? '') : p.status === 'ok' ? '已录入，可分配' : '待在锁上录入' }}</td>
+            <td class="acts">
+              <button v-if="p.status === 'pending'" class="x ok" @click="mark(p, true)">已录入</button>
+              <button v-else-if="!p.teamId" class="x" @click="mark(p, false)">改回待录入</button>
+              <button v-if="!p.teamId" class="x" @click="removeOne(p)">移除</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p v-if="manual.length" class="small">表里的密码只在这里显示一次性生成的结果，录入锁上后请妥善保管。删除队伍不会删锁上的这些密码，只是收回来给别的队用。</p>
+
       <div v-if="needTeams.length && pool.free" class="row">
-        <span class="warn small">有 {{ needTeams.length }} 个队伍在锁上没有可用密码</span>
-        <button class="ginger-btn small" :disabled="!!busy" @click="bindAll">给它们分配预置密码</button>
+        <span class="warn small">有 {{ needTeams.length }} 个队伍还没有可用密码</span>
+        <button class="ginger-btn small" :disabled="!!busy" @click="bindAll">给它们分配</button>
       </div>
-    </div>
-    <div v-if="pool.rows.length" class="chips">
-      <span v-for="p in pool.rows" :key="p.id" class="chip" :class="[p.status, { used: p.teamId }]" :title="p.error || ''">
-        <b class="mono">{{ p.code }}</b> <small>#{{ p.sn ?? '—' }} {{ p.teamId ? '→ ' + (p.teamName ?? '') : POOL_STATUS[p.status] }}</small>
-      </span>
+
+      <details class="auto">
+        <summary>自动下发临时密码（这把锁最多存 5 个，需要锁醒着）</summary>
+        <div class="row">
+          <label class="inline">预置到 <input v-model.number="poolTarget" type="number" min="1" max="30" /> 个可用</label>
+          <button class="ginger-btn small" :disabled="!!busy || !st.configured || pool.running" @click="fillPool">{{ pool.running ? '下发中…' : '自动下发' }}</button>
+          <span class="pmsg small" :class="{ warn: /失败|休眠|满/.test(pool.msg) }">{{ pool.msg }}</span>
+        </div>
+        <div class="chips">
+          <span v-for="p in autoRows" :key="p.id" class="chip" :class="[p.status, { used: p.teamId }]" :title="p.error || ''">
+            <b class="mono">{{ p.code }}</b> <small>#{{ p.sn ?? '—' }} {{ p.teamId ? '→ ' + (p.teamName ?? '') : POOL_STATUS[p.status] }}</small>
+          </span>
+        </div>
+      </details>
     </div>
 
     <h3>锁上的密码</h3>
@@ -231,6 +256,14 @@ input, select { font: inherit; font-size: 14px; padding: 6px 8px; border-radius:
 .inline input { width: 60px; margin: 0 4px; }
 .big-n { font-size: 20px; color: var(--gold); }
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+h4 { margin: 14px 0 6px; font-size: 15px; }
+.mtable { margin-top: 8px; }
+.mtable .code { font-size: 16px; letter-spacing: 2px; }
+.mtable tr.pending td { color: var(--gold); }
+.mtable .acts { white-space: nowrap; }
+.x.ok { background: #2f8f5b; }
+.auto { margin-top: 14px; }
+.auto summary { cursor: pointer; font-size: 13px; font-weight: 800; opacity: .85; }
 .pool-box { padding: 12px 14px; border-radius: 14px; background: rgba(0,0,0,.18); }
 .pool-box.low { box-shadow: inset 0 0 0 3px #ff6b6b; }
 .pool-head { display: flex; align-items: center; gap: 16px; }

@@ -139,10 +139,7 @@
     "step1": "Encontre a porta trancada no local",
     "step2": "Abra o cadeado com este código",
     "step3": "O Papai Noel está atrás da porta, ele tem um presente para cada membro da equipe!",
-    "opened": "Sua equipe concluiu todas as fases — nº {n}!",
-    "prize1": "Campeões! Medalha de ouro!",
-    "prize2": "Segundo lugar! Medalha de prata!",
-    "prize3": "Terceiro lugar! Medalha de bronze!"
+    "sorting": "O Papai Noel está colocando seus dígitos na ordem certa…"
   },
   "candy": {
     "question": "Gire os blocos e encontre os 4 doces escondidos",

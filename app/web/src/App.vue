@@ -18,7 +18,12 @@ const title = computed(() => {
   if (route.path.startsWith('/level/')) return t(`level.names.${route.params.id}`);
   return '';
 });
-watch(() => route.meta.music, (m) => setMusicTrack(m ?? 'menu'), { immediate: true });
+// 铃铛关（第 5 关）要听音，不放背景音乐
+const NO_MUSIC_LEVELS = new Set(['5']);
+watch(() => [route.meta.music, route.meta.musicVol, route.params.id], ([m, vol, id]) => {
+  if (route.path.startsWith('/level/') && NO_MUSIC_LEVELS.has(String(id))) return setMusicTrack(null);
+  setMusicTrack(m ?? 'menu', vol);
+}, { immediate: true });
 // 队伍被主持人删掉等情况：被踢回菜单
 watch(() => store.team, (team) => { if (!team && store.ready && route.meta.needTeam) router.replace('/menu'); });
 </script>

@@ -57,6 +57,19 @@ function lockTip(t) {
   return [l.pwdId && `涂鸦密码 ID ${l.pwdId}`, l.sn && `锁上编号 ${l.sn}`, l.error].filter(Boolean).join(' · ');
 }
 const fmtClock = (ms) => new Date(ms).toLocaleTimeString('zh-CN', { hour12: false });
+// ---------- 颁奖：通关第 7 关的队伍，主持人确认现场真的开了门后颁金/银/铜（大屏弹恭喜 + 挂牌） ----------
+const MEDAL = { 1: '金牌', 2: '银牌', 3: '铜牌' };
+const finishedRows = computed(() => live.rows.filter((r) => r.finishedAt || r.award).sort((a, b) => (a.finishedAt ?? 9e15) - (b.finishedAt ?? 9e15)));
+const awardHolder = (place) => live.rows.find((r) => r.award === place);
+function award(r, place) {
+  if (place && r.award === place) return;
+  const other = place ? awardHolder(place) : null;
+  const text = place
+    ? `确认「${r.name}」已经在现场打开门？给他们颁${MEDAL[place]}，大屏会弹出恭喜。${other ? `\n（${MEDAL[place]}现在在「${other.name}」，会转给这一队）` : ''}`
+    : `收回「${r.name}」的${MEDAL[r.award]}？`;
+  act('/api/admin/award', { teamId: r.id, place: place || 0 }, text);
+}
+
 // 下发失败的队伍：换成预置池里一个已在锁上生效的密码（会换掉本队的密码数字）
 function bindPool(r) {
   act('/api/admin/lock/bind', { teamId: r.id }, `给「${r.name}」换成预置池里的密码？本队的开门密码数字会变（已经解开的关卡显示的数字也会跟着变）。`);
@@ -73,7 +86,7 @@ function reset() {
     <h1><Art name="santa" class="h1art" />失踪的圣诞老人 · 主持人后台</h1>
     <div v-if="poolAlert" class="alert">
       <b>门锁密码池快用完了：只剩 {{ live.lock.pool.free }} 个可用密码</b>
-      <span>新建的队伍会分不到已在锁上生效的密码。请派人去门锁旁边唤醒锁，然后在下方「门锁 → 预置密码池」点「继续预置」补几个。</span>
+      <span>新建的队伍会分不到密码。请在下方「门锁 → 密码池」生成几个，在锁上录入后标记「已录入」。</span>
       <a href="#lock" class="ginger-btn small">去预置</a>
     </div>
     <section class="ginger-panel flow">
@@ -86,6 +99,18 @@ function reset() {
         </button>
       </div>
       <p class="small">大屏现在：<b>{{ screenNow }}</b><span class="msg"> {{ msg }}</span></p>
+    </section>
+    <section class="ginger-panel awards">
+      <h2>颁奖 <small>（队伍通关第 7 关后会出现在这里；确认他们在现场真的打开了门，再点奖牌。大屏会弹恭喜并挂上奖牌）</small></h2>
+      <p v-if="!finishedRows.length" class="small">还没有队伍通关第 7 关</p>
+      <div v-for="r in finishedRows" :key="r.id" class="aw-row" :class="{ fresh: !r.award }">
+        <span class="aw-name"><Art v-if="r.award" :name="`medal-${r.award}`" class="aw-medal" /><b>{{ r.name }}</b></span>
+        <span class="small">{{ r.finishedAt ? `第 ${r.finishPlace} 个通关 · ${fmtClock(r.finishedAt)}` : '' }}</span>
+        <span class="aw-btns">
+          <button v-for="pl in 3" :key="pl" class="medal-btn" :class="[`m${pl}`, { on: r.award === pl }]" @click="award(r, pl)">{{ MEDAL[pl] }}</button>
+          <button v-if="r.award" class="medal-btn off" @click="award(r, 0)">收回</button>
+        </span>
+      </div>
     </section>
     <div class="cards">
       <section class="ginger-panel">
@@ -110,7 +135,7 @@ function reset() {
     <section class="ginger-panel">
       <h2>队伍（{{ live.teams.length }}）</h2>
       <div class="tscroll"><table>
-        <thead><tr><th>#</th><th>队伍</th><th>码</th><th>成员</th><th v-for="id in 7" :key="id"><Art :name="LEVEL_ART[id]" class="th" /></th><th>总用时</th><th>通关名次</th><th>开门密码</th><th></th></tr></thead>
+        <thead><tr><th>#</th><th>队伍</th><th>码</th><th>成员</th><th v-for="id in 7" :key="id"><Art :name="LEVEL_ART[id]" class="th" /></th><th>总用时</th><th>通关</th><th>开门密码</th><th></th></tr></thead>
         <tbody>
           <tr v-for="(r, i) in live.rows" :key="r.id">
             <td>{{ i + 1 }}</td>
@@ -120,7 +145,7 @@ function reset() {
             <td v-for="id in 7" :key="id" :class="{ on: r.levels[id].solved }">{{ r.levels[id].solved ? fmtMs(r.levels[id].ms) : '·' }}</td>
             <td class="mono">{{ fmtMs(r.totalMs) }}</td>
             <td class="door">
-              <template v-if="r.finishPlace"><Art v-if="r.finishPlace <= 3" :name="`medal-${r.finishPlace}`" class="dm" /><b v-else>第 {{ r.finishPlace }}</b><small>{{ fmtClock(r.finishedAt) }}</small></template>
+              <template v-if="r.finishPlace"><Art v-if="r.award" :name="`medal-${r.award}`" class="dm" /><b>第 {{ r.finishPlace }} 个</b><small>{{ fmtClock(r.finishedAt) }}</small></template>
               <span v-else>·</span>
             </td>
             <td class="lockc" :title="lockTip(teamOf(r))">
@@ -166,6 +191,19 @@ a.ginger-btn { text-decoration: none; }
 .small { font-size: 13px; }
 .msg { min-height: 1.5em; }
 .flow { margin-bottom: 24px; }
+.awards { margin-bottom: 24px; }
+.awards h2 small { font-size: 12px; font-weight: 400; opacity: .85; }
+.aw-row { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 12px; margin-top: 8px; border-radius: 12px; background: rgba(0,0,0,.18); }
+.aw-row.fresh { box-shadow: inset 0 0 0 3px var(--gold); animation: aw-blink 1.4s ease-in-out infinite; }
+@keyframes aw-blink { 50% { box-shadow: inset 0 0 0 3px rgba(244,192,78,.3); } }
+.aw-name { display: flex; align-items: center; gap: 8px; min-width: 160px; font-size: 17px; }
+.aw-medal { width: 34px; height: 34px; }
+.aw-btns { margin-left: auto; display: flex; gap: 8px; }
+.medal-btn { border: 0; border-radius: 10px; padding: 8px 14px; font: inherit; font-weight: 900; cursor: pointer; color: #3a2410; opacity: .75; }
+.medal-btn.m1 { background: #f4c04e; } .medal-btn.m2 { background: #dfe6ee; } .medal-btn.m3 { background: #e09a5f; }
+.medal-btn.on { opacity: 1; box-shadow: 0 0 0 3px #fffaf0, 0 0 14px rgba(255,255,255,.6); }
+.medal-btn.off { background: rgba(255,255,255,.2); color: #fff; }
+.medal-btn:hover { opacity: 1; }
 .alert { position: sticky; top: 8px; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: 18px; padding: 14px 18px; border-radius: 16px; background: #c0392b; box-shadow: 0 0 0 3px #fffaf0, 0 8px 24px rgba(0,0,0,.4); animation: alert-pulse 1.6s ease-in-out infinite; }
 .alert b { font-size: 18px; }
 .alert span { flex: 1; min-width: 260px; font-size: 14px; }

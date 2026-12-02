@@ -139,10 +139,7 @@
     "step1": "Find the locked door at the venue",
     "step2": "Open the lock with this code",
     "step3": "Santa is behind the door, he has a gift for every teammate!",
-    "opened": "Your team finished all levels — #{n}!",
-    "prize1": "Champions! Gold medal!",
-    "prize2": "Second place! Silver medal!",
-    "prize3": "Third place! Bronze medal!"
+    "sorting": "Santa is putting your digits in the right order…"
   },
   "candy": {
     "question": "Turn the blocks to find the 4 hidden sweets",

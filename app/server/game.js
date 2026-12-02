@@ -23,10 +23,24 @@ function digitFor(level, code) {
 
 // ---------- 每队的开门密码 ----------
 // 6 位数字，各队不同；避免 000000、123456 这种太简单（有些锁会拒收）的
-function weakCode(c) {
-  if (/^(\d)\1+$/.test(c)) return true;
-  const up = '01234567890', down = '09876543210';
-  return up.includes(c) || down.includes(c);
+// 太好猜的不要：同一个数字出现 3 次以上、相邻两位相同（11）、连续 3 位顺子（123 / 987）、
+// AABBCC、ABCABC、ABABAB、回文（123321）、像年份的 19xx / 20xx 开头
+export function weakCode(c) {
+  if (!/^\d{6}$/.test(c)) return true;
+  const d = [...c].map(Number);
+  const counts = {}; for (const x of d) counts[x] = (counts[x] ?? 0) + 1;
+  if (Math.max(...Object.values(counts)) >= 3) return true;
+  if (/(\d)\1/.test(c)) return true;
+  for (let i = 0; i + 2 < 6; i++) {
+    const a = d[i + 1] - d[i], b = d[i + 2] - d[i + 1];
+    if (a === b && Math.abs(a) <= 1) return true; // 123、321、555
+  }
+  if (d[0] === d[1] && d[2] === d[3] && d[4] === d[5]) return true;
+  if (c.slice(0, 3) === c.slice(3)) return true;
+  if (c.slice(0, 2) === c.slice(2, 4) && c.slice(2, 4) === c.slice(4)) return true;
+  if (c === [...c].reverse().join('')) return true;
+  if (/^(19|20)/.test(c)) return true;
+  return false;
 }
 export function newLockCode() {
   for (;;) {
@@ -162,8 +176,9 @@ export function teamState(teamId) {
     finished: levels[FINAL_LEVEL].solved,
     // 通关后才下发门锁密码（结尾提示页用）
     lockCode: levels[FINAL_LEVEL].solved ? team.lock_code : null,
-    // 第几个通关全部 7 关的（前三名金银铜，通关那一刻就挂上）
+    // 第几个通关全部 7 关的（只给主持人参考；奖牌由主持人在后台颁）
     finish: levels[FINAL_LEVEL].solved ? { at: finishedAt(team.id), place: finishPlace(team.id) } : null,
+    award: team.award ?? null,
     // 门锁开锁记录（只作现场证据，不影响名次）
     door: team.door_at ? { at: team.door_at } : null,
   };
@@ -194,11 +209,31 @@ export function openLevel(player, level) {
     teamSolved: team.levels[level].solved,
   };
   if (level === FINAL_LEVEL) {
-    // 第 7 关：每队看到的分组顺序不同（复用本队的袜子随机顺序），避免队伍之间互传「选 X 组」
-    payload.groupOrder = team.order;
+    // 第 7 关：每队看到的分组顺序不同，避免队伍之间互传「选 X 组」
+    payload.groupOrder = finalOrder(player.team_id);
     payload.teamLockMs = teamLockLeft(player.team_id, level);
   }
   return payload;
+}
+
+// 雪关选项顺序：每队单独打乱，正确的那组放在「目前用得最少」的字母位置，
+// 这样相邻几队的正确答案字母尽量不同（6~8 队时每个字母最多两队）
+function finalOrder(teamId) {
+  const team = db.prepare('SELECT final_order FROM teams WHERE id = ?').get(teamId);
+  try { const o = JSON.parse(team?.final_order); if (Array.isArray(o) && o.length === 6) return o; } catch {}
+  const correct = 'ABCDEF'.indexOf(String(config.answers[String(FINAL_LEVEL)]).toUpperCase()) + 1;
+  const used = [0, 0, 0, 0, 0, 0];
+  for (const r of db.prepare('SELECT final_order FROM teams WHERE final_order IS NOT NULL').all()) {
+    try { const i = JSON.parse(r.final_order).indexOf(correct); if (i >= 0) used[i]++; } catch {}
+  }
+  const least = Math.min(...used);
+  const spots = used.map((n, i) => (n === least ? i : -1)).filter((i) => i >= 0);
+  const at = spots[randomInt(spots.length)];
+  const others = [1, 2, 3, 4, 5, 6].filter((n) => n !== correct);
+  for (let i = others.length - 1; i > 0; i--) { const j = randomInt(i + 1); [others[i], others[j]] = [others[j], others[i]]; }
+  others.splice(at, 0, correct);
+  db.prepare('UPDATE teams SET final_order = ? WHERE id = ?').run(JSON.stringify(others), teamId);
+  return others;
 }
 
 // 连续答错的冷却（内存里即可，重启清零无所谓）
@@ -270,11 +305,11 @@ export function leaderboard() {
   const teams = db.prepare('SELECT id FROM teams').all().map((t) => teamState(t.id));
   const rows = teams.map((t) => ({
     id: t.id, name: t.name, memberCount: t.members.length, solvedCount: t.solvedCount, totalMs: t.totalMs, finished: t.finished,
-    finishPlace: t.finish?.place ?? null, finishedAt: t.finish?.at ?? null,
+    finishPlace: t.finish?.place ?? null, finishedAt: t.finish?.at ?? null, award: t.award,
     levels: Object.fromEntries(LEVEL_IDS.map((id) => [id, { solved: t.levels[id].solved, ms: t.levels[id].ms, by: t.levels[id].solvedBy?.name ?? null }])),
   }));
-  // 通关全部 7 关的按通关先后排（第 1 个通关 = 金牌），其余按解开关数、用时
-  rows.sort((a, b) => (a.finishPlace ?? 1e9) - (b.finishPlace ?? 1e9) || b.solvedCount - a.solvedCount || a.totalMs - b.totalMs || a.id - b.id);
+  // 主持人颁了奖牌的排最前（金银铜），再按通关先后，其余按解开关数、用时
+  rows.sort((a, b) => (a.award ?? 9) - (b.award ?? 9) || (a.finishPlace ?? 1e9) - (b.finishPlace ?? 1e9) || b.solvedCount - a.solvedCount || a.totalMs - b.totalMs || a.id - b.id);
   return rows;
 }
 
@@ -286,6 +321,15 @@ export function finishPlace(teamId) {
   const ids = db.prepare('SELECT team_id FROM team_levels WHERE level = ? AND solved_at IS NOT NULL ORDER BY solved_at, team_id').all(FINAL_LEVEL).map((r) => r.team_id);
   const i = ids.indexOf(teamId);
   return i < 0 ? null : i + 1;
+}
+
+// ---------- 奖牌（主持人颁） ----------
+// place：1 金 2 银 3 铜，0/null 收回。一块奖牌只能给一队，给了别队就从原来那队收回
+export function setAward(teamId, place) {
+  place = [1, 2, 3].includes(Number(place)) ? Number(place) : null;
+  if (place) db.prepare('UPDATE teams SET award = NULL WHERE award = ? AND id != ?').run(place, teamId);
+  db.prepare('UPDATE teams SET award = ? WHERE id = ?').run(place, teamId);
+  return place;
 }
 
 // ---------- 开门记录（证据） ----------
@@ -327,7 +371,8 @@ export function deleteTeam(id) {
 }
 export function resetAll() {
   db.exec('DELETE FROM player_levels; DELETE FROM team_levels; DELETE FROM players; DELETE FROM teams; DELETE FROM lock_events;');
-  db.exec('DELETE FROM lock_pool;'); // 锁上的密码由 lock.purgeAll 一条条删掉
+  // 密码池：自动下发的（temp）由 lock.purgeAll 从锁上删掉；手动录入的（manual）留着，只收回分配
+  db.exec("DELETE FROM lock_pool WHERE kind != 'manual'; UPDATE lock_pool SET team_id = NULL;");
   // 门锁的设置（涂鸦凭证等）保留，其余状态清空
   db.prepare("DELETE FROM kv WHERE key NOT LIKE 'tuya%'").run();
   fails.clear();

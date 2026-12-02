@@ -41,8 +41,9 @@ function checkDeviceChange() {
   const bound = kvGet('tuya_bound_device', null);
   if (bound === settings.deviceId) return;
   if (bound !== null || settings.deviceId) {
-    db.exec("UPDATE teams SET lock_pwd_id = NULL, lock_sn = NULL, lock_status = 'none', lock_error = NULL, lock_synced_at = NULL; DELETE FROM lock_pool;");
-    console.log(`[门锁] 设备 ID 变了（${bound ?? '无'} → ${settings.deviceId || '无'}），已清掉旧锁的密码状态和密码池`);
+    // 手动录入的密码池不动（只能主持人手动改）；程序自动下发的临时密码属于旧锁，清掉
+    db.exec("UPDATE teams SET lock_pwd_id = NULL, lock_sn = NULL, lock_status = 'none', lock_error = NULL, lock_synced_at = NULL; DELETE FROM lock_pool WHERE kind != 'manual';");
+    console.log(`[门锁] 设备 ID 变了（${bound ?? '无'} → ${settings.deviceId || '无'}），已清掉旧锁的临时密码状态（手动密码池保留）`);
   }
   kvSet('tuya_bound_device', settings.deviceId);
 }
@@ -198,9 +199,14 @@ async function deleteAndWait(pwdId) {
 }
 // 删除队伍：把这队在锁上的密码删掉（失败不影响删队）
 export async function removePasswords(rows) {
-  db.prepare('DELETE FROM lock_pool WHERE team_id IS NOT NULL AND team_id NOT IN (SELECT id FROM teams)').run();
+  // 池里的密码收回来，分给下一个建队的（锁上的密码不删）
+  db.prepare('UPDATE lock_pool SET team_id = NULL WHERE team_id IS NOT NULL AND team_id NOT IN (SELECT id FROM teams)').run();
+  hooks.change();
   if (!configured()) return;
-  for (const r of rows) if (r.lock_pwd_id) { try { await deleteAndWait(r.lock_pwd_id); } catch {} }
+  // 不是池里的（临场单独下发的）才从锁上删掉
+  for (const r of rows) {
+    if (r.lock_pwd_id && !db.prepare('SELECT 1 FROM lock_pool WHERE pwd_id = ?').get(r.lock_pwd_id)) { try { await deleteAndWait(r.lock_pwd_id); } catch {} }
+  }
 }
 // ---------- 密码池 ----------
 const pool = { running: false, msg: '' };
@@ -212,7 +218,8 @@ export function poolStatus() {
     used: rows.filter((r) => r.team_id).length,
     target: settings.poolTarget, warn: settings.poolWarn,
     lastFillAt: pool.lastFillAt ?? null,
-    rows: rows.map((r) => ({ id: r.id, code: r.code, pwdId: r.pwd_id, sn: r.sn, status: r.status, error: r.error, teamId: r.team_id, teamName: r.team_name })),
+    pending: rows.filter((r) => r.status === 'pending' && r.kind === 'manual').length,
+    rows: rows.map((r) => ({ id: r.id, kind: r.kind, label: r.label, code: r.code, pwdId: r.pwd_id, sn: r.sn, status: r.status, error: r.error, teamId: r.team_id, teamName: r.team_name })),
   };
 }
 // 预置：一条条下发，直到「还没分出去且已在锁上生效」的密码够 target 个
@@ -253,7 +260,7 @@ export async function fillPool(target) {
 // 把池里一个已生效的密码分给某队（建队时自动调用；也可在后台给下发失败的队伍换上）
 // 返回 true = 分到了。队伍原来自己的那条密码在后台删掉
 export function bindTeam(teamId) {
-  const row = db.prepare("SELECT * FROM lock_pool WHERE status = 'ok' AND team_id IS NULL ORDER BY id LIMIT 1").get();
+  const row = db.prepare("SELECT * FROM lock_pool WHERE status = 'ok' AND team_id IS NULL ORDER BY kind = 'manual' DESC, id LIMIT 1").get();
   const team = game.teamRow(teamId);
   if (!row || !team) return false;
   const oldPwd = team.lock_pwd_id && !db.prepare('SELECT 1 FROM lock_pool WHERE pwd_id = ?').get(team.lock_pwd_id) ? team.lock_pwd_id : null;
@@ -264,6 +271,34 @@ export function bindTeam(teamId) {
   if (oldPwd && configured()) deleteAndWait(oldPwd).catch(() => {});
   hooks.change();
   return true;
+}
+
+// ---------- 手动录入的密码（锁上的用户密码，名称 PWD_1 …）----------
+// 生成 n 个新的强密码，作为「待录入」放进池里；主持人在锁上录入后再标记为已录入，才会分配
+export function generateManual(n = 15) {
+  const max = db.prepare("SELECT label FROM lock_pool WHERE kind = 'manual'").all()
+    .map((r) => Number(/^PWD_(\d+)$/.exec(r.label ?? '')?.[1] ?? 0)).reduce((a, b) => Math.max(a, b), 0);
+  const out = [];
+  for (let i = 1; i <= n; i++) {
+    const code = game.newLockCode();
+    const label = `PWD_${max + i}`;
+    db.prepare("INSERT INTO lock_pool(code, status, kind, label, created_at) VALUES (?, 'pending', 'manual', ?, ?)").run(code, label, Date.now());
+    out.push({ label, code });
+  }
+  hooks.change();
+  return out;
+}
+// 标记已在锁上录入（ids 为空 = 全部待录入的）；也可以撤回成待录入
+export function markManual(ids, ok = true) {
+  const list = ids?.length ? ids : db.prepare("SELECT id FROM lock_pool WHERE kind = 'manual' AND status = 'pending'").all().map((r) => r.id);
+  for (const id of list) db.prepare("UPDATE lock_pool SET status = ? WHERE id = ? AND kind = 'manual' AND team_id IS NULL").run(ok ? 'ok' : 'pending', id);
+  hooks.change();
+  if (ok) bindAllMissing(); // 有队伍正缺密码的话顺便分上
+}
+// 从池里去掉一个手动密码（还没分配的才能去掉；锁上的那条请在锁上自己删）
+export function removeManual(id) {
+  db.prepare("DELETE FROM lock_pool WHERE id = ? AND kind = 'manual' AND team_id IS NULL").run(id);
+  hooks.change();
 }
 
 // 所有「锁上没有可用密码」的队伍，一次性从池里各分一个
@@ -292,7 +327,7 @@ export async function purgeAll() {
     }
   } catch (e) { state.cleanup.error = e.message; }
   // 锁上的游戏密码都删了：各队的下发状态和密码池也清掉（之后重新预置、分配）
-  db.exec("UPDATE teams SET lock_pwd_id = NULL, lock_sn = NULL, lock_status = 'none', lock_error = NULL, lock_synced_at = NULL; DELETE FROM lock_pool;");
+  db.exec("UPDATE teams SET lock_pwd_id = NULL, lock_sn = NULL, lock_status = 'none', lock_error = NULL, lock_synced_at = NULL; DELETE FROM lock_pool WHERE kind != 'manual'; UPDATE lock_pool SET team_id = NULL;");
   state.lastSyncError = null;
   state.cleanup.running = false; state.cleanup.at = Date.now();
   hooks.change();

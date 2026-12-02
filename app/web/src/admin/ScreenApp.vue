@@ -4,12 +4,12 @@
 // 平时由主持人后台遥控切换（WS 推送）；右上角有「全屏」按钮（全屏后自动隐藏，Esc 退出）
 // 点一下全屏按钮也顺便让浏览器允许视频带声音播放（浏览器规定要先有一次点击）
 // 备用：键盘 1/2/3 切换，F 全屏（也会同步回后台）
-// 有队伍通关全部 7 关：全屏弹恭喜（第 1/2/3 个通关 = 金银铜牌），几支队伍接连通关就排队一个个弹
+// 主持人在后台颁奖牌（确认队伍真的开了门）：全屏弹恭喜 + 排行榜挂金银铜牌，接连颁就排队一个个弹
 import { computed, onMounted, ref } from 'vue';
 import QRCode from 'qrcode';
 import Snow from '../components/Snow.vue';
 import Scenery from '../components/Scenery.vue';
-import { live, loadInfo, connect, onScreen, onFinish, adminApi } from './live.js';
+import { live, loadInfo, connect, onScreen, onAward, adminApi } from './live.js';
 import { sfx } from '../lib/audio.js';
 import { fmtMs } from '../lib/format.js';
 import { LEVEL_ART } from '../levels/index.js';
@@ -30,18 +30,17 @@ const isFull = ref(!!document.fullscreenElement);
 document.addEventListener('fullscreenchange', () => (isFull.value = !!document.fullscreenElement));
 let ready = false;
 
-// ---------- 通关恭喜 ----------
+// ---------- 颁奖恭喜 ----------
 const doorQueue = [];
 const door = ref(null);
 const PLACE_TEXT = { 1: 'Champion!', 2: 'Second place — Silver!', 3: 'Third place — Bronze!' };
-const ordinal = (n) => n + ((n % 100 >= 11 && n % 100 <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] ?? 'th'));
 function nextDoor() {
   door.value = doorQueue.shift() ?? null;
   if (!door.value) return;
   sfx('success');
-  setTimeout(nextDoor, door.value.place <= 3 ? 10000 : 5000);
+  setTimeout(nextDoor, 10000);
 }
-onFinish((d) => { doorQueue.push(d); if (!door.value) nextDoor(); });
+onAward((d) => { doorQueue.push(d); if (!door.value) nextDoor(); });
 
 onScreen((s) => {
   if (!ready) return;
@@ -88,7 +87,13 @@ function play() {
     <div v-else-if="showQr" class="qr-mode">
       <div class="left">
         <h1 class="title-font">The Missing Santa</h1>
-        <p>Scan to join</p>
+        <ol class="howto">
+          <li>Scan the QR code with your phone</li>
+          <li>Tap <b>Start</b> and enter your name</li>
+          <li>One person creates the team, everyone else joins it</li>
+          <li>Clear levels 1–6 together to collect the scrambled door‑code digits</li>
+          <li>Solve the final level to get the code in the right order, then open the door. The first three teams win gold, silver and bronze prizes!</li>
+        </ol>
         <p v-if="live.rows.length" class="joined">{{ live.rows.length }} {{ live.rows.length === 1 ? 'team' : 'teams' }} joined</p>
       </div>
       <img v-if="qr" :src="qr" class="qr" />
@@ -98,12 +103,11 @@ function play() {
       <h1 class="title-font"><Art name="tree" class="h1art" />{{ live.game.ended ? 'Final Ranking' : 'Leaderboard' }}<Art name="tree" class="h1art" /></h1>
       <p v-if="!live.rows.length" class="empty">Waiting for teams…</p>
       <div v-else class="board-body" :class="{ solo: !rest.length, listonly: !top.length }">
-        <Podium v-if="top.length" class="podium" :rows="top" :ended="live.game.ended" big />
+        <Podium v-if="top.length" class="podium" :rows="top" :ended="live.game.ended" big medals />
         <TransitionGroup v-if="rest.length" name="rank" tag="div" class="rows">
           <div v-for="(r, i) in rest" :key="r.id" class="ginger-bar row">
             <span class="pos">{{ top.length + i + 1 }}</span>
             <span class="name">{{ r.name }}</span>
-            <span v-if="r.finishPlace" class="dp">Finished #{{ r.finishPlace }}</span>
             <span class="socks"><Art v-for="id in 7" :key="id" :name="LEVEL_ART[id]" class="mini" :class="{ on: r.levels[id].solved }" /></span>
             <span class="solved">{{ r.solvedCount }}<small>/7</small></span>
             <span class="time">{{ fmtMs(r.totalMs) }}</span>
@@ -113,14 +117,14 @@ function play() {
     </div>
   </div>
   <Transition name="pop">
-    <div v-if="door" :key="door.teamId + ':' + door.at" class="door-pop" :class="{ prize: door.place <= 3 }" @click="nextDoor">
-      <div class="confetti" v-if="door.place <= 3"><i v-for="n in 40" :key="n" :style="{ left: (n * 37) % 100 + '%', animationDelay: (n % 10) * 0.25 + 's', background: ['#f4c04e', '#d8343f', '#2f8f5b', '#fffaf0', '#3f6fb5'][n % 5] }" /></div>
+    <div v-if="door" :key="door.teamId + ':' + door.at" class="door-pop prize" @click="nextDoor">
+      <div class="confetti"><i v-for="n in 40" :key="n" :style="{ left: (n * 37) % 100 + '%', animationDelay: (n % 10) * 0.25 + 's', background: ['#f4c04e', '#d8343f', '#2f8f5b', '#fffaf0', '#3f6fb5'][n % 5] }" /></div>
       <div class="card ginger-panel">
-        <Art v-if="door.place <= 3" :name="`medal-${door.place}`" class="pop-medal" />
+        <Art :name="`medal-${door.place}`" class="pop-medal" />
         <p class="congrats">Congratulations!</p>
         <p class="team">{{ door.name }}</p>
-        <p class="what">{{ door.place <= 3 ? 'solved all 7 levels and found Santa' : `solved all 7 levels — ${ordinal(door.place)}` }}</p>
-        <p v-if="door.place <= 3" class="ptext">{{ PLACE_TEXT[door.place] }}</p>
+        <p class="what">opened the door and found Santa</p>
+        <p class="ptext">{{ PLACE_TEXT[door.place] }}</p>
       </div>
     </div>
   </Transition>
@@ -145,6 +149,10 @@ function play() {
 .empty { text-align: center; font-size: 2vw; }
 .board-body { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4vw; align-items: end; }
 .board-body.solo, .board-body.listonly { grid-template-columns: 1fr; max-width: 70vw; margin: 0 auto; }
+.howto { margin: 2.4vh 0 0; padding: 0; list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 1.4vh; max-width: 46vw; }
+.howto li { counter-increment: step; position: relative; padding-left: 3.6vw; font-size: 1.6vw; font-weight: 800; line-height: 1.35; text-shadow: 0 .2vw 0 rgba(0,0,0,.35); }
+.howto li::before { content: counter(step); position: absolute; left: 0; top: -.1vw; width: 2.5vw; height: 2.5vw; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--icing); color: var(--red-dark); font-size: 1.4vw; font-weight: 900; text-shadow: none; }
+.howto b { color: var(--gold); }
 .joined { color: var(--gold); font-size: 1.8vw !important; }
 .rows { display: flex; flex-direction: column; gap: 1.8vh; align-self: center; }
 .row { display: flex; align-items: center; gap: 1.4vw; padding: 1.2vh 1.6vw; font-size: 1.6vw; font-weight: 900; }

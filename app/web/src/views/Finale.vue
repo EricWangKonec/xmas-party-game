@@ -1,6 +1,8 @@
 <script setup>
-// 通关结尾：① 找到上锁的门 → ② 密码一位位滚进密码锁、锁弹开 → ③ 门打开，圣诞老人走出来
-//          → ④ 礼物一个个飞到每位队员的名字上 → 提示去现场用密码开锁
+// 通关结尾：
+//   ① 关卡里拿到的 6 个数字按袜子顺序摆出来（是乱的）→ 圣诞老人一对对调换，排成正确的开门密码（重点）
+//   ② 密码一位位滚进门上的密码锁、锁弹开 → ③ 门打开，圣诞老人走出来 → ④ 礼物飞到每位队员名字上
+// 名次 / 奖牌不在手机上显示（以现场真的开门为准，由主持人在大屏上颁）
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import Art from '../components/Art.vue';
@@ -10,11 +12,52 @@ import { sfx } from '../lib/audio.js';
 const { t } = useI18n();
 const code = computed(() => store.team?.lockCode ?? '------');
 const members = computed(() => store.team?.members ?? []);
-// 本队是第几个通关全部 7 关的，前三名带奖牌
-const door = computed(() => store.team?.finish ?? null);
 
+// ---------- 乱序数字 → 正确顺序 ----------
+// 选关页上 6 只袜子的顺序（store.team.order）就是玩家看到数字的顺序；每个数字对到密码里的位置
+const TILE = 46; // 每格宽度 + 间距（px）
+const tiles = ref([]);    // [{ d, pos, target, lift }]
+const sorterX = ref(null); // 圣诞老人在哪两格之间（px，null = 不显示）
+const sorted = ref(false);
+function buildTiles() {
+  const c = code.value;
+  const team = store.team;
+  const digits = (team?.order ?? []).map((id) => team.levels[id]?.digit);
+  if (digits.length !== 6 || digits.some((d) => d == null)) {
+    tiles.value = [...c].map((d, i) => ({ d, pos: i, target: i, lift: false }));
+    return;
+  }
+  const used = new Set();
+  tiles.value = digits.map((d, k) => {
+    let target = [...c].findIndex((x, p) => x === String(d) && !used.has(p));
+    if (target < 0) target = [...Array(6).keys()].find((p) => !used.has(p));
+    used.add(target);
+    return { d: String(d), pos: k, target, lift: false };
+  });
+}
+// 选择排序的每一步交换：[a 格, b 格]
+function swapSteps() {
+  const arr = tiles.value.map((t) => t.target); // 第 i 格上的数字该去哪
+  const steps = [];
+  for (let i = 0; i < 6; i++) {
+    if (arr[i] === i) continue;
+    const j = arr.indexOf(i);
+    steps.push([i, j]);
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return steps;
+}
+function doSwap(a, b) {
+  const ta = tiles.value.find((t) => t.pos === a), tb = tiles.value.find((t) => t.pos === b);
+  ta.lift = tb.lift = true;
+  sorterX.value = ((a + b) / 2) * TILE + 20;
+  at(350, () => { ta.pos = b; tb.pos = a; sfx('tap'); });
+  at(850, () => { ta.lift = tb.lift = false; });
+}
+
+// ---------- 开门 ----------
 const phase = ref(0);      // 0 门关着 1 输密码 2 锁开 3 门开 4 圣诞老人出现 5 送礼物 6 完成
-const shown = ref(0);      // 已经滚到位的密码位数
+const shown = ref(0);      // 已经滚进锁里的密码位数
 const giftsOut = ref(0);   // 已经送出的礼物数
 const santaEl = ref(null);
 const chipEls = ref([]);
@@ -35,15 +78,24 @@ async function measure() {
 
 function play() {
   timers.forEach(clearTimeout); timers = [];
-  phase.value = 0; shown.value = 0; giftsOut.value = 0;
-  at(700, () => (phase.value = 1));
-  for (let i = 1; i <= 6; i++) at(700 + i * 380, () => { shown.value = i; sfx('tap'); });
-  at(3300, () => { phase.value = 2; sfx('open'); });
-  at(3900, () => (phase.value = 3));
-  at(4900, () => { phase.value = 4; measure(); });
+  buildTiles();
+  phase.value = 0; shown.value = 0; giftsOut.value = 0; sorted.value = false; sorterX.value = null;
+  // ① 圣诞老人排数字
+  const steps = swapSteps();
+  at(500, () => (sorterX.value = 2.5 * TILE + 20));
+  steps.forEach(([a, b], i) => at(1200 + i * 1000, () => doSwap(a, b)));
+  const done = 1200 + Math.max(1, steps.length) * 1000;
+  at(done, () => { sorted.value = true; sorterX.value = null; sfx('open'); });
+  // ② 密码滚进锁 → ③ 开门 → ④ 送礼物
+  const b = done + 900;
+  at(b, () => (phase.value = 1));
+  for (let i = 1; i <= 6; i++) at(b + i * 380, () => { shown.value = i; sfx('tap'); });
+  at(b + 2600, () => { phase.value = 2; sfx('open'); });
+  at(b + 3200, () => (phase.value = 3));
+  at(b + 4200, () => { phase.value = 4; measure(); });
   const n = members.value.length;
-  for (let i = 1; i <= n; i++) at(5600 + i * 450, () => { phase.value = 5; giftsOut.value = i; sfx('tap'); });
-  at(5900 + n * 450 + 500, () => { phase.value = 6; sfx('success'); });
+  for (let i = 1; i <= n; i++) at(b + 4900 + i * 450, () => { phase.value = 5; giftsOut.value = i; sfx('tap'); });
+  at(b + 5200 + n * 450 + 500, () => { phase.value = 6; sfx('success'); });
 }
 onMounted(play);
 onBeforeUnmount(() => timers.forEach(clearTimeout));
@@ -52,14 +104,16 @@ onBeforeUnmount(() => timers.forEach(clearTimeout));
 <template>
   <div class="page finale">
     <div class="col">
-      <Transition name="pop">
-        <div v-if="door" class="door-won ginger-panel" :class="`p${door.place}`">
-          <Art v-if="door.place <= 3" :name="`medal-${door.place}`" class="dw-medal" />
-          <p class="dw-text">{{ t('finale.opened', { n: door.place }) }}</p>
-          <p v-if="door.place <= 3" class="dw-prize">{{ t(`finale.prize${door.place}`) }}</p>
-        </div>
-      </Transition>
       <h2 class="page-title">{{ t('finale.title') }}</h2>
+
+      <!-- 圣诞老人把乱序的数字排成正确的密码 -->
+      <div class="code-card ginger-panel" :class="{ done: sorted }">
+        <div class="lbl">{{ sorted ? t('finale.step2') : t('finale.sorting') }}</div>
+        <div class="tiles" :style="{ width: 6 * TILE - 6 + 'px' }">
+          <Transition name="pop"><span v-if="sorterX !== null" class="sorter" :style="{ left: sorterX + 'px' }"><Art name="santa" /></span></Transition>
+          <span v-for="(tl, k) in tiles" :key="k" class="tile" :class="{ lift: tl.lift, ok: sorted }" :style="{ left: tl.pos * TILE + 'px' }">{{ tl.d }}</span>
+        </div>
+      </div>
       <p class="step" :class="{ dim: phase > 0 }">{{ t('finale.step1') }}</p>
 
       <!-- 门 -->
@@ -100,11 +154,6 @@ onBeforeUnmount(() => timers.forEach(clearTimeout));
         </div>
       </div>
 
-      <div class="code-card ginger-panel" :class="{ show: phase >= 1 }">
-        <div class="lbl">{{ t('finale.step2') }}</div>
-        <div class="code"><span v-for="(d, i) in code" :key="i" :class="{ on: shown > i }">{{ d }}</span></div>
-      </div>
-
       <p class="step big" :class="{ show: phase >= 4 }">{{ t('finale.step3') }}</p>
 
       <div class="members">
@@ -119,12 +168,6 @@ onBeforeUnmount(() => timers.forEach(clearTimeout));
 
 <style scoped>
 .col { gap: 12px; align-items: center; text-align: center; }
-.door-won { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 16px 18px; }
-.door-won > * { position: relative; margin: 0; }
-.dw-medal { width: 72px; height: 72px; animation: shine-m 1.6s ease-in-out infinite alternate; }
-@keyframes shine-m { to { filter: drop-shadow(0 0 12px rgba(244,192,78,.9)); transform: scale(1.06); } }
-.dw-text { font-weight: 900; font-size: 18px; }
-.dw-prize { font-weight: 900; font-size: 22px; color: var(--gold); }
 .page-title { margin: 0; }
 .step { margin: 0; font-weight: 900; transition: opacity .4s; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
 .step.dim { opacity: .75; }
@@ -158,14 +201,21 @@ onBeforeUnmount(() => timers.forEach(clearTimeout));
 .roll.set i:last-child { color: var(--gold); }
 .lock.open .body { box-shadow: inset 0 -3px 0 rgba(0,0,0,.2), 0 4px 0 #8a5a10, 0 0 18px 4px rgba(244,192,78,.8); }
 
-/* ---- 密码卡 ---- */
-.code-card { width: 100%; padding: 14px 16px 18px; opacity: 0; transform: scale(.8); transition: all .5s var(--bounce); }
-.code-card.show { opacity: 1; transform: none; }
+/* ---- 密码卡：乱序 → 圣诞老人排好 ---- */
+.code-card { width: 100%; padding: 14px 16px 18px; animation: pop-in .5s var(--bounce) both; }
 .code-card > * { position: relative; }
-.lbl { font-weight: 900; margin-bottom: 8px; }
-.code { display: flex; gap: 6px; justify-content: center; }
-.code span { width: 40px; height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: rgba(0,0,0,.2); color: transparent; font-size: 30px; font-weight: 900; transition: all .3s var(--bounce); }
-.code span.on { background: var(--icing); color: var(--red-dark); box-shadow: 0 4px 0 var(--ginger-edge); transform: translateY(-2px); }
+.lbl { font-weight: 900; margin-bottom: 8px; min-height: 1.4em; }
+.tiles { position: relative; height: 98px; margin: 0 auto; }
+.tile {
+  position: absolute; bottom: 0; width: 40px; height: 52px; display: flex; align-items: center; justify-content: center;
+  border-radius: 12px; background: var(--icing); color: var(--red-dark); font-size: 30px; font-weight: 900;
+  box-shadow: 0 4px 0 var(--ginger-edge); transition: left .5s cubic-bezier(.5, -0.3, .4, 1.4), transform .3s var(--bounce), background .4s, color .4s;
+}
+.tile.lift { transform: translateY(-14px) rotate(-6deg); }
+.tile.ok { background: var(--gold); color: var(--text-dark, #3a2410); box-shadow: 0 4px 0 #c98d1a, 0 0 14px rgba(244,192,78,.8); animation: tile-ok .5s var(--bounce); }
+@keyframes tile-ok { 50% { transform: translateY(-8px) scale(1.08); } }
+.sorter { position: absolute; top: 0; width: 44px; height: 44px; margin-left: -2px; transition: left .4s ease-in-out; animation: sorter-bob .6s ease-in-out infinite alternate; }
+@keyframes sorter-bob { to { transform: translateY(-4px) rotate(4deg); } }
 
 /* ---- 队员 + 礼物 ---- */
 .members { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; min-height: 60px; }

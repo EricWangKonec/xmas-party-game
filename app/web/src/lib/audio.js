@@ -13,12 +13,13 @@ const SFX = {
   wrong: '/audio/sfx-wrong.mp3',
   open: '/audio/sfx-open.mp3',
 };
-const MUSIC_VOLUME = 0.45;
+const MUSIC_VOLUME = 0.45; // 默认音量；页面可以单独调（选关页压低，铃铛关不放）
 
 export const audioState = reactive({
   on: load('xs_music', true),
   unlocked: false,
   want: null, // 当前页面想播哪一首
+  vol: MUSIC_VOLUME, // 当前页面想要的音量
 });
 
 const players = {};
@@ -57,11 +58,14 @@ function sync() {
   if (target && current !== target) {
     const a = player(target);
     current = target;
-    a.play().then(() => fade(a, MUSIC_VOLUME, 900)).catch(() => {});
+    a.play().then(() => fade(a, audioState.vol, 900)).catch(() => {});
+  } else if (target && current === target) {
+    fade(players[current], audioState.vol, 700); // 同一首歌换页面：只调音量
   }
 }
 
-export function setMusicTrack(name) { audioState.want = name; sync(); }
+// name 为空 = 这一页不放背景音乐；vol 不填用默认音量
+export function setMusicTrack(name, vol = MUSIC_VOLUME) { audioState.want = name; audioState.vol = vol; sync(); }
 export function setMusicOn(on) { audioState.on = on; save('xs_music', on); sync(); }
 export function toggleMusic() { setMusicOn(!audioState.on); }
 

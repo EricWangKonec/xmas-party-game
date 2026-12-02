@@ -11,9 +11,9 @@ export const live = reactive({
 });
 const listeners = new Set();
 export const onScreen = (fn) => listeners.add(fn);
-// 有队伍通关全部 7 关（大屏弹恭喜，前三名金银铜）
-const finishListeners = new Set();
-export const onFinish = (fn) => finishListeners.add(fn);
+// 主持人颁了奖牌（大屏弹恭喜，金银铜）
+const awardListeners = new Set();
+export const onAward = (fn) => awardListeners.add(fn);
 const pick = (m) => ({ teams: m.teams, rows: m.rows, game: m.game, players: m.players, screens: m.screens ?? 0, lock: m.lock ?? null, events: m.events ?? [] });
 
 export async function adminApi(path, body) {
@@ -46,7 +46,7 @@ export function connect(r = role) {
     alive();
     const m = JSON.parse(ev.data);
     if (m.type === 'admin') Object.assign(live, pick(m));
-    if (m.type === 'finish') finishListeners.forEach((fn) => fn(m.finish));
+    if (m.type === 'award') awardListeners.forEach((fn) => fn(m.award));
     if (m.type === 'screen') setScreen(m.screen);
   };
   ws.onclose = () => {

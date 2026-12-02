@@ -2,7 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router';
 import { store } from './lib/store.js';
 import { BASE } from './lib/base.js';
 
-// meta：scene 背景 / snow 是否飘雪 / music 哪套 BGM / back 返回去哪 / title 顶栏标题
+// meta：scene 背景 / snow 是否飘雪 / music 哪套 BGM / musicVol 音量 / back 返回去哪 / title 顶栏标题
 const menu = { scene: 'night', snow: true, music: 'menu' };
 const routes = [
   { path: '/', component: () => import('./views/Intro.vue'), meta: { ...menu, back: null, noBar: true } },
@@ -11,7 +11,8 @@ const routes = [
   { path: '/team', component: () => import('./views/TeamChoice.vue'), meta: { ...menu, back: '/name', needPlayer: true } },
   { path: '/team/create', component: () => import('./views/TeamCreate.vue'), meta: { ...menu, back: '/team', needPlayer: true } },
   { path: '/team/join', component: () => import('./views/TeamJoin.vue'), meta: { ...menu, back: '/team', needPlayer: true } },
-  { path: '/levels', component: () => import('./views/Levels.vue'), meta: { ...menu, back: '/menu', needTeam: true } },
+  // 选关页：从关卡退出来时别太吵，背景音乐压低
+  { path: '/levels', component: () => import('./views/Levels.vue'), meta: { ...menu, musicVol: 0.15, back: '/menu', needTeam: true } },
   { path: '/level/:id(\\d+)', component: () => import('./views/Level.vue'), meta: { scene: 'cozy', snow: false, music: 'game', back: '/levels', needTeam: true, gamePage: true } },
   { path: '/finale', component: () => import('./views/Finale.vue'), meta: { ...menu, back: '/levels', needTeam: true, needFinished: true } },
   { path: '/leaderboard', component: () => import('./views/Leaderboard.vue'), meta: { ...menu, back: '/menu', title: 'board.title' } },

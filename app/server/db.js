@@ -53,7 +53,7 @@ if (!db.prepare("SELECT 1 FROM pragma_table_info('teams') WHERE name = 'final_fo
   db.exec('ALTER TABLE teams ADD COLUMN final_forced INTEGER NOT NULL DEFAULT 0');
 }
 
-// 迁移：门锁（涂鸦）——每队一个门锁临时密码；开门记录决定颁奖名次
+// 迁移：门锁（涂鸦）每队一个开门密码；奖牌由主持人颁；雪关选项顺序
 const teamCols = {
   lock_code: 'TEXT',          // 本队的 6 位开门密码（1~6 关各给一位）
   lock_pwd_id: 'TEXT',        // 涂鸦云端的临时密码 ID
@@ -63,6 +63,8 @@ const teamCols = {
   lock_synced_at: 'INTEGER',
   door_at: 'INTEGER',         // 用本队密码开门的时间（第一次）
   door_event_id: 'INTEGER',   // 对应的开锁记录
+  award: 'INTEGER',           // 主持人在后台颁的奖牌：1 金 2 银 3 铜
+  final_order: 'TEXT',        // 雪关（第 7 关）本队的选项顺序
 };
 for (const [col, type] of Object.entries(teamCols)) {
   if (!db.prepare("SELECT 1 FROM pragma_table_info('teams') WHERE name = ?").get(col)) db.exec(`ALTER TABLE teams ADD COLUMN ${col} ${type}`);
@@ -97,6 +99,12 @@ CREATE TABLE IF NOT EXISTS lock_pool (
   created_at INTEGER NOT NULL
 );
 `);
+
+// 迁移：密码池分两种 —— temp：程序自动下发的临时密码（这把锁最多 5 个）；
+// manual：主持人在锁上手动录入的用户密码（名称如 PWD_1），程序只记录、分配，不会删
+for (const [col, type] of Object.entries({ kind: "TEXT NOT NULL DEFAULT 'temp'", label: 'TEXT' })) {
+  if (!db.prepare("SELECT 1 FROM pragma_table_info('lock_pool') WHERE name = ?").get(col)) db.exec(`ALTER TABLE lock_pool ADD COLUMN ${col} ${type}`);
+}
 
 export function kvGet(key, fallback = null) {
   const row = db.prepare('SELECT value FROM kv WHERE key = ?').get(key);

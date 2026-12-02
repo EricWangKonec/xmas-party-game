@@ -139,10 +139,7 @@
     "step1": "Cari pintu yang terkunci di lokasi acara",
     "step2": "Buka gemboknya dengan kode ini",
     "step3": "Sinterklas ada di balik pintu, dia punya hadiah untuk setiap anggota tim!",
-    "opened": "Tim kalian menyelesaikan semua level — urutan ke-{n}!",
-    "prize1": "Juara! Medali emas!",
-    "prize2": "Juara dua! Medali perak!",
-    "prize3": "Juara tiga! Medali perunggu!"
+    "sorting": "Sinterklas sedang menyusun angka kalian dengan urutan yang benar…"
   },
   "candy": {
     "question": "Putar balok-balok untuk menemukan 4 permen tersembunyi",

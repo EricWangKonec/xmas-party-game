@@ -1,6 +1,6 @@
 <script setup>
 // 前三名柱状图（领奖台排法：2-1-3）。柱高 = 解开关数
-// 奖牌：第 1/2/3 个通关全部 7 关的队伍，通关那一刻就挂上金/银/铜
+// 奖牌：只在大屏上显示（medals），由主持人在后台颁；玩家手机上只显示名次数字
 import { computed } from 'vue';
 import Art from './Art.vue';
 import { fmtMs } from '../lib/format.js';
@@ -10,6 +10,7 @@ const props = defineProps({
   ended: Boolean,
   myTeamId: Number,
   big: Boolean, // 大屏模式
+  medals: Boolean, // 显示主持人颁的奖牌
 });
 const emit = defineEmits(['select']);
 
@@ -19,7 +20,7 @@ const cols = computed(() => {
 });
 // 柱高占「柱子区」的比例：至少 30%，保证关数和用时放得下；7 关全解开 = 100%
 const height = (r) => 30 + (r.solvedCount / 7) * 70;
-const medal = (c) => c.row.finishPlace === c.rank;
+const medal = (c) => (props.medals && c.row.award ? c.row.award : null);
 </script>
 
 <template>
@@ -29,7 +30,7 @@ const medal = (c) => c.row.finishPlace === c.rank;
         <!-- 名次/奖牌和队名紧贴在柱子顶上 -->
         <div class="top">
           <Transition name="pop" mode="out-in">
-            <Art v-if="medal(c)" :key="'m' + c.rank" :name="`medal-${c.rank}`" class="medal" />
+            <Art v-if="medal(c)" :key="'m' + medal(c)" :name="`medal-${medal(c)}`" class="medal" />
             <span v-else :key="'n' + c.rank" class="rank">{{ c.rank }}</span>
           </Transition>
           <div class="name">{{ c.row.name }}</div>

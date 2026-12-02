@@ -139,10 +139,7 @@
     "step1": "Busca la puerta cerrada con candado en el local",
     "step2": "Abre el candado con este código",
     "step3": "¡Santa está detrás de la puerta y tiene un regalo para cada miembro del equipo!",
-    "opened": "¡Su equipo completó todos los niveles — n.º {n}!",
-    "prize1": "¡Campeones! ¡Medalla de oro!",
-    "prize2": "¡Segundo lugar! ¡Medalla de plata!",
-    "prize3": "¡Tercer lugar! ¡Medalla de bronce!"
+    "sorting": "Papá Noel está ordenando sus dígitos…"
   },
   "candy": {
     "question": "Gira los bloques y encuentra los 4 dulces escondidos",

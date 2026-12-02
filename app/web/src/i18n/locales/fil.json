@@ -139,10 +139,7 @@
     "step1": "Hanapin ang nakakandadong pinto sa venue",
     "step2": "Buksan ang kandado gamit ang code na ito",
     "step3": "Nasa likod ng pinto si Santa, may regalo siya para sa bawat ka-team!",
-    "opened": "Natapos ng koponan ninyo ang lahat ng level — #{n}!",
-    "prize1": "Kampeon! Gintong medalya!",
-    "prize2": "Ikalawang puwesto! Pilak na medalya!",
-    "prize3": "Ikatlong puwesto! Tansong medalya!"
+    "sorting": "Inaayos ni Santa ang mga numero ninyo sa tamang pagkakasunod…"
   },
   "candy": {
     "question": "Paikutin ang mga block para mahanap ang 4 nakatagong matamis",
