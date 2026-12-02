@@ -1,11 +1,10 @@
-// 5 种糖果的平面图（画在 200×200 的透明画布上），用来生成「特定角度才能拼出的」方块图案
+// 4 种糖果的平面图（画在 200×200 的透明画布上），用来生成「特定角度才能拼出的」方块图案
 // 颜色对比要强、形状要胖：采样成 20~26 格的网格后依然认得出来
 export const CANDIES = [
   { id: 'lollipop', art: 'lollipop' },
   { id: 'chocolate', art: 'chocolate' },
   { id: 'candycane', art: 'candy' },
   { id: 'gummy', art: 'gummy' },
-  { id: 'hardcandy', art: 'hardcandy' },
 ];
 
 const DRAW = {

@@ -17,8 +17,27 @@ const CODE_CHARS = '0123456789'; // 队伍码：4 位纯数字，方便口头报
 export function normalizeAnswer(s) {
   return String(s ?? '').normalize('NFKC').toLowerCase().replace(/[\s\-_.,，。'’"]/g, '');
 }
-function digitFor(level) {
-  return config.lockCode[config.levelSlots[level - 1] - 1];
+function digitFor(level, code) {
+  return code[config.levelSlots[level - 1] - 1];
+}
+
+// ---------- 每队的开门密码 ----------
+// 6 位数字，各队不同；避免 000000、123456 这种太简单（有些锁会拒收）的
+function weakCode(c) {
+  if (/^(\d)\1+$/.test(c)) return true;
+  const up = '01234567890', down = '09876543210';
+  return up.includes(c) || down.includes(c);
+}
+export function newLockCode() {
+  for (;;) {
+    const c = String(randomInt(1000000)).padStart(6, '0');
+    if (weakCode(c)) continue;
+    if (!db.prepare('SELECT 1 FROM teams WHERE lock_code = ?').get(c) && !db.prepare('SELECT 1 FROM lock_pool WHERE code = ?').get(c)) return c;
+  }
+}
+// 旧数据（加门锁功能之前建的队伍）补一个
+for (const t of db.prepare('SELECT id FROM teams WHERE lock_code IS NULL').all()) {
+  db.prepare('UPDATE teams SET lock_code = ? WHERE id = ?').run(newLockCode(), t.id);
 }
 function checkAnswer(level, answer) {
   const expected = config.answers[String(level)];
@@ -33,7 +52,7 @@ export function gameState() {
 }
 export function setStarted(started) {
   kvSet('started', !!started);
-  if (started) kvSet('ended', false);
+  if (started) { kvSet('ended', false); kvSet('endedAt', null); }
   if (started && !kvGet('startedAt')) kvSet('startedAt', now());
 }
 
@@ -41,6 +60,13 @@ export function setStarted(started) {
 export function setEnded() {
   kvSet('started', false);
   kvSet('ended', true);
+  kvSet('endedAt', now());
+}
+// 这个时间点的开门算不算名次：开始之后、结束之前
+export function inPlayWindow(t) {
+  const startedAt = kvGet('startedAt', null), endedAt = kvGet('endedAt', null);
+  if (!startedAt || t < startedAt - 60000) return false;
+  return !endedAt || t <= endedAt + 60000 || kvGet('started', false);
 }
 
 // ---------- 玩家 ----------
@@ -92,7 +118,8 @@ export function createTeam(player, name) {
   if (!name) throw new GameError('team_name_empty');
   if (db.prepare('SELECT 1 FROM teams WHERE name = ?').get(name)) throw new GameError('team_name_taken');
   const code = newTeamCode();
-  const { lastInsertRowid } = db.prepare('INSERT INTO teams(code, name, created_at, level_order) VALUES (?, ?, ?, ?)').run(code, name, now(), JSON.stringify(randomLevelOrder()));
+  const { lastInsertRowid } = db.prepare('INSERT INTO teams(code, name, created_at, level_order, lock_code, lock_status) VALUES (?, ?, ?, ?, ?, ?)')
+    .run(code, name, now(), JSON.stringify(randomLevelOrder()), newLockCode(), 'none');
   db.prepare('UPDATE players SET team_id = ? WHERE id = ?').run(Number(lastInsertRowid), player.id);
   return Number(lastInsertRowid);
 }
@@ -123,7 +150,7 @@ export function teamState(teamId) {
       solved: !!r?.solved_at,
       ms: r?.solved_at ? r.solved_at - r.opened_at : null,
       solvedBy: r?.solved_by ? { id: r.solved_by, name: names[r.solved_by] ?? '?' } : null,
-      digit: r?.solved_at && id !== FINAL_LEVEL ? digitFor(id) : null,
+      digit: r?.solved_at && id !== FINAL_LEVEL ? digitFor(id, team.lock_code) : null,
     };
   }
   const solvedCount = LEVEL_IDS.filter((id) => levels[id].solved).length;
@@ -134,7 +161,11 @@ export function teamState(teamId) {
     totalMs: LEVEL_IDS.reduce((s, id) => s + (levels[id].ms ?? 0), 0),
     finished: levels[FINAL_LEVEL].solved,
     // 通关后才下发门锁密码（结尾提示页用）
-    lockCode: levels[FINAL_LEVEL].solved ? config.lockCode : null,
+    lockCode: levels[FINAL_LEVEL].solved ? team.lock_code : null,
+    // 第几个通关全部 7 关的（前三名金银铜，通关那一刻就挂上）
+    finish: levels[FINAL_LEVEL].solved ? { at: finishedAt(team.id), place: finishPlace(team.id) } : null,
+    // 门锁开锁记录（只作现场证据，不影响名次）
+    door: team.door_at ? { at: team.door_at } : null,
   };
 }
 
@@ -166,9 +197,6 @@ export function openLevel(player, level) {
     // 第 7 关：每队看到的分组顺序不同（复用本队的袜子随机顺序），避免队伍之间互传「选 X 组」
     payload.groupOrder = team.order;
     payload.teamLockMs = teamLockLeft(player.team_id, level);
-  }
-  if (config.devHints) {
-    payload.devAnswer = config.answers[String(level)];
   }
   return payload;
 }
@@ -232,7 +260,7 @@ export function submitAnswer(player, level, answer) {
     teamMs: team.levels[level].ms,
     solvedBy: team.levels[level].solvedBy,
     digit: team.levels[level].digit,
-    lockCode: level === FINAL_LEVEL ? config.lockCode : undefined,
+    lockCode: level === FINAL_LEVEL ? team.lockCode : undefined,
     team,
   };
 }
@@ -242,22 +270,66 @@ export function leaderboard() {
   const teams = db.prepare('SELECT id FROM teams').all().map((t) => teamState(t.id));
   const rows = teams.map((t) => ({
     id: t.id, name: t.name, memberCount: t.members.length, solvedCount: t.solvedCount, totalMs: t.totalMs, finished: t.finished,
+    finishPlace: t.finish?.place ?? null, finishedAt: t.finish?.at ?? null,
     levels: Object.fromEntries(LEVEL_IDS.map((id) => [id, { solved: t.levels[id].solved, ms: t.levels[id].ms, by: t.levels[id].solvedBy?.name ?? null }])),
   }));
-  rows.sort((a, b) => b.solvedCount - a.solvedCount || a.totalMs - b.totalMs || a.id - b.id);
+  // 通关全部 7 关的按通关先后排（第 1 个通关 = 金牌），其余按解开关数、用时
+  rows.sort((a, b) => (a.finishPlace ?? 1e9) - (b.finishPlace ?? 1e9) || b.solvedCount - a.solvedCount || a.totalMs - b.totalMs || a.id - b.id);
   return rows;
 }
 
+// ---------- 通关名次 ----------
+function finishedAt(teamId) {
+  return db.prepare('SELECT solved_at FROM team_levels WHERE team_id = ? AND level = ?').get(teamId, FINAL_LEVEL)?.solved_at ?? null;
+}
+export function finishPlace(teamId) {
+  const ids = db.prepare('SELECT team_id FROM team_levels WHERE level = ? AND solved_at IS NOT NULL ORDER BY solved_at, team_id').all(FINAL_LEVEL).map((r) => r.team_id);
+  const i = ids.indexOf(teamId);
+  return i < 0 ? null : i + 1;
+}
+
+// ---------- 开门记录（证据） ----------
+export function doorOrder() {
+  return db.prepare('SELECT id FROM teams WHERE door_at IS NOT NULL ORDER BY door_at, id').all().map((r) => r.id);
+}
+export function doorPlace(teamId) {
+  const i = doorOrder().indexOf(teamId);
+  return i < 0 ? null : i + 1;
+}
+// 记一次开门；已经开过的队伍保留更早的那次。返回 { teamId, place, first }
+export function recordDoor(teamId, at, eventId) {
+  const team = db.prepare('SELECT door_at FROM teams WHERE id = ?').get(teamId);
+  if (!team) return null;
+  if (team.door_at && team.door_at <= at) return { teamId, place: doorPlace(teamId), first: false };
+  db.prepare('UPDATE teams SET door_at = ?, door_event_id = ? WHERE id = ?').run(at, eventId ?? null, teamId);
+  return { teamId, place: doorPlace(teamId), first: !team.door_at };
+}
+export function clearDoor(teamId) {
+  db.prepare('UPDATE teams SET door_at = NULL, door_event_id = NULL WHERE id = ?').run(teamId);
+}
+
 // ---------- 主持人 ----------
+export function teamRow(id) {
+  return db.prepare('SELECT * FROM teams WHERE id = ?').get(id) ?? null;
+}
 export function adminTeams() {
-  return db.prepare('SELECT id FROM teams ORDER BY created_at').all().map((t) => teamState(t.id));
+  return db.prepare('SELECT * FROM teams ORDER BY created_at').all().map((row) => ({
+    ...teamState(row.id),
+    lock: {
+      code: row.lock_code, pwdId: row.lock_pwd_id, sn: row.lock_sn, status: row.lock_status ?? 'none',
+      error: row.lock_error, syncedAt: row.lock_synced_at,
+    },
+  }));
 }
 export function deleteTeam(id) {
   db.prepare('UPDATE players SET team_id = NULL WHERE team_id = ?').run(id);
   db.prepare('DELETE FROM teams WHERE id = ?').run(id);
 }
 export function resetAll() {
-  db.exec('DELETE FROM player_levels; DELETE FROM team_levels; DELETE FROM players; DELETE FROM teams; DELETE FROM kv;');
+  db.exec('DELETE FROM player_levels; DELETE FROM team_levels; DELETE FROM players; DELETE FROM teams; DELETE FROM lock_events;');
+  db.exec('DELETE FROM lock_pool;'); // 锁上的密码由 lock.purgeAll 一条条删掉
+  // 门锁的设置（涂鸦凭证等）保留，其余状态清空
+  db.prepare("DELETE FROM kv WHERE key NOT LIKE 'tuya%'").run();
   fails.clear();
   teamFails.clear();
 }

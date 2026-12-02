@@ -1,12 +1,16 @@
 <script setup>
 // 现场大屏（横屏）：三种模式
 //   1 故事视频（放完自动切到二维码）  2 入场二维码  3 实时排行榜
-// 键盘 1/2/3 切换，F 全屏；鼠标移到底部出现控制条
+// 平时由主持人后台遥控切换（WS 推送）；右上角有「全屏」按钮（全屏后自动隐藏，Esc 退出）
+// 点一下全屏按钮也顺便让浏览器允许视频带声音播放（浏览器规定要先有一次点击）
+// 备用：键盘 1/2/3 切换，F 全屏（也会同步回后台）
+// 有队伍通关全部 7 关：全屏弹恭喜（第 1/2/3 个通关 = 金银铜牌），几支队伍接连通关就排队一个个弹
 import { computed, onMounted, ref } from 'vue';
 import QRCode from 'qrcode';
 import Snow from '../components/Snow.vue';
 import Scenery from '../components/Scenery.vue';
-import { live, loadInfo, connect } from './live.js';
+import { live, loadInfo, connect, onScreen, onFinish, adminApi } from './live.js';
+import { sfx } from '../lib/audio.js';
 import { fmtMs } from '../lib/format.js';
 import { LEVEL_ART } from '../levels/index.js';
 import Art from '../components/Art.vue';
@@ -22,19 +26,52 @@ const rest = computed(() => live.rows.slice(top.value.length));
 const qr = ref('');
 const video = ref(null);
 
+const isFull = ref(!!document.fullscreenElement);
+document.addEventListener('fullscreenchange', () => (isFull.value = !!document.fullscreenElement));
+let ready = false;
+
+// ---------- 通关恭喜 ----------
+const doorQueue = [];
+const door = ref(null);
+const PLACE_TEXT = { 1: 'Champion!', 2: 'Second place — Silver!', 3: 'Third place — Bronze!' };
+const ordinal = (n) => n + ((n % 100 >= 11 && n % 100 <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] ?? 'th'));
+function nextDoor() {
+  door.value = doorQueue.shift() ?? null;
+  if (!door.value) return;
+  sfx('success');
+  setTimeout(nextDoor, door.value.place <= 3 ? 10000 : 5000);
+}
+onFinish((d) => { doorQueue.push(d); if (!door.value) nextDoor(); });
+
+onScreen((s) => {
+  if (!ready) return;
+  if (s.mode === 'video') play(); else mode.value = s.mode;
+});
 onMounted(async () => {
-  await loadInfo(); connect();
+  await loadInfo();
+  // 刷新页面时如果正处于视频模式，不自动重播，先停在二维码
+  mode.value = live.screen.mode === 'video' ? 'qr' : live.screen.mode;
+  ready = true;
+  connect('screen');
   qr.value = await QRCode.toDataURL(live.info.joinUrl, { margin: 1, width: 800, color: { dark: '#4a2810', light: '#fffaf0' } });
   window.addEventListener('keydown', (e) => {
-    if (e.key === '1') play();
-    if (e.key === '2') mode.value = 'qr';
-    if (e.key === '3') mode.value = 'board';
-    if (e.key.toLowerCase() === 'f') document.documentElement.requestFullscreen?.();
+    if (e.key === '1') remote('video');
+    if (e.key === '2') remote('qr');
+    if (e.key === '3') remote('board');
+    if (e.key.toLowerCase() === 'f') document.documentElement.requestFullscreen?.().catch(() => {});
   });
 });
+// 大屏自己切换的也报给服务器，后台显示保持一致；服务器推回来时再真正切换
+function remote(m) { adminApi('/api/admin/screen', { mode: m, from: 'screen' }).catch(() => { if (m === 'video') play(); else mode.value = m; }); }
+function goFull() { document.documentElement.requestFullscreen?.().catch(() => {}); }
 function play() {
   mode.value = 'video';
-  setTimeout(() => { if (video.value) { video.value.currentTime = 0; video.value.play().catch(() => {}); } }, 50);
+  setTimeout(() => {
+    const v = video.value; if (!v) return;
+    v.currentTime = 0; v.muted = false;
+    // 还没点过屏幕时浏览器不让带声音自动播放，就先静音播
+    v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+  }, 50);
 }
 
 </script>
@@ -44,7 +81,7 @@ function play() {
   <Snow v-if="mode !== 'video'" />
   <div class="screen">
     <div v-if="mode === 'video'" class="video">
-      <video v-if="live.info?.storyAvailable" ref="video" :src="STORY_URL" playsinline @ended="mode = 'qr'" />
+      <video v-if="live.info?.storyAvailable" ref="video" :src="STORY_URL" playsinline @ended="remote('qr')" />
       <div v-else class="novideo"><Art name="tv" class="tvart" />No story video yet — put it at <code>app/media/story.mp4</code></div>
     </div>
 
@@ -66,6 +103,7 @@ function play() {
           <div v-for="(r, i) in rest" :key="r.id" class="ginger-bar row">
             <span class="pos">{{ top.length + i + 1 }}</span>
             <span class="name">{{ r.name }}</span>
+            <span v-if="r.finishPlace" class="dp">Finished #{{ r.finishPlace }}</span>
             <span class="socks"><Art v-for="id in 7" :key="id" :name="LEVEL_ART[id]" class="mini" :class="{ on: r.levels[id].solved }" /></span>
             <span class="solved">{{ r.solvedCount }}<small>/7</small></span>
             <span class="time">{{ fmtMs(r.totalMs) }}</span>
@@ -74,11 +112,22 @@ function play() {
       </div>
     </div>
   </div>
-  <div class="controls">
-    <button @click="play">1 Story video</button>
-    <button @click="mode = 'qr'">2 QR code</button>
-    <button @click="mode = 'board'">3 Leaderboard</button>
-  </div>
+  <Transition name="pop">
+    <div v-if="door" :key="door.teamId + ':' + door.at" class="door-pop" :class="{ prize: door.place <= 3 }" @click="nextDoor">
+      <div class="confetti" v-if="door.place <= 3"><i v-for="n in 40" :key="n" :style="{ left: (n * 37) % 100 + '%', animationDelay: (n % 10) * 0.25 + 's', background: ['#f4c04e', '#d8343f', '#2f8f5b', '#fffaf0', '#3f6fb5'][n % 5] }" /></div>
+      <div class="card ginger-panel">
+        <Art v-if="door.place <= 3" :name="`medal-${door.place}`" class="pop-medal" />
+        <p class="congrats">Congratulations!</p>
+        <p class="team">{{ door.name }}</p>
+        <p class="what">{{ door.place <= 3 ? 'solved all 7 levels and found Santa' : `solved all 7 levels — ${ordinal(door.place)}` }}</p>
+        <p v-if="door.place <= 3" class="ptext">{{ PLACE_TEXT[door.place] }}</p>
+      </div>
+    </div>
+  </Transition>
+  <button v-if="!isFull" class="fs-btn" @click="goFull">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+    Fullscreen
+  </button>
 </template>
 
 <style scoped>
@@ -111,7 +160,23 @@ function play() {
 .solved small { font-size: 1.2vw; opacity: .8; }
 .time { width: 7vw; text-align: right; font-variant-numeric: tabular-nums; color: var(--gold); }
 .rank-move { transition: transform .8s var(--bounce); }
-.controls { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; gap: 8px; justify-content: center; padding: 10px; opacity: 0; transition: opacity .3s; }
-.controls:hover { opacity: 1; }
-.controls button { background: rgba(0,0,0,.6); color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.dp { flex: none; font-size: 1.1vw; padding: .3vh .8vw; border-radius: 1vw; background: var(--green); }
+.door-pop { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; background: rgba(5,12,24,.55); }
+.door-pop.prize { background: radial-gradient(circle at 50% 45%, rgba(244,192,78,.35), rgba(5,12,24,.85) 70%); }
+.door-pop .card { position: relative; min-width: 46vw; max-width: 80vw; padding: 4vh 4vw 5vh; text-align: center; animation: pop-in .7s var(--bounce) both; }
+.door-pop .card > * { position: relative; margin: 0; }
+.door-pop .card .pop-medal { display: block; width: 14vw; height: 14vw; margin: -12vh auto 1vh; filter: drop-shadow(0 1vw 1.5vw rgba(0,0,0,.4)); animation: medal-swing 2s ease-in-out infinite; transform-origin: 50% 0; }
+@keyframes medal-swing { 50% { rotate: 6deg; } }
+.congrats { font-family: var(--font-title); font-size: 3.4vw; color: var(--gold); text-shadow: 0 .3vw 0 var(--red-dark); }
+.team { font-size: 5.2vw; font-weight: 900; line-height: 1.15; margin: 1vh 0 !important; word-break: break-word; text-shadow: 0 .4vw 0 rgba(0,0,0,.35); }
+.what { font-size: 2vw; font-weight: 800; }
+.ptext { margin-top: 2vh !important; font-size: 3vw; font-weight: 900; color: var(--gold); }
+.door-pop:not(.prize) .card { min-width: 36vw; }
+.door-pop:not(.prize) .team { font-size: 3.6vw; }
+.confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.confetti i { position: absolute; top: -3vh; width: .9vw; height: 1.8vw; border-radius: .2vw; animation: confetti 3s linear infinite; }
+@keyframes confetti { to { transform: translateY(110vh) rotate(720deg); } }
+.fs-btn { position: fixed; top: 16px; right: 16px; z-index: 20; display: flex; align-items: center; gap: 8px; padding: 10px 16px; border: 0; border-radius: 12px; background: rgba(0,0,0,.55); color: #fff; font: 800 16px/1 var(--font-body, system-ui); cursor: pointer; }
+.fs-btn:hover { background: rgba(0,0,0,.75); }
+.fs-btn svg { width: 20px; height: 20px; }
 </style>

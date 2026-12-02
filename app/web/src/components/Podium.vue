@@ -1,5 +1,6 @@
 <script setup>
-// 前三名柱状图（领奖台排法：2-1-3）。柱高 = 解开关数；结束后柱顶换成金银铜牌
+// 前三名柱状图（领奖台排法：2-1-3）。柱高 = 解开关数
+// 奖牌：第 1/2/3 个通关全部 7 关的队伍，通关那一刻就挂上金/银/铜
 import { computed } from 'vue';
 import Art from './Art.vue';
 import { fmtMs } from '../lib/format.js';
@@ -18,16 +19,17 @@ const cols = computed(() => {
 });
 // 柱高占「柱子区」的比例：至少 30%，保证关数和用时放得下；7 关全解开 = 100%
 const height = (r) => 30 + (r.solvedCount / 7) * 70;
+const medal = (c) => c.row.finishPlace === c.rank;
 </script>
 
 <template>
   <div class="podium" :class="{ big, ended }">
-    <button v-for="c in cols" :key="c.row.id" class="col" :class="[`r${c.rank}`, { mine: c.row.id === myTeamId }]" @click="emit('select', c.row.id)">
+    <button v-for="c in cols" :key="c.row.id" class="col" :class="[`r${c.rank}`, { mine: c.row.id === myTeamId, won: medal(c) }]" @click="emit('select', c.row.id)">
       <div class="track">
         <!-- 名次/奖牌和队名紧贴在柱子顶上 -->
         <div class="top">
           <Transition name="pop" mode="out-in">
-            <Art v-if="ended" :key="'m' + c.rank" :name="`medal-${c.rank}`" class="medal" />
+            <Art v-if="medal(c)" :key="'m' + c.rank" :name="`medal-${c.rank}`" class="medal" />
             <span v-else :key="'n' + c.rank" class="rank">{{ c.rank }}</span>
           </Transition>
           <div class="name">{{ c.row.name }}</div>
@@ -71,7 +73,7 @@ const height = (r) => 30 + (r.solvedCount / 7) * 70;
 .bar::before { content: ''; position: absolute; inset: 6px; border-radius: 13px 13px 4px 4px; border: 2.5px dashed var(--icing); opacity: .9; pointer-events: none; }
 .bar::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: repeating-linear-gradient(-45deg, #fff 0 6px, var(--red) 6px 12px); opacity: .9; }
 .mine .bar { background: linear-gradient(180deg, #43ab72, var(--green)); box-shadow: inset 0 -5px 0 rgba(0,0,0,.14), 0 6px 0 var(--green-dark), 0 10px 18px rgba(0,0,0,.35); }
-.ended .r1 .bar { box-shadow: inset 0 -5px 0 rgba(0,0,0,.14), 0 6px 0 var(--ginger-edge), 0 0 30px 6px rgba(244,192,78,.55); }
+.won.r1 .bar { box-shadow: inset 0 -5px 0 rgba(0,0,0,.14), 0 6px 0 var(--ginger-edge), 0 0 30px 6px rgba(244,192,78,.55); }
 .solved { position: relative; font-size: 1.7em; font-weight: 900; line-height: 1.1; margin-top: .3em; text-shadow: 0 2px 0 rgba(0,0,0,.3); }
 .solved small { font-size: .5em; opacity: .85; }
 .time { position: relative; font-size: .85em; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }

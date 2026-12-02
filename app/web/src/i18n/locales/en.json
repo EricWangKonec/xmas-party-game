@@ -70,8 +70,6 @@
     "submit": "Submit",
     "wrong": "Not quite, try again!",
     "cooldown": "Try again in {s}s",
-    "wip": "This puzzle is still being made",
-    "devAnswer": "(testing) Answer: {answer}",
     "loading": "Loading"
   },
   "final": {
@@ -92,7 +90,9 @@
     "firstBy": "First solved by",
     "you": "you",
     "back": "Back to stockings",
-    "replayNote": "This run doesn't count"
+    "replayNote": "This run doesn't count",
+    "meShort": "You",
+    "teamShort": "Team"
   },
   "board": {
     "title": "Leaderboard",
@@ -138,10 +138,14 @@
     "title": "One last step!",
     "step1": "Find the locked door at the venue",
     "step2": "Open the lock with this code",
-    "step3": "Santa is behind the door, he has a gift for every teammate!"
+    "step3": "Santa is behind the door, he has a gift for every teammate!",
+    "opened": "Your team finished all levels — #{n}!",
+    "prize1": "Champions! Gold medal!",
+    "prize2": "Second place! Silver medal!",
+    "prize3": "Third place! Bronze medal!"
   },
   "candy": {
-    "question": "Turn the blocks to find the 5 hidden sweets",
+    "question": "Turn the blocks to find the 4 hidden sweets",
     "found": "Found: {name}!",
     "names": {
       "lollipop": "Lollipop",

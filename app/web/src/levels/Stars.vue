@@ -83,7 +83,6 @@ async function finish() {
   failed.value = false;
   if (!(await props.submit(ANSWER))) failed.value = true;
 }
-if (props.info?.devAnswer) window.__stars = { puzzle, tap }; // 仅测试模式
 </script>
 
 <template>

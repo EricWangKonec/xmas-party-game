@@ -115,7 +115,6 @@ async function finish() {
   if (!(await props.submit(ANSWER))) failed.value = true;
 }
 onBeforeUnmount(() => { timers.forEach(clearTimeout); ac?.close?.(); });
-if (props.info?.devAnswer) window.__bells = { seq, press, phase, round, pos }; // 仅测试模式
 
 // 5 个铃铛摆成一道弧
 const layout = BELLS.map((_, i) => {

@@ -70,8 +70,6 @@
     "submit": "Kirim",
     "wrong": "Belum tepat, coba lagi!",
     "cooldown": "Coba lagi dalam {s} detik",
-    "wip": "Teka-teki ini masih dibuat",
-    "devAnswer": "(uji coba) Jawaban: {answer}",
     "loading": "Memuat"
   },
   "final": {
@@ -92,7 +90,9 @@
     "firstBy": "Pertama dipecahkan oleh",
     "you": "kamu",
     "back": "Kembali ke kaus kaki",
-    "replayNote": "Permainan ini tidak dihitung"
+    "replayNote": "Permainan ini tidak dihitung",
+    "meShort": "Kamu",
+    "teamShort": "Tim"
   },
   "board": {
     "title": "Papan Skor",
@@ -138,10 +138,14 @@
     "title": "Satu langkah terakhir!",
     "step1": "Cari pintu yang terkunci di lokasi acara",
     "step2": "Buka gemboknya dengan kode ini",
-    "step3": "Sinterklas ada di balik pintu, dia punya hadiah untuk setiap anggota tim!"
+    "step3": "Sinterklas ada di balik pintu, dia punya hadiah untuk setiap anggota tim!",
+    "opened": "Tim kalian menyelesaikan semua level — urutan ke-{n}!",
+    "prize1": "Juara! Medali emas!",
+    "prize2": "Juara dua! Medali perak!",
+    "prize3": "Juara tiga! Medali perunggu!"
   },
   "candy": {
-    "question": "Putar balok-balok untuk menemukan 5 permen tersembunyi",
+    "question": "Putar balok-balok untuk menemukan 4 permen tersembunyi",
     "found": "Ketemu: {name}!",
     "names": {
       "lollipop": "Lolipop",

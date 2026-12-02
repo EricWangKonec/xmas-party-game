@@ -64,7 +64,6 @@ onMounted(() => {
   view.tx = view.vw / 2 - 900 * view.s; view.ty = view.vh / 2 - 560 * view.s; // 从小镇中间开始
   clamp();
   ro = new ResizeObserver(measure); ro.observe(viewport.value);
-  if (props.info?.devAnswer) window.__reindeerScene = { scene, st, found, view }; // 仅测试模式
 });
 onBeforeUnmount(() => ro?.disconnect());
 

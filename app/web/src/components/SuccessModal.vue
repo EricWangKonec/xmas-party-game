@@ -7,10 +7,13 @@ import Art from './Art.vue';
 import Icon from './Icon.vue';
 import { fmtMs } from '../lib/format.js';
 import { store } from '../lib/store.js';
+import { chapterFor } from '../content/oppo-story.js';
 
-const props = defineProps({ result: Object, localMs: Number, replay: Boolean });
+const props = defineProps({ result: Object, localMs: Number, replay: Boolean, level: Number });
 const emit = defineEmits(['back']);
-const { t } = useI18n();
+const { t, locale } = useI18n();
+// 每过一关显示一段 OPPO Australia 的小故事
+const story = computed(() => chapterFor(props.level, locale.value));
 
 const confetti = Array.from({ length: 28 }, (_, i) => ({
   left: (i * 37) % 100, delay: (i % 9) * 0.12, dur: 1.6 + (i % 5) * 0.25,
@@ -36,16 +39,14 @@ const firstName = computed(() => {
         <div class="digit">{{ result.digit }}</div>
       </template>
 
-      <div class="stats">
-        <div class="stat">
-          <div class="lbl">{{ t('success.yourTime') }}</div>
-          <div class="val"><Icon name="clock" class="vi" />{{ fmtMs(localMs) }}</div>
-        </div>
-        <div class="stat">
-          <div class="lbl">{{ t('success.teamTime') }}</div>
-          <div class="val"><Icon name="trophy" class="vi" />{{ fmtMs(result.teamMs) }}</div>
-          <div class="by">{{ t('success.firstBy') }}：{{ firstName }}</div>
-        </div>
+      <p class="times">
+        <span><Icon name="clock" class="vi" />{{ t('success.meShort') }} <b>{{ fmtMs(localMs) }}</b></span>
+        <span><Icon name="trophy" class="vi" />{{ t('success.teamShort') }} <b>{{ fmtMs(result.teamMs) }}</b></span>
+      </p>
+      <div v-if="story" class="story">
+        <div class="s-head">{{ story.label }}</div>
+        <div class="s-title"><b class="s-year">{{ story.year }}</b>{{ story.title }}</div>
+        <p class="s-text">{{ story.text }}</p>
       </div>
       <p v-if="replay" class="note">{{ t('success.replayNote') }}</p>
       <button class="ginger-btn green wide" @click="emit('back')">{{ t('success.back') }}</button>
@@ -67,12 +68,17 @@ const firstName = computed(() => {
 .code { display: flex; gap: 6px; }
 .code span { width: 40px; height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: var(--icing); color: var(--red-dark); font-size: 30px; font-weight: 900; box-shadow: 0 4px 0 var(--ginger-edge); }
 .big-hint { font-weight: 900; font-size: 17px; margin: 0; }
-.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
-.stat { background: rgba(0,0,0,.18); border-radius: 18px; padding: 10px 8px; }
-.val { font-size: 22px; font-weight: 900; display: flex; align-items: center; justify-content: center; gap: 6px; }
-.vi { width: 20px; height: 20px; color: var(--gold); }
-.by { font-size: 12px; color: var(--muted); word-break: break-word; }
+.times { margin: 0; display: flex; justify-content: center; gap: 16px; white-space: nowrap; font-size: 14px; font-weight: 800; }
+.times span { display: inline-flex; align-items: center; gap: 4px; }
+.times b { font-size: 17px; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
+.times small { font-size: 12px; color: var(--muted); }
+.vi { width: 16px; height: 16px; color: var(--gold); flex: none; }
 .note { font-size: 13px; color: var(--muted); margin: 0; }
+.story { width: 100%; text-align: left; background: var(--icing); color: var(--text-dark); border-radius: 18px; padding: 12px 14px; box-shadow: 0 4px 0 var(--ginger-edge); }
+.s-head { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .04em; color: var(--red-dark); }
+.s-title { margin-top: 6px; font-size: 16px; font-weight: 900; line-height: 1.25; }
+.s-year { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; background: var(--green); color: #fff; font-size: 12px; vertical-align: 2px; }
+.s-text { margin: 6px 0 0; font-size: 15px; line-height: 1.45; font-weight: 700; }
 .confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: 28px; }
 .confetti i { position: absolute; top: -12px; width: 8px; height: 14px; border-radius: 2px; animation: fall linear infinite; }
 @keyframes fall { to { transform: translateY(640px) rotate(540deg); } }

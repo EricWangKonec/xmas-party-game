@@ -70,8 +70,6 @@
     "submit": "Gửi",
     "wrong": "Chưa đúng, thử lại nhé!",
     "cooldown": "Thử lại sau {s} giây",
-    "wip": "Câu đố này đang được làm",
-    "devAnswer": "(thử nghiệm) Đáp án: {answer}",
     "loading": "Đang tải"
   },
   "final": {
@@ -92,7 +90,9 @@
     "firstBy": "Giải đầu tiên",
     "you": "bạn",
     "back": "Quay lại các chiếc tất",
-    "replayNote": "Lần này không tính"
+    "replayNote": "Lần này không tính",
+    "meShort": "Bạn",
+    "teamShort": "Đội"
   },
   "board": {
     "title": "Bảng xếp hạng",
@@ -138,10 +138,14 @@
     "title": "Bước cuối cùng!",
     "step1": "Tìm cánh cửa bị khóa tại hội trường",
     "step2": "Mở ổ khóa bằng mật mã này",
-    "step3": "Ông già Noel ở sau cánh cửa, ông có quà cho từng thành viên trong đội!"
+    "step3": "Ông già Noel ở sau cánh cửa, ông có quà cho từng thành viên trong đội!",
+    "opened": "Đội bạn đã hoàn thành tất cả các màn — hạng {n}!",
+    "prize1": "Vô địch! Huy chương vàng!",
+    "prize2": "Hạng nhì! Huy chương bạc!",
+    "prize3": "Hạng ba! Huy chương đồng!"
   },
   "candy": {
-    "question": "Xoay các khối để tìm 5 loại kẹo đang trốn",
+    "question": "Xoay các khối để tìm 4 loại kẹo đang trốn",
     "found": "Đã tìm thấy: {name}!",
     "names": {
       "lollipop": "Kẹo mút",

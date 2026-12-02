@@ -47,7 +47,9 @@ export class SleighRace {
     this.onState = onState;
     this.cameraDepth = 1 / Math.tan((FOV / 2) * Math.PI / 180);
     this.playerZ = CAM_H * this.cameraDepth;
-    this.steer = 0;
+    this.steer = 0;        // 按住左/右：-1 / 0 / 1
+    this.targetX = null;   // 手指拖动：雪橇跟着手指去的横向位置（null = 不在拖）
+    this.tilt = 0;         // 画面上雪橇的倾斜（转向的视觉反馈）
     this.raf = 0;
     this.ready = loadSprites().then(() => { this.buildTrack(); this.reset(); this.resize(); this.loop(); });
     this.ro = new ResizeObserver(() => this.resize());
@@ -124,7 +126,7 @@ export class SleighRace {
 
   reset() {
     for (const s of this.segments) { s.cars = []; for (const sp of s.sprites) sp.taken = false; }
-    this.position = 0; this.progress = 0; this.speed = 0; this.playerX = 0; this.boost = 0;
+    this.position = 0; this.progress = 0; this.speed = 0; this.playerX = 0; this.boost = 0; this.targetX = null; this.tilt = 0;
     this.hillOffset = 0; this.hill2Offset = 0;
     this.state = 'countdown'; this.countT = 3.2; this.finished = null; this.raceTime = 0; this.bumpT = 0;
     this.stats = { piles: 0, gifts: 0, carBumps: 0, offroad: 0, crashes: 0 }; // 调难度用的统计
@@ -196,8 +198,17 @@ export class SleighRace {
     this.position = increase(this.position, dt * this.speed, this.trackLength);
     this.progress += dt * this.speed;
 
-    this.playerX += this.steer * dx;
-    this.playerX -= dx * pct * seg.curve * CENTRIFUGAL;
+    if (this.targetX != null) {
+      // 拖动：直接追着手指走（很快但不瞬移），不受弯道离心力影响，松手前一直跟手
+      const before = this.playerX;
+      this.playerX += (this.targetX - this.playerX) * Math.min(1, dt * 16);
+      this.tilt = limit((this.playerX - before) / Math.max(dt, 0.001) * 0.35, -1, 1);
+    } else {
+      // 按住左右：横移速度比以前快，低速时也能躲
+      this.playerX += this.steer * dt * (1.1 + 1.7 * pct);
+      this.playerX -= dx * pct * seg.curve * CENTRIFUGAL;
+      this.tilt += (this.steer - this.tilt) * Math.min(1, dt * 10);
+    }
 
     // 自动加速；有礼物加速时速度上限更高
     this.boost = Math.max(0, this.boost - dt);
@@ -376,7 +387,7 @@ export class SleighRace {
     const bounce = (this.state === 'racing' ? 1.2 * Math.sin(performance.now() / 45) * pct : 0) * (this.width / 360) + (this.bumpT > 0 ? Math.sin(performance.now() / 20) * 4 : 0);
     ctx.save();
     ctx.translate(this.width / 2, y + bounce);
-    ctx.rotate(this.steer * 0.06 * pct);
+    ctx.rotate(this.tilt * 0.08 * Math.max(pct, 0.3));
     if (this.boost > 0) { // 加速时身后拖着金色星光
       ctx.globalAlpha = 0.55;
       ctx.fillStyle = '#ffe08a';

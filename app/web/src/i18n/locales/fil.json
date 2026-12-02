@@ -70,8 +70,6 @@
     "submit": "Isumite",
     "wrong": "Malapit na, subukan ulit!",
     "cooldown": "Subukan ulit sa {s}s",
-    "wip": "Ginagawa pa ang puzzle na ito",
-    "devAnswer": "(testing) Sagot: {answer}",
     "loading": "Naglo-load"
   },
   "final": {
@@ -92,7 +90,9 @@
     "firstBy": "Unang naka-solve",
     "you": "ikaw",
     "back": "Balik sa mga medyas",
-    "replayNote": "Hindi bilang ang round na ito"
+    "replayNote": "Hindi bilang ang round na ito",
+    "meShort": "Ikaw",
+    "teamShort": "Koponan"
   },
   "board": {
     "title": "Leaderboard",
@@ -138,10 +138,14 @@
     "title": "Isang huling hakbang!",
     "step1": "Hanapin ang nakakandadong pinto sa venue",
     "step2": "Buksan ang kandado gamit ang code na ito",
-    "step3": "Nasa likod ng pinto si Santa, may regalo siya para sa bawat ka-team!"
+    "step3": "Nasa likod ng pinto si Santa, may regalo siya para sa bawat ka-team!",
+    "opened": "Natapos ng koponan ninyo ang lahat ng level — #{n}!",
+    "prize1": "Kampeon! Gintong medalya!",
+    "prize2": "Ikalawang puwesto! Pilak na medalya!",
+    "prize3": "Ikatlong puwesto! Tansong medalya!"
   },
   "candy": {
-    "question": "Paikutin ang mga block para mahanap ang 5 nakatagong matamis",
+    "question": "Paikutin ang mga block para mahanap ang 4 nakatagong matamis",
     "found": "Nahanap: {name}!",
     "names": {
       "lollipop": "Lollipop",

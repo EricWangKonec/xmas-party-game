@@ -1,9 +1,9 @@
-// 糖果关的 3D 场景：一团漂浮的方块里藏着 5 种糖果，每种只在一个特定角度才能拼出来
+// 糖果关的 3D 场景：一团漂浮的方块里藏着 4 种糖果，每种只在一个特定角度才能拼出来
 //
 // 做法改编自 Vantage（https://github.com/suncal/vantage，MIT，© 2026 Priyankar Chakraborty，见同目录 LICENSE-vantage.txt）：
 //   从「秘密相机位置」往糖果平面图上每个格子打一条射线，把方块放在射线上的随机深度，
 //   方块大小按深度缩放 —— 于是只有从这个位置看过去，所有方块才刚好投影成那张图。
-// 我们的改动：同一团方块里放 5 个这样的图案（5 个秘密角度）；没有提示、没有信号条、没有无尽模式；
+// 我们的改动：同一团方块里放 4 个这样的图案（4 个秘密角度）；没有提示、没有信号条、没有无尽模式；
 // 接近某个角度时那颗糖的方块会慢慢转正、变回糖果颜色，进入容差就「啪」地锁定并记为找到。
 import * as THREE from 'three';
 import { CANDIES, sampleCandy } from './shapes.js';
@@ -80,7 +80,7 @@ export class CandyHunt {
     const R = this.radius;
     const offset = rng() * Math.PI * 2;
     this.candies = CANDIES.map((c, i) => {
-      // 5 个角度在水平方向上大致均匀分布（各差约 72°），再加一点随机
+      // 4 个角度在水平方向上大致均匀分布（各差约 90°），再加一点随机
       const az = offset + (i / CANDIES.length) * Math.PI * 2 + (rng() - 0.5) * deg(24);
       const el = (rng() * 2 - 1) * EL_SECRET;
       const secretPos = dirOf(az, el).multiplyScalar(R);

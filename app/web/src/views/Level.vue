@@ -84,7 +84,7 @@ async function submit(answer) {
       <component :is="comp" v-if="comp && info" :level="level" :info="info" :submit="submit" />
       <p v-else class="hint">{{ t('level.loading') }}</p>
     </div>
-    <SuccessModal :result="result" :local-ms="localMs" :replay="result && !result.teamFirst" @back="router.push('/levels')" />
+    <SuccessModal :result="result" :local-ms="localMs" :replay="result && !result.teamFirst" :level="level" @back="router.push('/levels')" />
   </div>
 </template>
 

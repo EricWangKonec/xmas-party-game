@@ -70,8 +70,6 @@
     "submit": "Enviar",
     "wrong": "No es correcto, ¡inténtalo de nuevo!",
     "cooldown": "Inténtalo de nuevo en {s} s",
-    "wip": "Este acertijo todavía se está creando",
-    "devAnswer": "(prueba) Respuesta: {answer}",
     "loading": "Cargando"
   },
   "final": {
@@ -92,7 +90,9 @@
     "firstBy": "Resuelto primero por",
     "you": "ti",
     "back": "Volver a los calcetines",
-    "replayNote": "Esta vez no cuenta"
+    "replayNote": "Esta vez no cuenta",
+    "meShort": "Tú",
+    "teamShort": "Equipo"
   },
   "board": {
     "title": "Clasificación",
@@ -138,10 +138,14 @@
     "title": "¡Último paso!",
     "step1": "Busca la puerta cerrada con candado en el local",
     "step2": "Abre el candado con este código",
-    "step3": "¡Santa está detrás de la puerta y tiene un regalo para cada miembro del equipo!"
+    "step3": "¡Santa está detrás de la puerta y tiene un regalo para cada miembro del equipo!",
+    "opened": "¡Su equipo completó todos los niveles — n.º {n}!",
+    "prize1": "¡Campeones! ¡Medalla de oro!",
+    "prize2": "¡Segundo lugar! ¡Medalla de plata!",
+    "prize3": "¡Tercer lugar! ¡Medalla de bronce!"
   },
   "candy": {
-    "question": "Gira los bloques y encuentra los 5 dulces escondidos",
+    "question": "Gira los bloques y encuentra los 4 dulces escondidos",
     "found": "¡Encontrado: {name}!",
     "names": {
       "lollipop": "Piruleta",

@@ -1,5 +1,5 @@
 <script setup>
-// 雪橇关：驯鹿雪橇竞速，自动加速，只管转向（按住画面左/右半边；电脑上可用方向键）
+// 雪橇关：驯鹿雪橇竞速，自动加速，只管转向（按住画面左/右半边，或手指拖着雪橇左右走；电脑上可用方向键）
 // 吃礼物加速、撞雪堆减速、冲出赛道进深雪会变慢；前三名冲线就算过关，否则可以马上再来
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -37,26 +37,54 @@ async function finish() {
 }
 function retry() { sfx('tap'); lastCount = null; race?.reset(); }
 
-// ---------- 转向：按住左半边 / 右半边 ----------
-const touches = new Map();
+// ---------- 转向 ----------
+// 两种手势都支持：
+//   按住画面左 / 右半边不动 → 往那边持续转
+//   手指按下后左右拖动（超过 8px）→ 雪橇直接跟着手指走（手指移动多少，雪橇移动多少）
+const DRAG_START = 8;
+const UNITS_PER_WIDTH = 2.6; // 手指划过整个画面宽度 ≈ 雪橇横移 2.6 个路宽单位（赛道两边是 -1~1）
+const touches = new Map(); // pointerId → { x, x0, drag, anchorX, anchorPlayer }
+let lastId = null;
 function updateSteer() {
+  if (!race) return;
+  const t = lastId != null ? touches.get(lastId) : null;
+  if (!t) { race.steer = 0; race.targetX = null; return; }
   const r = canvas.value.getBoundingClientRect();
-  let s = 0;
-  for (const x of touches.values()) s = x < r.left + r.width / 2 ? -1 : 1; // 以最后按下的手指为准
-  if (race) race.steer = s;
+  if (t.drag) {
+    race.steer = 0;
+    race.targetX = Math.max(-2.2, Math.min(2.2, t.anchorPlayer + ((t.x - t.anchorX) / r.width) * UNITS_PER_WIDTH));
+  } else {
+    race.targetX = null;
+    race.steer = t.x < r.left + r.width / 2 ? -1 : 1;
+  }
 }
-function onDown(e) { canvas.value.setPointerCapture?.(e.pointerId); touches.set(e.pointerId, e.clientX); updateSteer(); }
-function onMove(e) { if (touches.has(e.pointerId)) { touches.set(e.pointerId, e.clientX); updateSteer(); } }
-function onUp(e) { touches.delete(e.pointerId); updateSteer(); }
+function onDown(e) {
+  canvas.value.setPointerCapture?.(e.pointerId);
+  touches.set(e.pointerId, { x: e.clientX, x0: e.clientX, drag: false });
+  lastId = e.pointerId; updateSteer();
+}
+function onMove(e) {
+  const t = touches.get(e.pointerId); if (!t) return;
+  t.x = e.clientX;
+  if (!t.drag && Math.abs(t.x - t.x0) > DRAG_START) { t.drag = true; t.anchorX = t.x; t.anchorPlayer = race?.playerX ?? 0; }
+  if (e.pointerId === lastId) updateSteer();
+}
+function onUp(e) {
+  touches.delete(e.pointerId);
+  if (e.pointerId === lastId) lastId = touches.size ? [...touches.keys()].pop() : null;
+  const t = lastId != null ? touches.get(lastId) : null;
+  if (t?.drag) { t.anchorX = t.x; t.anchorPlayer = race?.playerX ?? 0; } // 换手指时不跳
+  updateSteer();
+}
 function onKey(e) {
   if (!race) return;
+  race.targetX = null;
   if (e.key === 'ArrowLeft') race.steer = e.type === 'keydown' ? -1 : (race.steer === -1 ? 0 : race.steer);
   if (e.key === 'ArrowRight') race.steer = e.type === 'keydown' ? 1 : (race.steer === 1 ? 0 : race.steer);
 }
 
 onMounted(() => {
   race = new SleighRace(canvas.value, { onState });
-  if (props.info?.devAnswer) window.__sleighRace = race; // 仅测试模式
   window.addEventListener('keydown', onKey); window.addEventListener('keyup', onKey);
 });
 onBeforeUnmount(() => {

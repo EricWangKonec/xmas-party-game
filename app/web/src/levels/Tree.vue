@@ -62,7 +62,6 @@ function layout(picked) {
 
 onMounted(async () => {
   game = new TreeCatch(canvas.value, { onPick, onEnd });
-  if (props.info?.devAnswer) window.__treeCatch = game; // 仅测试模式
   await game.ready;
   countdown();
 });

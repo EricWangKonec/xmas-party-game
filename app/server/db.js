@@ -48,6 +48,56 @@ if (!db.prepare("SELECT 1 FROM pragma_table_info('teams') WHERE name = 'level_or
   db.exec('ALTER TABLE teams ADD COLUMN level_order TEXT');
 }
 
+// 迁移：旧版测试功能留下的列（已不再使用，保留以兼容旧数据库）
+if (!db.prepare("SELECT 1 FROM pragma_table_info('teams') WHERE name = 'final_forced'").get()) {
+  db.exec('ALTER TABLE teams ADD COLUMN final_forced INTEGER NOT NULL DEFAULT 0');
+}
+
+// 迁移：门锁（涂鸦）——每队一个门锁临时密码；开门记录决定颁奖名次
+const teamCols = {
+  lock_code: 'TEXT',          // 本队的 6 位开门密码（1~6 关各给一位）
+  lock_pwd_id: 'TEXT',        // 涂鸦云端的临时密码 ID
+  lock_sn: 'TEXT',            // 密码在锁上的编号（开门上报的值一般就是它）
+  lock_status: 'TEXT',        // none | pending | ok | error
+  lock_error: 'TEXT',
+  lock_synced_at: 'INTEGER',
+  door_at: 'INTEGER',         // 用本队密码开门的时间（第一次）
+  door_event_id: 'INTEGER',   // 对应的开锁记录
+};
+for (const [col, type] of Object.entries(teamCols)) {
+  if (!db.prepare("SELECT 1 FROM pragma_table_info('teams') WHERE name = ?").get(col)) db.exec(`ALTER TABLE teams ADD COLUMN ${col} ${type}`);
+}
+// 开锁记录：推送（push）、轮询日志（poll）、主持人手动判定（manual）都记在这里，作为名次的内部证据
+db.exec(`
+CREATE TABLE IF NOT EXISTS lock_events (
+  id INTEGER PRIMARY KEY,
+  at INTEGER NOT NULL,          -- 开门时间（锁上报的时间，毫秒）
+  received_at INTEGER NOT NULL, -- 服务器收到的时间
+  source TEXT NOT NULL,         -- push | poll | manual
+  code TEXT NOT NULL,           -- unlock_temporary / unlock_password / unlock_fingerprint …
+  value TEXT,                   -- 密码 / 指纹 / 卡的编号
+  team_id INTEGER,              -- 对上的队伍（没对上为空）
+  match TEXT,                   -- auto | manual
+  raw TEXT
+);
+CREATE INDEX IF NOT EXISTS lock_events_at ON lock_events(at);
+`);
+
+// 门锁密码池：活动前（有人在锁旁边唤醒锁时）先把一批密码下发到锁上并确认生效，
+// 建队时直接分一个给新队伍，不用临场下发（Zigbee 锁平时休眠，临场下发常失败）
+db.exec(`
+CREATE TABLE IF NOT EXISTS lock_pool (
+  id INTEGER PRIMARY KEY,
+  code TEXT UNIQUE NOT NULL,
+  pwd_id TEXT,
+  sn TEXT,
+  status TEXT NOT NULL,      -- pending | ok | error
+  error TEXT,
+  team_id INTEGER,           -- 分给了哪队（空 = 还没分）
+  created_at INTEGER NOT NULL
+);
+`);
+
 export function kvGet(key, fallback = null) {
   const row = db.prepare('SELECT value FROM kv WHERE key = ?').get(key);
   return row ? JSON.parse(row.value) : fallback;

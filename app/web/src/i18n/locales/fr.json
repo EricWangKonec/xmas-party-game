@@ -70,8 +70,6 @@
     "submit": "Valider",
     "wrong": "Pas tout à fait, réessayez !",
     "cooldown": "Réessayez dans {s} s",
-    "wip": "Cette énigme est encore en préparation",
-    "devAnswer": "(test) Réponse : {answer}",
     "loading": "Chargement"
   },
   "final": {
@@ -92,7 +90,9 @@
     "firstBy": "Résolue en premier par",
     "you": "vous",
     "back": "Retour aux chaussettes",
-    "replayNote": "Cette partie ne compte pas"
+    "replayNote": "Cette partie ne compte pas",
+    "meShort": "Toi",
+    "teamShort": "Équipe"
   },
   "board": {
     "title": "Classement",
@@ -138,10 +138,14 @@
     "title": "Dernière étape !",
     "step1": "Trouvez la porte cadenassée sur place",
     "step2": "Ouvrez le cadenas avec ce code",
-    "step3": "Le Père Noël est derrière la porte : il a un cadeau pour chaque membre de l'équipe !"
+    "step3": "Le Père Noël est derrière la porte : il a un cadeau pour chaque membre de l'équipe !",
+    "opened": "Votre équipe a terminé tous les niveaux — n° {n} !",
+    "prize1": "Champions ! Médaille d'or !",
+    "prize2": "Deuxième place ! Médaille d'argent !",
+    "prize3": "Troisième place ! Médaille de bronze !"
   },
   "candy": {
-    "question": "Tournez les blocs pour trouver les 5 confiseries cachées",
+    "question": "Tournez les blocs pour trouver les 4 confiseries cachées",
     "found": "Trouvé : {name} !",
     "names": {
       "lollipop": "Sucette",

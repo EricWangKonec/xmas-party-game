@@ -10,6 +10,8 @@ import { sfx } from '../lib/audio.js';
 const { t } = useI18n();
 const code = computed(() => store.team?.lockCode ?? '------');
 const members = computed(() => store.team?.members ?? []);
+// 本队是第几个通关全部 7 关的，前三名带奖牌
+const door = computed(() => store.team?.finish ?? null);
 
 const phase = ref(0);      // 0 门关着 1 输密码 2 锁开 3 门开 4 圣诞老人出现 5 送礼物 6 完成
 const shown = ref(0);      // 已经滚到位的密码位数
@@ -50,6 +52,13 @@ onBeforeUnmount(() => timers.forEach(clearTimeout));
 <template>
   <div class="page finale">
     <div class="col">
+      <Transition name="pop">
+        <div v-if="door" class="door-won ginger-panel" :class="`p${door.place}`">
+          <Art v-if="door.place <= 3" :name="`medal-${door.place}`" class="dw-medal" />
+          <p class="dw-text">{{ t('finale.opened', { n: door.place }) }}</p>
+          <p v-if="door.place <= 3" class="dw-prize">{{ t(`finale.prize${door.place}`) }}</p>
+        </div>
+      </Transition>
       <h2 class="page-title">{{ t('finale.title') }}</h2>
       <p class="step" :class="{ dim: phase > 0 }">{{ t('finale.step1') }}</p>
 
@@ -110,6 +119,12 @@ onBeforeUnmount(() => timers.forEach(clearTimeout));
 
 <style scoped>
 .col { gap: 12px; align-items: center; text-align: center; }
+.door-won { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 16px 18px; }
+.door-won > * { position: relative; margin: 0; }
+.dw-medal { width: 72px; height: 72px; animation: shine-m 1.6s ease-in-out infinite alternate; }
+@keyframes shine-m { to { filter: drop-shadow(0 0 12px rgba(244,192,78,.9)); transform: scale(1.06); } }
+.dw-text { font-weight: 900; font-size: 18px; }
+.dw-prize { font-weight: 900; font-size: 22px; color: var(--gold); }
 .page-title { margin: 0; }
 .step { margin: 0; font-weight: 900; transition: opacity .4s; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
 .step.dim { opacity: .75; }

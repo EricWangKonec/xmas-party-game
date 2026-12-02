@@ -1,5 +1,5 @@
 <script setup>
-// 糖果关：拖动旋转一团 3D 方块，在 5 个特定角度分别拼出 5 种糖果，全部找到就通关
+// 糖果关：拖动旋转一团 3D 方块，在 4 个特定角度分别拼出 4 种糖果，全部找到就通关
 // 每队的方块布局由队伍码决定（同队一样，可以互相提示角度；不同队不一样）
 // 已找到的糖果存在本机，离开再回来不会丢；本队已通关后重玩从零开始
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
@@ -42,7 +42,6 @@ function onFound(id) {
 
 onMounted(() => {
   game = new CandyHunt(canvas.value, { seed: `${store.team?.code ?? 'x'}-candy`, found: found.value, onFound });
-  if (props.info?.devAnswer) window.__candyHunt = game; // 仅测试模式：方便自动化测试转到指定角度
   if (allFound.value) finish(); // 之前已经全找到但没提交成功（比如断网）
 });
 onBeforeUnmount(() => { game?.dispose(); clearTimeout(bannerTimer); });
@@ -88,7 +87,7 @@ onBeforeUnmount(() => { game?.dispose(); clearTimeout(bannerTimer); });
 .banner > * { position: relative; }
 .b-art { width: 30px; height: 30px; }
 
-.tray { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.tray { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .slot { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 2px 6px; border-radius: 16px; background: rgba(0,0,0,.28); transition: background .3s; }
 .s-art { width: 40px; height: 40px; filter: brightness(0) opacity(.35); transition: filter .4s; }
 .s-name { font-size: 11px; font-weight: 800; text-align: center; line-height: 1.15; opacity: .45; }

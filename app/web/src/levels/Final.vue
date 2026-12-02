@@ -22,7 +22,6 @@ const groups = computed(() => {
   const order = props.info?.groupOrder ?? [1, 2, 3, 4, 5, 6];
   return order.map((n, i) => ({ ...FINAL_GROUPS[n - 1], label: LETTERS[i] }));
 });
-const devLabel = computed(() => groups.value.find((g) => g.id === props.info?.devAnswer)?.label);
 
 // ---- 轮播 ----
 const track = ref(null);
@@ -79,7 +78,6 @@ async function send() {
 <template>
   <div class="final">
     <p class="q-text">{{ t('final.question') }}</p>
-    <p v-if="devLabel" class="dev">{{ t('level.devAnswer', { answer: devLabel }) }}</p>
 
     <div class="board">
       <div class="carousel">
@@ -91,7 +89,7 @@ async function send() {
                 <li v-for="(w, j) in g.words" :key="j">
                   <span v-if="typeof w === 'object'" class="word art"><Art :name="w.art" class="w-art" /></span>
                   <span v-else class="word" :class="{ flash: flash === `${g.id}-${j}` }" role="button" @click="copyWord(w, `${g.id}-${j}`)">
-                    <span class="txt">{{ w }}</span>
+                    <span class="txt" dir="auto">{{ w }}</span>
                     <svg class="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5" /><path d="M5 15V6a2 2 0 012-2h8" /></svg>
                   </span>
                 </li>
@@ -133,7 +131,6 @@ async function send() {
 
 <style scoped>
 .final { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
-.dev { margin: -4px 0 0; text-align: center; font-weight: 900; color: var(--gold); }
 
 .board { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
 

@@ -9,6 +9,8 @@ import { networkInterfaces } from 'node:os';
 import { WebSocketServer } from 'ws';
 import { APP_DIR, config } from './config.js';
 import * as game from './game.js';
+import * as lock from './lock.js';
+import { TuyaError } from './tuya.js';
 
 const DIST = resolve(APP_DIR, 'web/dist');
 const MEDIA = resolve(APP_DIR, 'media');
@@ -158,10 +160,24 @@ function pushLeaderboard() {
   lbTimer = setTimeout(() => {
     const rows = game.leaderboard();
     for (const s of playerSockets) wsSend(s.ws, { type: 'leaderboard', rows });
-    const teams = game.adminTeams();
-    for (const ws of adminSockets) wsSend(ws, { type: 'admin', teams, rows, game: game.gameState(), players: playerSockets.size });
+    const msg = adminPayload(rows);
+    for (const ws of adminSockets) wsSend(ws, msg);
   }, 150);
 }
+function adminPayload(rows = game.leaderboard()) {
+  return { type: 'admin', teams: game.adminTeams(), rows, game: game.gameState(), players: playerSockets.size, screens: screenSockets.size, lock: lock.status(), events: lock.events(150) };
+}
+// 门锁：状态变化 → 刷新后台（开锁记录只作证据，不影响名次）
+lock.onLock({
+  change: () => pushLeaderboard(),
+  door: (d) => { console.log(`[门锁] ${d.name} 开门`); pushTeam(d.teamId); pushLeaderboard(); },
+});
+// 大屏显示什么，由后台遥控（大屏自己按键/视频放完也会同步回来）
+const SCREEN_MODES = new Set(['video', 'qr', 'board']);
+let screenState = { mode: 'board', seq: 0, from: 'admin' };
+const screenSockets = new Set();
+function setScreen(mode, from = 'admin') { screenState = { mode, seq: screenState.seq + 1, from }; pushScreen(); }
+function pushScreen() { for (const ws of adminSockets) wsSend(ws, { type: 'screen', screen: screenState }); }
 function pushGame() {
   const g = game.gameState();
   for (const s of playerSockets) wsSend(s.ws, { type: 'game', game: g });
@@ -209,7 +225,9 @@ async function handlePlayerApi(req, res, url) {
   }
   if (p === '/api/team/create') {
     const pl = need();
-    game.createTeam(pl, body.name);
+    const newId = game.createTeam(pl, body.name);
+    // 门锁密码：优先从预置池里分一个（已经在锁上生效）；池空了才临场下发
+    if (!lock.bindTeam(newId)) lock.syncTeam(newId);
     refreshSocketTeams(); pushTeam(game.playerByToken(token).team_id); pushLeaderboard();
     return sendJson(res, 200, mePayload(req, game.playerByToken(token)));
   }
@@ -224,10 +242,19 @@ async function handlePlayerApi(req, res, url) {
     const pl = need(); const level = Number(m[1]);
     if (m[2] === 'open') {
       const r = game.openLevel(pl, level);
+      pushLeaderboard(); // 后台能看到谁开始了哪关
       return sendJson(res, 200, r);
     }
     const r = game.submitAnswer(pl, level, body.answer);
-    if (r.correct && r.teamFirst) { pushTeam(pl.team_id); pushLeaderboard(); }
+    if (r.correct && r.teamFirst) {
+      pushTeam(pl.team_id); pushLeaderboard();
+      // 通关全部 7 关：大屏弹恭喜（第 1/2/3 个通关 = 金/银/铜）
+      if (level === game.FINAL_LEVEL && r.team.finish) {
+        const f = { teamId: pl.team_id, name: r.team.name, place: r.team.finish.place, at: r.team.finish.at };
+        console.log(`[通关] ${f.name} 第 ${f.place} 个通关`);
+        for (const ws of adminSockets) wsSend(ws, { type: 'finish', finish: f });
+      }
+    }
     // 全队锁定：通知同队所有人的手机一起倒计时
     if (r.teamLockMs) {
       for (const s of playerSockets) if (s.teamId === pl.team_id) wsSend(s.ws, { type: 'lockout', level, ms: r.teamLockMs, by: pl.name });
@@ -239,6 +266,7 @@ async function handlePlayerApi(req, res, url) {
 
 function errorHandler(res, e) {
   if (e instanceof game.GameError) return sendJson(res, e.status, { error: e.code, ...e.extra });
+  if (e instanceof TuyaError || e?.name === 'TimeoutError' || e?.cause?.code) return sendJson(res, 502, { error: `涂鸦：${e.message}` });
   console.error(e);
   sendJson(res, 500, { error: 'server' });
 }
@@ -272,6 +300,10 @@ publicServer.on('upgrade', (req, socket, head) => {
 });
 
 // ---------- 主持人后台 ----------
+// 浏览器不一定会在 WebSocket 握手里带 Basic 认证（Safari 等），所以登录后再种一个 cookie，WS 认 cookie 也行
+const ADMIN_COOKIE = 'xs_admin';
+const adminCookieValue = () => createHmac('sha256', config.adminPassword).update('admin-session').digest('hex').slice(0, 32);
+function adminCookieOk(req) { return safeEq(parseCookies(req)[ADMIN_COOKIE] ?? '', adminCookieValue()); }
 function adminAuthOk(req) {
   const h = req.headers.authorization ?? '';
   if (!h.startsWith('Basic ')) return false;
@@ -288,22 +320,35 @@ const adminServer = createServer(async (req, res) => {
   }
   try {
     const p = url.pathname;
+    if (!adminCookieOk(req)) res.setHeader('Set-Cookie', `${ADMIN_COOKIE}=${adminCookieValue()}; Path=/; HttpOnly; SameSite=Strict`);
     if (p === '/') { res.writeHead(302, { Location: '/admin.html' }); return res.end(); }
     if (p === '/api/admin/state') {
       return sendJson(res, 200, {
         game: game.gameState(), teams: game.adminTeams(), rows: game.leaderboard(), players: playerSockets.size,
-        joinUrl: joinUrl(null), lockCode: config.lockCode, levelSlots: config.levelSlots, storyAvailable: existsSync(STORY),
+        screen: screenState, screens: screenSockets.size,
+        joinUrl: joinUrl(null), levelSlots: config.levelSlots, storyAvailable: existsSync(STORY),
+        lock: lock.status(), events: lock.events(150),
       });
     }
+    if (p.startsWith('/api/admin/lock/')) return sendJson(res, 200, await handleLockApi(req, p));
     if (req.method === 'POST' && p.startsWith('/api/admin/')) {
       const body = await readJson(req);
       if (p === '/api/admin/start') { game.setStarted(true); pushGame(); }
       else if (p === '/api/admin/stop') { game.setStarted(false); pushGame(); }
-      else if (p === '/api/admin/end') { game.setEnded(); pushGame(); }
-      else if (p === '/api/admin/delete-team') { game.deleteTeam(Number(body.id)); refreshSocketTeams(); for (const s of playerSockets) wsSend(s.ws, { type: 'refresh' }); pushLeaderboard(); }
+      else if (p === '/api/admin/end') { game.setEnded(); pushGame(); setScreen('board'); } // 颁奖：大屏自动切到排行榜（挂奖牌）
+      else if (p === '/api/admin/delete-team') {
+        const row = game.teamRow(Number(body.id));
+        game.deleteTeam(Number(body.id)); refreshSocketTeams(); for (const s of playerSockets) wsSend(s.ws, { type: 'refresh' }); pushLeaderboard();
+        if (row) lock.removePasswords([row]); // 锁上的临时密码也删掉
+      }
+      else if (p === '/api/admin/screen') {
+        if (!SCREEN_MODES.has(body.mode)) throw new game.GameError('bad_mode');
+        setScreen(body.mode, body.from === 'screen' ? 'screen' : 'admin');
+      }
       else if (p === '/api/admin/reset') {
         if (body.confirm !== 'RESET') throw new game.GameError('confirm_required');
         game.resetAll(); refreshSocketTeams(); pushGame();
+        lock.purgeAll(); // 锁上本游戏建的临时密码全部删掉（后台一条条删）
       } else throw new game.GameError('not_found', 404);
       return sendJson(res, 200, { ok: true });
     }
@@ -313,20 +358,61 @@ const adminServer = createServer(async (req, res) => {
   } catch (e) { errorHandler(res, e); }
 });
 
+// 门锁相关（后台「门锁」面板）
+async function handleLockApi(req, p) {
+  const body = req.method === 'POST' ? await readJson(req) : {};
+  const id = Number(body.teamId ?? body.id);
+  switch (p) {
+    case '/api/admin/lock/settings': lock.saveSettings(body); return lock.status();
+    case '/api/admin/lock/test': return lock.testConnection();
+    case '/api/admin/lock/reconnect': lock.restart(); return lock.status();
+    case '/api/admin/lock/sync':
+      if (id) await lock.syncTeam(id, { replace: !!body.replace }); else await lock.syncAll({ replace: !!body.replace });
+      return { ok: true };
+    case '/api/admin/lock/pool': lock.fillPool(Math.max(1, Math.min(30, Number(body.target) || 15))); return { ok: true };
+    case '/api/admin/lock/bind': if (!lock.bindTeam(id)) throw new game.GameError('密码池里没有可用的密码'); pushTeam(id); return { ok: true };
+    case '/api/admin/lock/bind-all': { const n = lock.bindAllMissing(); for (const t of game.adminTeams()) pushTeam(t.id); return { bound: n }; }
+    case '/api/admin/lock/purge': lock.purgeAll(); return { ok: true };
+    case '/api/admin/lock/refresh': await lock.refreshAll(); return { ok: true };
+    case '/api/admin/lock/passwords': return { list: await lock.lockPasswords() };
+    case '/api/admin/lock/logs': {
+      const end = Number(body.end) || Date.now() + 60000;
+      const start = Number(body.start) || end - 24 * 3600000;
+      return { logs: await lock.pullLogs(start, end) };
+    }
+    case '/api/admin/lock/assign': lock.assignEvent(Number(body.eventId), Number(body.teamId) || null); return { ok: true };
+    case '/api/admin/lock/manual': lock.manualDoor(id); return { ok: true };
+    case '/api/admin/lock/undo': lock.undoDoor(id); pushTeam(id); return { ok: true };
+    case '/api/admin/lock/raw': return { raw: lock.eventRaw(Number(body.eventId)) };
+    default: throw new game.GameError('not_found', 404);
+  }
+}
+
 const adminWss = new WebSocketServer({ noServer: true });
 adminServer.on('upgrade', (req, socket, head) => {
-  if (!adminAuthOk(req)) { socket.destroy(); return; }
+  if (!adminAuthOk(req) && !adminCookieOk(req)) { socket.destroy(); return; }
+  const isScreen = new URL(req.url, 'http://local').searchParams.get('role') === 'screen';
   adminWss.handleUpgrade(req, socket, head, (ws) => {
     adminSockets.add(ws);
-    wsSend(ws, { type: 'admin', teams: game.adminTeams(), rows: game.leaderboard(), game: game.gameState(), players: playerSockets.size });
-    ws.on('close', () => adminSockets.delete(ws));
+    if (isScreen) screenSockets.add(ws);
+    wsSend(ws, adminPayload());
+    wsSend(ws, { type: 'screen', screen: screenState });
+    if (isScreen) pushLeaderboard(); // 后台看到「大屏已连接」
+    ws.on('close', () => { adminSockets.delete(ws); if (screenSockets.delete(ws)) pushLeaderboard(); });
+    ws.on('message', () => {});
   });
 });
+// 心跳：每 15 秒发一次，客户端太久收不到就自己重连；顺便清掉死连接
+setInterval(() => {
+  for (const ws of adminSockets) { if (ws.readyState > 1) { adminSockets.delete(ws); screenSockets.delete(ws); } else wsSend(ws, { type: 'ping' }); }
+}, 15000);
 
 // 心跳：清理死连接（手机锁屏、切网络很常见）
 setInterval(() => {
   for (const s of playerSockets) if (s.ws.readyState > 1) playerSockets.delete(s);
 }, 30000);
+
+lock.restart(); // 门锁：连消息服务、开始轮询（没配置就什么都不做）
 
 publicServer.listen(config.publicPort, '0.0.0.0', () => {
   console.log(`[玩家端]      ${joinUrl(null)}`);
