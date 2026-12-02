@@ -291,6 +291,9 @@ export async function purgeAll() {
       hooks.change();
     }
   } catch (e) { state.cleanup.error = e.message; }
+  // 锁上的游戏密码都删了：各队的下发状态和密码池也清掉（之后重新预置、分配）
+  db.exec("UPDATE teams SET lock_pwd_id = NULL, lock_sn = NULL, lock_status = 'none', lock_error = NULL, lock_synced_at = NULL; DELETE FROM lock_pool;");
+  state.lastSyncError = null;
   state.cleanup.running = false; state.cleanup.at = Date.now();
   hooks.change();
   return state.cleanup;
