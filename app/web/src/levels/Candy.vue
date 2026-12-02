@@ -25,9 +25,10 @@ let game = null, bannerTimer;
 
 const allFound = computed(() => CANDIES.every((c) => found.value.includes(c.id)));
 
-async function finish() {
+// celebrateMs：过关时马上提交，庆祝动画播完再弹通关窗口（重试按钮调用时为 0）
+async function finish(celebrateMs = 0) {
   failed.value = false;
-  const ok = await props.submit(ANSWER);
+  const ok = await props.submit(ANSWER, { celebrateMs });
   if (!ok) failed.value = true;
 }
 function onFound(id) {
@@ -37,7 +38,7 @@ function onFound(id) {
   banner.value = id;
   clearTimeout(bannerTimer);
   bannerTimer = setTimeout(() => (banner.value = null), 2000);
-  if (allFound.value) setTimeout(finish, 1800);
+  if (allFound.value) finish(1800);
 }
 
 onMounted(() => {
@@ -68,7 +69,7 @@ onBeforeUnmount(() => { game?.dispose(); clearTimeout(bannerTimer); });
       </div>
     </div>
 
-    <button v-if="failed && allFound" class="ginger-btn red wide" @click="finish">{{ t('level.submit') }}</button>
+    <button v-if="failed && allFound" class="ginger-btn red wide" @click="finish()">{{ t('level.submit') }}</button>
   </div>
 </template>
 

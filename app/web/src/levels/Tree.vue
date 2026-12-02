@@ -39,11 +39,12 @@ function onEnd(r) {
   result.value = { ...r, pass: r.score >= PASS, slots: layout(r.picked) };
   phase.value = 'result';
   sfx(r.score >= PASS ? 'success' : 'wrong');
-  if (r.score >= PASS) timers.push(setTimeout(finish, 3200));
+  if (r.score >= PASS) finish(3200); // 马上提交，挂满圣诞树后再弹通关窗口
 }
-async function finish() {
+// celebrateMs：过关时马上提交，庆祝动画播完再弹通关窗口（重试按钮调用时为 0）
+async function finish(celebrateMs = 0) {
   failed.value = false;
-  if (!(await props.submit(ANSWER))) failed.value = true;
+  if (!(await props.submit(ANSWER, { celebrateMs }))) failed.value = true;
 }
 
 // 把选中的东西排到树上：从上往下一层层，每层左右交错
@@ -103,7 +104,7 @@ const passPct = computed(() => (PASS / MAX) * 100);
             <p class="sc">{{ result.score }} <small>/ {{ PASS }}</small></p>
             <p v-if="result.pass" class="msg">{{ t('tree.win') }}</p>
             <button v-if="!result.pass" class="ginger-btn red wide" @click="sfx('tap'); countdown()">{{ t('tree.retry') }}</button>
-            <button v-else-if="failed" class="ginger-btn red wide" @click="finish">{{ t('level.submit') }}</button>
+            <button v-else-if="failed" class="ginger-btn red wide" @click="finish()">{{ t('level.submit') }}</button>
           </div>
         </div>
       </Transition>

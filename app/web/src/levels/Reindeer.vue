@@ -149,11 +149,12 @@ function findDeer(id) {
   if (!replay) save(KEY, [...found.value]);
   sfx('open');
   showToast(t('reindeer.found', { n: found.value.size, total }), 1600);
-  if (found.value.size === total) setTimeout(finish, 1400);
+  if (found.value.size === total) finish(1400);
 }
-async function finish() {
+// celebrateMs：过关时马上提交，庆祝动画播完再弹通关窗口（重试按钮调用时为 0）
+async function finish(celebrateMs = 0) {
   failed.value = false;
-  if (!(await props.submit(ANSWER))) failed.value = true;
+  if (!(await props.submit(ANSWER, { celebrateMs }))) failed.value = true;
 }
 onMounted(() => { if (found.value.size === total) finish(); });
 
@@ -274,7 +275,7 @@ const svgStyle = computed(() => ({ transform: `translate(${view.tx}px, ${view.ty
     <div class="tray">
       <div v-for="n in total" :key="n" class="slot" :class="{ got: found.size >= n }"><Art name="reindeer" class="s-art" /></div>
     </div>
-    <button v-if="failed && found.size === total" class="ginger-btn red wide" @click="finish">{{ t('level.submit') }}</button>
+    <button v-if="failed && found.size === total" class="ginger-btn red wide" @click="finish()">{{ t('level.submit') }}</button>
   </div>
 </template>
 

@@ -21,6 +21,7 @@ export const store = reactive({
   lockouts: {},
   // 关卡页顶栏的计时：{ ms, replay }
   hud: null,
+  celebrating: false, // 关卡已经过关、正在播庆祝动画（这段时间不能返回，弹窗出来后才能走）
 });
 
 function applyMe(me) {

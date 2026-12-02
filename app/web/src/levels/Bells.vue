@@ -108,11 +108,12 @@ function win() {
   const tune = [[2, 1], [2, 1], [2, 2], [2, 1], [2, 1], [2, 2], [2, 1], [4, 1], [0, 1.5], [1, 0.5], [2, 4]];
   let tt = 200;
   for (const [n, beats] of tune) { later(tt, () => flash(n, 220 * beats)); tt += 260 * beats; }
-  later(tt + 300, finish);
+  finish(tt + 300); // 马上提交，奏完曲子再弹通关窗口
 }
-async function finish() {
+// celebrateMs：过关时马上提交，庆祝动画播完再弹通关窗口（重试按钮调用时为 0）
+async function finish(celebrateMs = 0) {
   failed.value = false;
-  if (!(await props.submit(ANSWER))) failed.value = true;
+  if (!(await props.submit(ANSWER, { celebrateMs }))) failed.value = true;
 }
 onBeforeUnmount(() => { timers.forEach(clearTimeout); ac?.close?.(); });
 
@@ -154,7 +155,7 @@ const layout = BELLS.map((_, i) => {
         </template>
         <template v-else-if="phase === 'won'">
           <span class="lbl win">{{ t('bells.win') }}</span>
-          <button v-if="failed" class="ginger-btn red small" @click="finish">{{ t('level.submit') }}</button>
+          <button v-if="failed" class="ginger-btn red small" @click="finish()">{{ t('level.submit') }}</button>
         </template>
       </div>
     </div>

@@ -30,3 +30,7 @@ router.beforeEach(async (to) => {
   if (to.meta.needPlayer && !store.player) return '/name';
   if (to.meta.needFinished && !store.team?.finished) return '/levels';
 });
+// 过关庆祝动画播放中：拦住返回（包括浏览器 / 手势返回），等通关弹窗出来再走
+router.beforeEach((to, from) => {
+  if (store.celebrating && from.path.startsWith('/level/') && to.path !== from.path) return false;
+});

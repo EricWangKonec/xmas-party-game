@@ -240,7 +240,7 @@ function finalOrder(teamId) {
 const fails = new Map();
 
 // 选择题（第 7 关只有 6 个选项）答错要全队一起等，否则队员各猜一次就试遍了
-// 每次答错等待时间翻倍：30 秒、1 分钟、2 分钟……最多 5 分钟
+// 每次答错全队等 10 秒
 const TEAM_LOCK_LEVELS = new Set([FINAL_LEVEL]);
 const teamFails = new Map();
 export function teamLockLeft(teamId, level) {
@@ -266,7 +266,7 @@ export function submitAnswer(player, level, answer) {
     const tk = `${player.team_id}:${level}`;
     const f = teamFails.get(tk) ?? { count: 0, until: 0 };
     f.count += 1;
-    f.until = now() + Math.min(300, 30 * 2 ** (f.count - 1)) * 1000;
+    f.until = now() + 10 * 1000;
     teamFails.set(tk, f);
     return { correct: false, teamLockMs: teamLockLeft(player.team_id, level) };
   }

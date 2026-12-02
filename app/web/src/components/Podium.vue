@@ -9,6 +9,7 @@ const props = defineProps({
   rows: { type: Array, default: () => [] }, // 已排好序的前三
   ended: Boolean,
   myTeamId: Number,
+  meLabel: String, // 手机上给自己队伍加的「我的队」标签
   big: Boolean, // 大屏模式
   medals: Boolean, // 显示主持人颁的奖牌
 });
@@ -34,6 +35,7 @@ const medal = (c) => (props.medals && c.row.award ? c.row.award : null);
             <span v-else :key="'n' + c.rank" class="rank">{{ c.rank }}</span>
           </Transition>
           <div class="name">{{ c.row.name }}</div>
+          <span v-if="meLabel && c.row.id === myTeamId" class="me">{{ meLabel }}</span>
         </div>
         <div class="bar" :style="{ height: `calc(var(--track) * ${height(c.row) / 100})` }">
           <div class="solved">{{ c.row.solvedCount }}<small>/7</small></div>
@@ -46,9 +48,10 @@ const medal = (c) => (props.medals && c.row.award ? c.row.award : null);
 
 <style scoped>
 .podium { --track: 230px; display: flex; align-items: flex-end; justify-content: center; gap: 12px; font-size: 16px; }
-.podium.big { --track: 46vh; gap: 2.4vw; font-size: 2vw; }
+.podium.big { --track: 46vh; gap: 2.4vw; font-size: 2vw; width: 100%; }
 .col { flex: 1; max-width: 120px; border: 0; background: none; padding: 0; color: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.big .col { max-width: 18vw; gap: 1.2vh; }
+.big .col { flex: 1 1 0; min-width: 0; max-width: 16vw; gap: 1.2vh; }
+.big .name { word-break: normal; overflow-wrap: anywhere; }
 .top { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 8px; }
 .rank {
   width: 2.1em; height: 2.1em; border-radius: 50%; display: flex; align-items: center; justify-content: center;
@@ -73,9 +76,10 @@ const medal = (c) => (props.medals && c.row.award ? c.row.award : null);
 /* 糖霜描边 + 顶部拐杖糖条纹 */
 .bar::before { content: ''; position: absolute; inset: 6px; border-radius: 13px 13px 4px 4px; border: 2.5px dashed var(--icing); opacity: .9; pointer-events: none; }
 .bar::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: repeating-linear-gradient(-45deg, #fff 0 6px, var(--red) 6px 12px); opacity: .9; }
-.mine .bar { background: linear-gradient(180deg, #43ab72, var(--green)); box-shadow: inset 0 -5px 0 rgba(0,0,0,.14), 0 6px 0 var(--green-dark), 0 10px 18px rgba(0,0,0,.35); }
+.me { font-size: .65em; font-weight: 900; background: var(--gold); color: var(--text-dark, #3a2410); padding: 1px 8px; border-radius: 8px; }
+.mine .bar { box-shadow: 0 0 0 3px var(--gold), inset 0 -5px 0 rgba(0,0,0,.14), 0 6px 0 var(--ginger-edge), 0 10px 18px rgba(0,0,0,.35); }
 .won.r1 .bar { box-shadow: inset 0 -5px 0 rgba(0,0,0,.14), 0 6px 0 var(--ginger-edge), 0 0 30px 6px rgba(244,192,78,.55); }
 .solved { position: relative; font-size: 1.7em; font-weight: 900; line-height: 1.1; margin-top: .3em; text-shadow: 0 2px 0 rgba(0,0,0,.3); }
 .solved small { font-size: .5em; opacity: .85; }
-.time { position: relative; font-size: .85em; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+.time { position: relative; font-size: .85em; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
 </style>

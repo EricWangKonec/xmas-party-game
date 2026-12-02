@@ -43,11 +43,14 @@ onMounted(async () => {
     router.replace('/levels');
   }
 });
-onBeforeUnmount(() => { clearInterval(tick); store.hud = null; });
+onBeforeUnmount(() => { clearInterval(tick); clearTimeout(celebrateTimer); store.hud = null; store.celebrating = false; });
 // 计时显示在顶栏关卡名那一行
 watch([elapsed, replay], ([ms, rp]) => { store.hud = info.value ? { ms, replay: rp } : null; }, { immediate: true });
 
-async function submit(answer) {
+// celebrateMs：过关的那一刻就提交（计时停在这一刻、成绩马上算数），
+// 再等关卡自己的庆祝动画播完（铃铛奏乐、挂满圣诞树…）才弹通关窗口；这段时间不能返回
+let celebrateTimer = 0;
+async function submit(answer, { celebrateMs = 0 } = {}) {
   try {
     const r = await api(`/api/level/${level}/submit`, { answer });
     if (!r.correct) {
@@ -62,8 +65,9 @@ async function submit(answer) {
     localMs.value = info.value.mySolvedAt ? Date.now() - pageOpenedAt : r.myMs;
     // 最后一关：直接进结尾动画页
     if (level === 7) { router.replace('/finale'); return true; }
-    sfx('success');
-    result.value = r;
+    const show = () => { store.celebrating = false; sfx('success'); result.value = r; };
+    if (celebrateMs > 0) { store.celebrating = true; clearTimeout(celebrateTimer); celebrateTimer = setTimeout(show, celebrateMs); }
+    else show();
     return true;
   } catch (e) {
     sfx('wrong');

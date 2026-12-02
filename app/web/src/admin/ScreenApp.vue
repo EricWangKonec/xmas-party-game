@@ -33,7 +33,9 @@ let ready = false;
 // ---------- 颁奖恭喜 ----------
 const doorQueue = [];
 const door = ref(null);
-const PLACE_TEXT = { 1: 'Champion!', 2: 'Second place — Silver!', 3: 'Third place — Bronze!' };
+// 只有第一名「找到了圣诞老人」；第二、三名：圣诞老人已经被领走，但还有礼物
+const PLACE_TEXT = { 1: 'Gold', 2: 'Silver', 3: 'Bronze' };
+const WHAT_TEXT = { 1: 'Found Santa!', 2: 'Santa’s taken, but a gift awaits!', 3: 'Santa’s taken, but a gift awaits!' };
 function nextDoor() {
   door.value = doorQueue.shift() ?? null;
   if (!door.value) return;
@@ -123,8 +125,8 @@ function play() {
         <Art :name="`medal-${door.place}`" class="pop-medal" />
         <p class="congrats">Congratulations!</p>
         <p class="team">{{ door.name }}</p>
-        <p class="what">opened the door and found Santa</p>
-        <p class="ptext">{{ PLACE_TEXT[door.place] }}</p>
+        <p class="what">{{ WHAT_TEXT[door.place] }}</p>
+        <p class="ptext" :class="`p${door.place}`"><Art :name="`medal-${door.place}`" class="pt-medal" />{{ PLACE_TEXT[door.place] }}<Art :name="`medal-${door.place}`" class="pt-medal" /></p>
       </div>
     </div>
   </Transition>
@@ -144,10 +146,10 @@ function play() {
 .qr-mode h2 { font-size: 3.4vw; margin: 0 0 2vw; color: var(--gold); }
 .qr-mode p { font-size: 2.2vw; font-weight: 900; }
 .qr { width: min(38vw, 70vh); border-radius: 2vw; box-shadow: 0 0 0 1vw var(--icing), 0 1.6vw 0 1vw var(--ginger-edge); animation: pop-in .6s var(--bounce) both; }
-.board { width: 100%; max-width: 1500px; align-self: flex-start; }
+.board { width: 100%; max-width: 92vw; align-self: flex-start; }
 .board h1 { text-align: center; font-size: 4vw; margin: 0 0 3vh; text-shadow: 0 .4vw 0 var(--red-dark); }
 .empty { text-align: center; font-size: 2vw; }
-.board-body { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4vw; align-items: end; }
+.board-body { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 4vw; align-items: end; }
 .board-body.solo, .board-body.listonly { grid-template-columns: 1fr; max-width: 70vw; margin: 0 auto; }
 .howto { margin: 2.4vh 0 0; padding: 0; list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 1.4vh; max-width: 46vw; }
 .howto li { counter-increment: step; position: relative; padding-left: 3.6vw; font-size: 1.6vw; font-weight: 800; line-height: 1.35; text-shadow: 0 .2vw 0 rgba(0,0,0,.35); }
@@ -160,13 +162,13 @@ function play() {
 .pos { width: 2.6vw; height: 2.6vw; flex: none; border-radius: 50%; background: var(--icing); color: var(--red-dark); display: flex; align-items: center; justify-content: center; font-size: 1.3vw; }
 .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .socks { display: flex; gap: .3vw; }
-.mini { width: 1.7vw; height: 1.7vw; filter: grayscale(1) opacity(.3); transition: filter .6s; }
+.mini { width: 1.35vw; height: 1.35vw; filter: grayscale(1) opacity(.3); transition: filter .6s; }
 .mini.on { filter: none; animation: pop-in .6s var(--bounce); }
 .h1art { display: inline-block; width: 4vw; height: 4vw; vertical-align: -.6vw; margin: 0 1.2vw; }
 .tvart { width: 6vw; height: 6vw; margin: 0 auto 1vw; }
-.solved { width: 5vw; text-align: right; }
+.solved { width: 4vw; text-align: right; }
 .solved small { font-size: 1.2vw; opacity: .8; }
-.time { width: 7vw; text-align: right; font-variant-numeric: tabular-nums; color: var(--gold); }
+.time { width: 6vw; text-align: right; font-variant-numeric: tabular-nums; color: var(--gold); }
 .rank-move { transition: transform .8s var(--bounce); }
 .dp { flex: none; font-size: 1.1vw; padding: .3vh .8vw; border-radius: 1vw; background: var(--green); }
 .door-pop { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; background: rgba(5,12,24,.55); }
@@ -177,8 +179,11 @@ function play() {
 @keyframes medal-swing { 50% { rotate: 6deg; } }
 .congrats { font-family: var(--font-title); font-size: 3.4vw; color: var(--gold); text-shadow: 0 .3vw 0 var(--red-dark); }
 .team { font-size: 5.2vw; font-weight: 900; line-height: 1.15; margin: 1vh 0 !important; word-break: break-word; text-shadow: 0 .4vw 0 rgba(0,0,0,.35); }
-.what { font-size: 2vw; font-weight: 800; }
-.ptext { margin-top: 2vh !important; font-size: 3vw; font-weight: 900; color: var(--gold); }
+.what { max-width: 52vw; margin-left: auto !important; margin-right: auto !important; font-size: 2vw; font-weight: 800; line-height: 1.35; }
+.ptext { margin-top: 2vh !important; display: flex; align-items: center; justify-content: center; gap: 1.2vw; font-size: 3.4vw; font-weight: 900; color: var(--gold); text-transform: uppercase; letter-spacing: .1em; }
+.ptext.p2 { color: #e8eef5; }
+.ptext.p3 { color: #f0a868; }
+.pt-medal { width: 4.4vw; height: 4.4vw; }
 .door-pop:not(.prize) .card { min-width: 36vw; }
 .door-pop:not(.prize) .team { font-size: 3.6vw; }
 .confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }

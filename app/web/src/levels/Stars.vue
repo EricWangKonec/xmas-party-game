@@ -71,7 +71,7 @@ function tap(r, c) {
   if (solved.value) {
     done.value = true;
     sfx('success');
-    setTimeout(finish, 1400);
+    finish(1400);
   }
 }
 function clearAll() {
@@ -79,9 +79,10 @@ function clearAll() {
   grid.value = Array.from({ length: N }, () => Array(N).fill(0));
   if (!replay) save(KEY, grid.value);
 }
-async function finish() {
+// celebrateMs：过关时马上提交，庆祝动画播完再弹通关窗口（重试按钮调用时为 0）
+async function finish(celebrateMs = 0) {
   failed.value = false;
-  if (!(await props.submit(ANSWER))) failed.value = true;
+  if (!(await props.submit(ANSWER, { celebrateMs }))) failed.value = true;
 }
 </script>
 
@@ -105,7 +106,7 @@ async function finish() {
     <div class="actions">
       <span class="count">★ {{ stars.length }} / {{ N }}</span>
       <button class="ginger-btn small" :disabled="done" @click="clearAll">{{ t('stars.clear') }}</button>
-      <button v-if="failed" class="ginger-btn red small" @click="finish">{{ t('level.submit') }}</button>
+      <button v-if="failed" class="ginger-btn red small" @click="finish()">{{ t('level.submit') }}</button>
     </div>
   </div>
 </template>

@@ -27,13 +27,14 @@ function onState(s) {
   }
   if (s.state === 'finished' && s.event === null && !s._handled) {
     s._handled = true;
-    if (s.finished.place <= PASS_PLACE) { sfx('success'); setTimeout(finish, 1300); }
+    if (s.finished.place <= PASS_PLACE) { sfx('success'); finish(1300); }
     else sfx('wrong');
   }
 }
-async function finish() {
+// celebrateMs：过关时马上提交，庆祝动画播完再弹通关窗口（重试按钮调用时为 0）
+async function finish(celebrateMs = 0) {
   failed.value = false;
-  if (!(await props.submit(ANSWER))) failed.value = true;
+  if (!(await props.submit(ANSWER, { celebrateMs }))) failed.value = true;
 }
 function retry() { sfx('tap'); lastCount = null; race?.reset(); }
 
@@ -119,7 +120,7 @@ onBeforeUnmount(() => {
           <p class="place">{{ t('sleigh.place', { n: hud.finished.place }) }}</p>
           <p v-if="hud.finished.place <= PASS_PLACE" class="pass">{{ t('sleigh.win') }}</p>
           <button v-if="hud.finished.place > PASS_PLACE" class="ginger-btn red wide" @click="retry">{{ t('sleigh.retry') }}</button>
-          <button v-else-if="failed" class="ginger-btn red wide" @click="finish">{{ t('level.submit') }}</button>
+          <button v-else-if="failed" class="ginger-btn red wide" @click="finish()">{{ t('level.submit') }}</button>
         </div>
       </Transition>
     </div>

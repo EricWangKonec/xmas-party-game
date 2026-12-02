@@ -31,7 +31,7 @@ watch(() => store.team, (team) => { if (!team && store.ready && route.meta.needT
 <template>
   <Scenery :variant="route.meta.scene ?? 'night'" />
   <Snow v-if="route.meta.snow" />
-  <TopBar v-if="!route.meta.noBar" :show-back="!!route.meta.back" :title="title" :game-page="!!route.meta.gamePage" @back="router.push(route.meta.back)" />
+  <TopBar v-if="!route.meta.noBar" :show-back="!!route.meta.back && !store.celebrating" :title="title" :game-page="!!route.meta.gamePage" @back="router.push(route.meta.back)" />
   <main class="stage">
     <RouterView v-slot="{ Component }">
       <Transition name="pop" mode="out-in">

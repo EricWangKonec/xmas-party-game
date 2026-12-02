@@ -24,7 +24,7 @@ function toggle(id) { selected.value = selected.value === id ? null : id; }
       <div class="state" :class="{ ended: store.game.ended }">{{ store.game.ended ? t('board.final') : t('board.live') }}</div>
       <p v-if="!store.rows.length" class="hint empty">{{ t('board.empty') }}</p>
 
-      <Podium v-if="top.length" :rows="top" :ended="store.game.ended" :my-team-id="store.team?.id" @select="toggle" />
+      <Podium v-if="top.length" :rows="top" :ended="store.game.ended" :my-team-id="store.team?.id" :me-label="t('board.you')" @select="toggle" />
 
       <Transition name="pop">
         <div v-if="detail" class="ginger-panel detail">
@@ -42,7 +42,7 @@ function toggle(id) { selected.value = selected.value === id ? null : id; }
           <span class="pos">{{ top.length + i + 1 }}</span>
           <span class="name">{{ r.name }}<span v-if="r.id === store.team?.id" class="me">{{ t('board.you') }}</span></span>
           <span class="socks"><Art v-for="id in 7" :key="id" :name="LEVEL_ART[id]" class="tiny" :class="{ on: r.levels[id].solved }" /></span>
-          <span class="score"><b>{{ r.solvedCount }}</b>/7 · {{ fmtMs(r.totalMs) }}</span>
+          <span class="score"><b>{{ r.solvedCount }}</b>/7 · <span class="tm">{{ fmtMs(r.totalMs) }}</span></span>
         </button>
       </TransitionGroup>
     </div>
@@ -63,9 +63,11 @@ function toggle(id) { selected.value = selected.value === id ? null : id; }
 .list { display: flex; flex-direction: column; gap: 14px; }
 .row { width: 100%; border: 0; color: inherit; font: inherit; cursor: pointer; gap: 10px; padding: 10px 16px; }
 .row > * { position: relative; }
-.row.mine { background: linear-gradient(180deg, #43ab72, var(--green)); box-shadow: inset 0 -3px 0 rgba(0,0,0,.15), 0 4px 0 var(--green-dark), 0 6px 12px rgba(0,0,0,.3); }
+/* 我的队：和大屏同样的姜饼色，只加一圈金边 + 「我的队」标签 */
+.row.mine { box-shadow: 0 0 0 3px var(--gold), inset 0 -3px 0 rgba(0,0,0,.15), 0 4px 0 var(--ginger-edge), 0 6px 12px rgba(0,0,0,.3); }
 .pos { width: 26px; height: 26px; flex: none; border-radius: 50%; background: var(--icing); color: var(--red-dark); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px; }
 .name { flex: 1; min-width: 0; text-align: left; font-weight: 900; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm { color: var(--gold); font-variant-numeric: tabular-nums; }
 .me { margin-left: 6px; font-size: 10px; background: var(--gold); color: var(--text-dark); padding: 1px 6px; border-radius: 8px; vertical-align: 2px; }
 .socks { display: none; }
 .score { font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
