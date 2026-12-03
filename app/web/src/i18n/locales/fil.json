@@ -43,7 +43,12 @@
     "code": "Team code",
     "members": "Mga miyembro",
     "you": "ako",
-    "close": "Isara"
+    "close": "Isara",
+    "leave": "Umalis sa team na ito",
+    "leaveAsk": "Umalis sa team? Pagkatapos, puwede kang gumawa o sumali sa ibang team.",
+    "leaveLast": "Ikaw na lang ang natitira. Kapag umalis ka, mabubura ang team na ito at ang progreso nito.",
+    "leaveCancel": "Manatili",
+    "leaveOk": "Umalis"
   },
   "levels": {
     "title": "Mga Medyas",
@@ -126,7 +131,8 @@
     "camera": "Hindi mabuksan ang camera. I-check ang permissions o i-type ang code.",
     "bad_qr": "Hindi iyan QR code ng team",
     "camera_https": "Gumagana lang ang camera sa https na page. I-type na lang ang team code.",
-    "team_locked": "Mali ang sagot, kailangang maghintay ng buong team"
+    "team_locked": "Mali ang sagot, kailangang maghintay ng buong team",
+    "team_finished": "Tapos na ang team ninyo, hindi na puwedeng umalis"
   },
   "a11y": {
     "back": "Bumalik",
@@ -139,7 +145,8 @@
     "step1": "Hanapin ang nakakandadong pinto sa venue",
     "step2": "Buksan ang kandado gamit ang code na ito",
     "step3": "Nasa likod ng pinto si Santa, may regalo siya para sa bawat ka-team!",
-    "sorting": "Inaayos ni Santa ang mga numero ninyo sa tamang pagkakasunod…"
+    "sorting": "Inaayos ni Santa ang mga numero ninyo sa tamang pagkakasunod…",
+    "notReady": "Wala pa sa pinto ang code na ito. Hanapin ang host!"
   },
   "candy": {
     "question": "Paikutin ang mga block para mahanap ang 4 nakatagong matamis",

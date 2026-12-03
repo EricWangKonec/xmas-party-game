@@ -150,6 +150,25 @@ export function joinTeam(player, code) {
   return team.id;
 }
 
+// 退出队伍（比如一队人不小心建了两支队）：
+// 个人计时清掉，换队后重新算；队伍走空了就整队删除，门锁密码回到池子里
+export function leaveTeam(player) {
+  if (!player.team_id) throw new GameError('no_team');
+  const row = teamRow(player.team_id);
+  if (row && teamState(row.id).finished) throw new GameError('team_finished', 403);
+  db.prepare('UPDATE players SET team_id = NULL WHERE id = ?').run(player.id);
+  db.prepare('DELETE FROM player_levels WHERE player_id = ?').run(player.id);
+  for (const k of fails.keys()) if (k.startsWith(`${player.id}:`)) fails.delete(k);
+  const left = db.prepare('SELECT COUNT(*) AS n FROM players WHERE team_id = ?').get(player.team_id).n;
+  if (row && left === 0) {
+    deleteTeam(row.id);
+    for (const k of teamFails.keys()) if (k.startsWith(`${row.id}:`)) teamFails.delete(k);
+    db.prepare('DELETE FROM team_levels WHERE team_id = ?').run(row.id);
+    return { teamId: row.id, deleted: true, row };
+  }
+  return { teamId: player.team_id, deleted: false, row };
+}
+
 export function teamState(teamId) {
   const team = db.prepare('SELECT * FROM teams WHERE id = ?').get(teamId);
   if (!team) return null;
@@ -176,6 +195,8 @@ export function teamState(teamId) {
     finished: levels[FINAL_LEVEL].solved,
     // 通关后才下发门锁密码（结尾提示页用）
     lockCode: levels[FINAL_LEVEL].solved ? team.lock_code : null,
+    // 这个密码是否已经在锁上（池子用完后新建的队伍可能还没分到）
+    lockReady: team.lock_status === 'ok',
     // 第几个通关全部 7 关的（只给主持人参考；奖牌由主持人在后台颁）
     finish: levels[FINAL_LEVEL].solved ? { at: finishedAt(team.id), place: finishPlace(team.id) } : null,
     award: team.award ?? null,

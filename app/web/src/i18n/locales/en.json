@@ -43,7 +43,12 @@
     "code": "Team code",
     "members": "Members",
     "you": "me",
-    "close": "Close"
+    "close": "Close",
+    "leave": "Leave this team",
+    "leaveAsk": "Leave this team? You can then create or join another one.",
+    "leaveLast": "You're the last one here. Leaving will remove this team and its progress.",
+    "leaveCancel": "Stay",
+    "leaveOk": "Leave"
   },
   "levels": {
     "title": "Stockings",
@@ -126,7 +131,8 @@
     "camera": "Can't open the camera. Check permissions or type the code.",
     "bad_qr": "That's not a team QR code",
     "camera_https": "The camera only works on https pages. Please type the team code.",
-    "team_locked": "Wrong answer, the whole team has to wait"
+    "team_locked": "Wrong answer, the whole team has to wait",
+    "team_finished": "Your team has finished, so you can't leave now"
   },
   "a11y": {
     "back": "Back",
@@ -139,7 +145,8 @@
     "step1": "Find the locked door at the venue",
     "step2": "Open the lock with this code",
     "step3": "Santa is behind the door, he has a gift for every teammate!",
-    "sorting": "Santa is putting your digits in the right order…"
+    "sorting": "Santa is putting your digits in the right order…",
+    "notReady": "This code isn't on the door yet. Please find the host!"
   },
   "candy": {
     "question": "Turn the blocks to find the 4 hidden sweets",

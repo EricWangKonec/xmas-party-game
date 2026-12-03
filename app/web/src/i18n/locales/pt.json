@@ -43,7 +43,12 @@
     "code": "Código da equipe",
     "members": "Membros",
     "you": "eu",
-    "close": "Fechar"
+    "close": "Fechar",
+    "leave": "Sair desta equipa",
+    "leaveAsk": "Sair da equipa? Depois podes criar ou entrar noutra.",
+    "leaveLast": "És o último membro. Se saíres, esta equipa e o seu progresso serão apagados.",
+    "leaveCancel": "Ficar",
+    "leaveOk": "Sair"
   },
   "levels": {
     "title": "Meias",
@@ -126,7 +131,8 @@
     "camera": "Não foi possível abrir a câmera, verifique as permissões ou digite o código",
     "bad_qr": "Esse não é um QR code de equipe",
     "camera_https": "A câmera só funciona em páginas https, digite o código da equipe",
-    "team_locked": "Resposta errada, a equipe inteira precisa esperar"
+    "team_locked": "Resposta errada, a equipe inteira precisa esperar",
+    "team_finished": "A tua equipa já terminou, não podes sair agora"
   },
   "a11y": {
     "back": "Voltar",
@@ -139,7 +145,8 @@
     "step1": "Encontre a porta trancada no local",
     "step2": "Abra o cadeado com este código",
     "step3": "O Papai Noel está atrás da porta, ele tem um presente para cada membro da equipe!",
-    "sorting": "O Papai Noel está colocando seus dígitos na ordem certa…"
+    "sorting": "O Papai Noel está colocando seus dígitos na ordem certa…",
+    "notReady": "Este código ainda não está na porta. Procura o apresentador!"
   },
   "candy": {
     "question": "Gire os blocos e encontre os 4 doces escondidos",

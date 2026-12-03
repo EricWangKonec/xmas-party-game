@@ -4,10 +4,21 @@ import { useI18n } from 'vue-i18n';
 import QRCode from 'qrcode';
 import Modal from './Modal.vue';
 import Art from './Art.vue';
-import { store } from '../lib/store.js';
+import { store, leaveTeam, showToast } from '../lib/store.js';
+import { sfx } from '../lib/audio.js';
 
 const { t } = useI18n();
 const qr = ref('');
+// 退出队伍：先点一下展开确认，再点确认才真的退
+const confirming = ref(false), leaving = ref(false);
+const alone = () => (store.team?.members?.length ?? 0) <= 1;
+watch(() => store.teamModal, () => { confirming.value = false; });
+async function leave() {
+  if (leaving.value) return;
+  leaving.value = true;
+  try { sfx('tap'); await leaveTeam(); }
+  catch (e) { leaving.value = false; confirming.value = false; showToast(t(`errors.${e.code}`, t('errors.generic'))); }
+}
 watch(() => [store.teamModal, store.joinUrl], async () => {
   if (store.teamModal && store.joinUrl) {
     qr.value = await QRCode.toDataURL(store.joinUrl, { margin: 1, width: 420, color: { dark: '#4a2810', light: '#fffaf0' } });
@@ -32,6 +43,16 @@ watch(() => [store.teamModal, store.joinUrl], async () => {
           <Art name="gingerbread" class="gb" />{{ m.name }}<small v-if="m.id === store.player?.id"> ({{ t('teamModal.you') }})</small>
         </li>
       </ul>
+      <div class="leave" v-if="!store.team.finished">
+        <button v-if="!confirming" class="leave-link" @click="confirming = true">{{ t('teamModal.leave') }}</button>
+        <div v-else class="leave-confirm">
+          <p>{{ alone() ? t('teamModal.leaveLast') : t('teamModal.leaveAsk') }}</p>
+          <div class="leave-btns">
+            <button class="ginger-btn small" @click="confirming = false">{{ t('teamModal.leaveCancel') }}</button>
+            <button class="ginger-btn red small" :disabled="leaving" @click="leave">{{ t('teamModal.leaveOk') }}</button>
+          </div>
+        </div>
+      </div>
     </div>
   </Modal>
 </template>
@@ -53,5 +74,10 @@ watch(() => [store.teamModal, store.joinUrl], async () => {
 .members li { display: flex; align-items: center; gap: 6px; background: rgba(0,0,0,.18); border-radius: 14px; padding: 6px 12px; font-weight: 800; }
 .gb { width: 20px; height: 20px; }
 .members li.me { background: var(--green); }
+.leave { margin-top: 8px; width: 100%; display: flex; justify-content: center; }
+.leave-link { background: none; border: 0; color: var(--muted); font: inherit; font-size: 13px; font-weight: 800; text-decoration: underline; padding: 6px 10px; cursor: pointer; }
+.leave-confirm { text-align: center; background: rgba(0,0,0,.18); border-radius: 14px; padding: 10px 12px; width: 100%; }
+.leave-confirm p { margin: 0 0 10px; font-size: 14px; font-weight: 800; }
+.leave-btns { display: flex; gap: 10px; justify-content: center; }
 .members small { font-weight: 700; opacity: .85; }
 </style>

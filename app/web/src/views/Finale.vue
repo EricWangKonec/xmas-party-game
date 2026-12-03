@@ -3,7 +3,7 @@
 //   ① 关卡里拿到的 6 个数字按袜子顺序摆出来（是乱的）→ 圣诞老人一对对调换，排成正确的开门密码（重点）
 //   ② 密码一位位滚进门上的密码锁、锁弹开 → ③ 门打开，圣诞老人走出来 → ④ 礼物飞到每位队员名字上
 // 名次 / 奖牌不在手机上显示（以现场真的开门为准，由主持人在大屏上颁）
-import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import Art from '../components/Art.vue';
 import { store } from '../lib/store.js';
@@ -98,6 +98,9 @@ function play() {
   at(b + 5200 + n * 450 + 500, () => { phase.value = 6; sfx('success'); });
 }
 onMounted(play);
+// 门锁密码后补上了（池子用完时建的队）：数字和密码都会变，重新排一遍
+watch(code, (c, old) => { if (old !== '------' && c !== old) play(); });
+const lockReady = computed(() => store.team?.lockReady !== false);
 onBeforeUnmount(() => timers.forEach(clearTimeout));
 </script>
 
@@ -114,6 +117,7 @@ onBeforeUnmount(() => timers.forEach(clearTimeout));
           <span v-for="(tl, k) in tiles" :key="k" class="tile" :class="{ lift: tl.lift, ok: sorted }" :style="{ left: tl.pos * TILE + 'px' }">{{ tl.d }}</span>
         </div>
       </div>
+      <p v-if="!lockReady" class="not-ready ginger-panel">{{ t('finale.notReady') }}</p>
       <p class="step" :class="{ dim: phase > 0 }">{{ t('finale.step1') }}</p>
 
       <!-- 门 -->
@@ -169,6 +173,7 @@ onBeforeUnmount(() => timers.forEach(clearTimeout));
 <style scoped>
 .col { gap: 12px; align-items: center; text-align: center; }
 .page-title { margin: 0; }
+.not-ready { margin: 0; padding: 12px 14px; font-weight: 900; color: #ffd8d0; background: #a8322a; border-radius: 14px; text-align: center; }
 .step { margin: 0; font-weight: 900; transition: opacity .4s; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
 .step.dim { opacity: .75; }
 .step.big { font-size: 17px; color: var(--gold); opacity: 0; transform: translateY(10px); transition: all .6s var(--bounce); }

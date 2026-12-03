@@ -82,6 +82,13 @@ export async function joinTeam(code) {
   return false;
 }
 
+// 退出当前队伍，回到选队页（地址里去掉旧的队伍码，免得又被自动加回去）
+export async function leaveTeam() {
+  await api('/api/team/leave', {});
+  store.team = null; store.joinUrl = null; store.teamModal = false; store.pendingTeamCode = null;
+  location.replace(KEY_PREFIX + 'team');
+}
+
 let toastTimer;
 export function showToast(text, ms = 2600) {
   store.toast = text;

@@ -43,7 +43,12 @@
     "code": "Code d'équipe",
     "members": "Membres",
     "you": "moi",
-    "close": "Fermer"
+    "close": "Fermer",
+    "leave": "Quitter cette équipe",
+    "leaveAsk": "Quitter l'équipe ? Vous pourrez ensuite en créer ou en rejoindre une autre.",
+    "leaveLast": "Vous êtes le dernier membre. Si vous partez, l'équipe et sa progression seront supprimées.",
+    "leaveCancel": "Rester",
+    "leaveOk": "Quitter"
   },
   "levels": {
     "title": "Chaussettes",
@@ -126,7 +131,8 @@
     "camera": "Impossible d'ouvrir la caméra : vérifiez les autorisations ou saisissez le code",
     "bad_qr": "Ce n'est pas un QR code d'équipe",
     "camera_https": "La caméra ne fonctionne que sur les pages https : saisissez le code d'équipe",
-    "team_locked": "Mauvaise réponse : toute l'équipe doit attendre"
+    "team_locked": "Mauvaise réponse : toute l'équipe doit attendre",
+    "team_finished": "Votre équipe a terminé, impossible de partir maintenant"
   },
   "a11y": {
     "back": "Retour",
@@ -139,7 +145,8 @@
     "step1": "Trouvez la porte cadenassée sur place",
     "step2": "Ouvrez le cadenas avec ce code",
     "step3": "Le Père Noël est derrière la porte : il a un cadeau pour chaque membre de l'équipe !",
-    "sorting": "Le père Noël remet vos chiffres dans le bon ordre…"
+    "sorting": "Le père Noël remet vos chiffres dans le bon ordre…",
+    "notReady": "Ce code n'est pas encore sur la porte. Allez voir l'animateur !"
   },
   "candy": {
     "question": "Tournez les blocs pour trouver les 4 confiseries cachées",

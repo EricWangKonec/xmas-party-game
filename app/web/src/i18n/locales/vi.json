@@ -43,7 +43,12 @@
     "code": "Mã đội",
     "members": "Thành viên",
     "you": "tôi",
-    "close": "Đóng"
+    "close": "Đóng",
+    "leave": "Rời đội này",
+    "leaveAsk": "Rời đội? Sau đó bạn có thể tạo hoặc tham gia đội khác.",
+    "leaveLast": "Bạn là thành viên cuối cùng. Rời đi sẽ xóa đội này và tiến độ của đội.",
+    "leaveCancel": "Ở lại",
+    "leaveOk": "Rời đội"
   },
   "levels": {
     "title": "Tất Giáng sinh",
@@ -126,7 +131,8 @@
     "camera": "Không mở được camera, kiểm tra quyền truy cập hoặc nhập mã đội",
     "bad_qr": "Đây không phải mã QR của đội",
     "camera_https": "Camera chỉ hoạt động trên trang https, vui lòng nhập mã đội",
-    "team_locked": "Sai rồi, cả đội phải chờ"
+    "team_locked": "Sai rồi, cả đội phải chờ",
+    "team_finished": "Đội bạn đã hoàn thành, không thể rời đội nữa"
   },
   "a11y": {
     "back": "Quay lại",
@@ -139,7 +145,8 @@
     "step1": "Tìm cánh cửa bị khóa tại hội trường",
     "step2": "Mở ổ khóa bằng mật mã này",
     "step3": "Ông già Noel ở sau cánh cửa, ông có quà cho từng thành viên trong đội!",
-    "sorting": "Ông già Noel đang xếp các chữ số theo đúng thứ tự…"
+    "sorting": "Ông già Noel đang xếp các chữ số theo đúng thứ tự…",
+    "notReady": "Mã này chưa được cài vào cửa. Hãy tìm người dẫn chương trình!"
   },
   "candy": {
     "question": "Xoay các khối để tìm 4 loại kẹo đang trốn",

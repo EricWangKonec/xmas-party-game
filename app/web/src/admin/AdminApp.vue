@@ -41,8 +41,10 @@ const steps = computed(() => {
 // 密码池报警：已配置门锁、池里可用的 ≤ 报警线（预置中不报）
 const poolAlert = computed(() => {
   const l = live.lock;
-  return l?.configured && l.pool && !l.pool.running && l.pool.free <= l.pool.warn;
+  return l?.configured && l.pool && !l.pool.running && (l.pool.free <= l.pool.warn || noCode.value.length > 0);
 });
+// 还没分到门锁密码的队伍（池子用完后新建的）：能照常玩，补了密码会自动分上，数字也会跟着更新
+const noCode = computed(() => live.teams.filter((t) => t.lock?.status !== 'ok'));
 const screenNow = computed(() => {
   const m = live.screen.mode;
   if (m === 'video') return '播放故事视频';
@@ -85,8 +87,9 @@ function reset() {
   <div class="admin">
     <h1><Art name="santa" class="h1art" />失踪的圣诞老人 · 主持人后台</h1>
     <div v-if="poolAlert" class="alert">
-      <b>门锁密码池快用完了：只剩 {{ live.lock.pool.free }} 个可用密码</b>
-      <span>新建的队伍会分不到密码。请在下方「门锁 → 密码池」生成几个，在锁上录入后标记「已录入」。</span>
+      <b v-if="noCode.length">{{ noCode.length }} 个队伍还没有门锁密码：{{ noCode.map((t) => t.name).join('、') }}</b>
+      <b v-else>门锁密码池快用完了：只剩 {{ live.lock.pool.free }} 个可用密码</b>
+      <span>请在下方「门锁 → 密码池」点「再生成 5 个」，在锁上录入后标记「已录入」，会自动分给缺密码的队伍（它们手机上的数字会跟着更新）。最好在它们通关第 7 关之前补上。</span>
       <a href="#lock" class="ginger-btn small">去预置</a>
     </div>
     <section class="ginger-panel flow">

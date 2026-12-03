@@ -43,7 +43,12 @@
     "code": "Código del equipo",
     "members": "Miembros",
     "you": "yo",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "leave": "Salir de este equipo",
+    "leaveAsk": "¿Salir del equipo? Después podrás crear o unirte a otro.",
+    "leaveLast": "Eres el último miembro. Si sales, este equipo y su progreso se eliminarán.",
+    "leaveCancel": "Quedarme",
+    "leaveOk": "Salir"
   },
   "levels": {
     "title": "Calcetines",
@@ -126,7 +131,8 @@
     "camera": "No se puede abrir la cámara: revisa los permisos o escribe el código",
     "bad_qr": "Ese no es un código QR de equipo",
     "camera_https": "La cámara solo funciona en páginas https; escribe el código del equipo",
-    "team_locked": "Respuesta incorrecta: todo el equipo debe esperar"
+    "team_locked": "Respuesta incorrecta: todo el equipo debe esperar",
+    "team_finished": "Tu equipo ya terminó, no puedes salir ahora"
   },
   "a11y": {
     "back": "Atrás",
@@ -139,7 +145,8 @@
     "step1": "Busca la puerta cerrada con candado en el local",
     "step2": "Abre el candado con este código",
     "step3": "¡Santa está detrás de la puerta y tiene un regalo para cada miembro del equipo!",
-    "sorting": "Papá Noel está ordenando sus dígitos…"
+    "sorting": "Papá Noel está ordenando sus dígitos…",
+    "notReady": "Este código aún no está en la puerta. ¡Busca al presentador!"
   },
   "candy": {
     "question": "Gira los bloques y encuentra los 4 dulces escondidos",

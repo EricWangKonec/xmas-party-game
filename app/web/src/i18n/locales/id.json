@@ -43,7 +43,12 @@
     "code": "Kode tim",
     "members": "Anggota",
     "you": "aku",
-    "close": "Tutup"
+    "close": "Tutup",
+    "leave": "Keluar dari tim ini",
+    "leaveAsk": "Keluar dari tim? Setelah itu kamu bisa membuat atau bergabung dengan tim lain.",
+    "leaveLast": "Kamu anggota terakhir. Jika keluar, tim ini dan progresnya akan dihapus.",
+    "leaveCancel": "Tetap",
+    "leaveOk": "Keluar"
   },
   "levels": {
     "title": "Kaus Kaki Natal",
@@ -126,7 +131,8 @@
     "camera": "Kamera tidak bisa dibuka. Periksa izin atau ketik kodenya.",
     "bad_qr": "Itu bukan kode QR tim",
     "camera_https": "Kamera hanya bisa dipakai di halaman https. Silakan ketik kode tim.",
-    "team_locked": "Jawaban salah, seluruh tim harus menunggu"
+    "team_locked": "Jawaban salah, seluruh tim harus menunggu",
+    "team_finished": "Timmu sudah selesai, tidak bisa keluar sekarang"
   },
   "a11y": {
     "back": "Kembali",
@@ -139,7 +145,8 @@
     "step1": "Cari pintu yang terkunci di lokasi acara",
     "step2": "Buka gemboknya dengan kode ini",
     "step3": "Sinterklas ada di balik pintu, dia punya hadiah untuk setiap anggota tim!",
-    "sorting": "Sinterklas sedang menyusun angka kalian dengan urutan yang benar…"
+    "sorting": "Sinterklas sedang menyusun angka kalian dengan urutan yang benar…",
+    "notReady": "Kode ini belum ada di pintu. Silakan cari pembawa acara!"
   },
   "candy": {
     "question": "Putar balok-balok untuk menemukan 4 permen tersembunyi",

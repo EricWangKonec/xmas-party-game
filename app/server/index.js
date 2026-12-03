@@ -203,6 +203,11 @@ function mePayload(req, player) {
   };
 }
 
+// 有密码回到池子：先分给还没有密码的队伍（池子用完后建的）
+function rebindWaiting() {
+  if (lock.bindAllMissing()) for (const t of game.adminTeams()) pushTeam(t.id);
+}
+
 async function handlePlayerApi(req, res, url) {
   const token = req.headers['x-player-token'];
   const p = url.pathname;
@@ -235,6 +240,15 @@ async function handlePlayerApi(req, res, url) {
     const pl = need();
     const teamId = game.joinTeam(pl, body.code);
     refreshSocketTeams(); pushTeam(teamId); pushLeaderboard();
+    return sendJson(res, 200, mePayload(req, game.playerByToken(token)));
+  }
+  if (p === '/api/team/leave') {
+    const pl = need();
+    const r = game.leaveTeam(pl);
+    refreshSocketTeams();
+    if (r.deleted) { console.log(`[队伍] ${r.row.name} 没人了，已删除，门锁密码回到池子`); lock.removePasswords([r.row]).catch(() => {}); rebindWaiting(); }
+    else pushTeam(r.teamId);
+    pushLeaderboard();
     return sendJson(res, 200, mePayload(req, game.playerByToken(token)));
   }
   const m = /^\/api\/level\/(\d+)\/(open|submit)$/.exec(p);
@@ -343,7 +357,7 @@ const adminServer = createServer(async (req, res) => {
       else if (p === '/api/admin/delete-team') {
         const row = game.teamRow(Number(body.id));
         game.deleteTeam(Number(body.id)); refreshSocketTeams(); for (const s of playerSockets) wsSend(s.ws, { type: 'refresh' }); pushLeaderboard();
-        if (row) lock.removePasswords([row]); // 锁上的临时密码也删掉
+        if (row) { lock.removePasswords([row]); rebindWaiting(); } // 锁上的临时密码也删掉；空出来的池密码分给正缺密码的队
       }
       else if (p === '/api/admin/screen') {
         if (!SCREEN_MODES.has(body.mode)) throw new game.GameError('bad_mode');
